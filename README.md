@@ -9,6 +9,15 @@
 - `tests/`：引擎与 API 测试
 - `docs/GITHUB_SETUP.md`：GitHub 协作准备指南
 
+## 团队分工
+
+| 成员 | 负责内容 |
+| --- | --- |
+| 23-567 | 前端开发（`frontend/`） |
+| sjiegg | 核心玩法与游戏引擎开发（`backend/engine/`） |
+| tgyygph | 独立审查与验收 |
+| Liubinger | 后端开发（`backend/`，不含 `backend/engine/`） |
+
 ## 当前状态
 
 目前仅建立项目目录与文件框架，尚未实现游戏功能。
