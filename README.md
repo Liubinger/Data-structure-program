@@ -15,7 +15,7 @@
 | --- | --- |
 | 23-567 | 前端开发（`frontend/`） |
 | sjiegg | 核心玩法与游戏引擎开发（`backend/engine/`） |
-| tgyygph | 独立审查与验收 |
+| tgyygph | 固定审查员（独立审查与验收） |
 | Liubinger | 后端开发（`backend/`，不含 `backend/engine/`） |
 
 ## 当前状态
