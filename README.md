@@ -20,8 +20,27 @@
 
 ## 当前状态
 
-目前仅建立项目目录与文件框架，尚未实现游戏功能。
+后端 API、临时会话和 SQLite 数据层已有基础实现；完整游戏流程仍需前端和 `backend/engine/` 核心玩法接入。
 
-## 计划运行方式
+## 本地运行
 
-后端服务将提供前端静态文件与 `/api/...` 接口，开发完成后的入口为 `http://localhost:8000/`。具体安装、启动和测试命令由对应模块实现时补充。
+要求 Python 3.10。首次运行可在仓库根目录执行：
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+```
+
+启动后端：
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --port 8000
+```
+
+浏览器入口为 `http://localhost:8000/`，API 文档为 `http://localhost:8000/docs`。运行测试：
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+默认 SQLite 文件会写入 `backend/linkup.sqlite3`，也可通过环境变量 `LINKUP_DATABASE_PATH` 指定其他路径。

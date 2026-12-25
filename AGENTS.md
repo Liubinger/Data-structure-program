@@ -36,14 +36,14 @@
 
 ## 2. 人员与任务划分
 
-真实姓名和 GitHub 用户名由团队填写；未经确认不要由 AI 编造。
+以下 GitHub 用户名已由团队确认；真实姓名如需登记，由成员本人补充。
 
 | 代号 | 姓名 / GitHub 用户名 | 岗位 | 工作目录 | 使用语言 |
 | --- | --- | --- | --- | --- |
-| A | 待填写 | 前端开发者 | `frontend/` | HTML、CSS、JavaScript |
-| B | 待填写 | 后端开发者 | `backend/`（不含 engine） | Python、SQL |
-| C | 待填写 | 游戏引擎开发者 | `backend/engine/` | Python |
-| D | 待填写 | 独立审查员 | 全仓库（审查为主） | 能阅读 HTML、CSS、JS、Python、SQL、Markdown |
+| A | 23-567 | 前端开发者 | `frontend/` | HTML、CSS、JavaScript |
+| B | Liubinger | 后端开发者 | `backend/`（不含 engine） | Python、SQL |
+| C | sjiegg | 游戏引擎开发者 | `backend/engine/` | Python |
+| D | tgyygph | 独立审查员 | 全仓库（审查为主） | 能阅读 HTML、CSS、JS、Python、SQL、Markdown |
 
 ### A — 前端开发
 
