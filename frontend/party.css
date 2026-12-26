@@ -18,7 +18,7 @@
 }
 .prepTitle,.deploy { grid-column: 1/-1; padding: 14px 24px; background: #343960ed }
 .prepTitle small { color: var(--gold); letter-spacing: .16em }
-.prepTitle h2 { letter-spacing: .16em; font: bold 28px var(--serif); margin-top: 3px }
+.prepTitle h2 { letter-spacing: .16em; font: bold 28px var(--display-font); margin-top: 3px }
 #stageGoal,.deploy span,.collectionTitle span,#prep p { font-size: 13px; color: #dddff9 }
 .members,#details { padding: clamp(14px,2vw,26px) }
 #slots,#roster { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px }
@@ -31,7 +31,7 @@
 #slots button { padding: 10px 0 12px; overflow: hidden }
 #slots small { align-self: start; padding: 2px 12px; color: var(--gold); letter-spacing: .12em }
 #slots img { height: clamp(130px,21svh,210px); width: 100%; object-fit: contain; mask-image: linear-gradient(black 80%,transparent) }
-#slots b { font: bold 19px var(--serif); letter-spacing: .08em }
+#slots b { font: bold 19px var(--display-font); letter-spacing: .08em }
 #slots span,#roster small { font-size: 12px; color: #dddff9 }
 .collectionTitle { margin: 21px 0 12px; letter-spacing: .08em }
 #roster { grid-template-columns: repeat(4,1fr); gap: 9px }
@@ -67,7 +67,7 @@
 #cutin { width: min(590px,94vw); padding: 18px; color: white; overflow: hidden }
 #cutin[open] { display: flex; align-items: center; gap: 16px }
 #cutin img { width: 39%; max-height: 240px; object-fit: contain; mask-image: linear-gradient(black 80%,transparent) }
-#cutin h2 { color: #ffe1a9; margin: 10px 0; font: bold clamp(22px,4vw,38px) var(--serif) }
+#cutin h2 { color: #ffe1a9; margin: 10px 0; font: bold clamp(22px,4vw,38px) var(--display-font) }
 #cutin p { color: white; font-size: 14px }
 #cutin button { position: absolute; bottom: 4px; right: 10px; padding: 6px; font-size: 12px }
 @media (prefers-reduced-motion:no-preference) {
@@ -139,7 +139,7 @@
 #params:has(#aimMap) label { font-size:13px }
 #params label { display:flex; align-items:center; justify-content:space-between }
 #params select { font:inherit; color:inherit; background:white; border:1px solid #999ec6; border-radius:8px; padding:7px 12px; min-width:50% }
-#cutin[data-actor=deepseek] { background:repeating-linear-gradient(0deg,#273f71 0 3px,#254978 3px 5px) }
+#cutin[data-actor=sakiko] { background:linear-gradient(115deg,#8279a6,#424979 47%,#202342) }
 #cutin[data-actor=taffy] { background:radial-gradient(circle at 24% 50%,#eda6c4,#654a80 38%,#292f5b 80%) }
 #cutin[data-actor=taffy] img { mask-image:none; clip-path:circle(48%); aspect-ratio:1; object-fit:cover }
 @media(prefers-reduced-motion:no-preference) {

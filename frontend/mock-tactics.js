@@ -1,5 +1,5 @@
 // 仅由 Mock 服务调用。技能、配对、步数、时钟和胜负在同一个版本中提交。
-import { byId, links } from './characters.js?v=team2';
+import { byId, links } from './characters.js?v=encore21';
 
 import { route, move, predict, repair } from './mock-board.js';
 
@@ -46,9 +46,11 @@ function pair(db,{p1,p2},now) {
   const s=db.state, b=s.board, t=s.tactics;
   if (![p1,p2].every(p=>Number.isInteger(p?.row)&&Number.isInteger(p.col)&&b[p.row]?.[p.col])
       || (p1.row===p2.row && p1.col===p2.col)) return '请选择两个不同的头像';
+  if([p1,p2].some(p=>s.ice?.includes(p.row*b.length+p.col)))return '冰晶尚未融化';
   const path=route(b,p1,p2);
   if(!path) {
     if(t.shields) { t.shields--; t.note='守护生效 · 未扣步数'; }
+    else if(s.cheats?.steps) t.note='无限步数';
     else { t.steps--; t.note='无法相连 · −1 步'; }
     t.last=0;
     trigger(t,['miss'],now);
@@ -56,12 +58,17 @@ function pair(db,{p1,p2},now) {
     return {matched:false,path:null,reshuffled:false};
   }
   const free=t.free>0 && now<t.freeUntil;
-  if(free) t.free--; else t.steps--;
+  if(free) t.free--; else if(!s.cheats?.steps) t.steps--;
   const windowMs=(t.echo>now?9000:4500)+(has(t,'beat')?1500:0);
   const combo=t.last>0 && now-t.last<windowMs;
+  const perfect=s.challenge && t.last>0 && now-t.last<=1000;
+  t.perfect=!!perfect;
+  t.comboUntil=now+windowMs;
+  const fever=t.feverUntil>now;
+  const points=(fever?50:0)+(combo && t.chorus>now?200:100)+(free && has(t,'flash')?30:0);
   t.last=now;
-  const points=(combo && t.chorus>now?200:100)+(free && has(t,'flash')?30:0);
   s.score+=points;
+  if(perfect)charge(t,'energy',5,now);
   charge(t,'energy',10+(combo?4+(has(t,'duet')?3:0)+(t.echo>now?6:0):0),now);
   charge(t,'ultimate',combo?8:6,now);
   t.manual++;
@@ -78,8 +85,10 @@ function pair(db,{p1,p2},now) {
     t.support=Math.max(0,t.support-10);
   }
   t.combo=!!combo;
-  t.note=(combo?'连击 · ':'')+(free?'免费 · ':'')+'+'+points+' 分';
+  t.note=(perfect?'完美 +5 能量 · ':'')+(combo?'连击 · ':'')+(free?'免费 · ':'')+'+'+points+' 分';
   b[p1.row][p1.col]=b[p2.row][p2.col]=0;
+  if(s.ice)s.ice=s.ice.filter(i=>![p1,p2].some(p=>
+    Math.abs(p.row-Math.floor(i/b.length))+Math.abs(p.col-i%b.length)<=1));
   const reshuffled=repair(s);
   const predicted=t.forecast[0];
   const follows=predicted && [p1,p2].every(p=>[predicted[0],predicted.at(-1)].some(q=>q.row===p.row && q.col===p.col));
@@ -122,7 +131,7 @@ function cast(s,{type,target},now) {
       break;
     case 'echo': case 'chorus': case 'turbo': t[kind]=end; break;
     case 'guide': case 'forecast':
-      t.forecast=predict(s.board,(kind==='guide'?1:3)+Number(has(t,'beat')));
+      t.forecast=predict(s.board,(kind==='guide'?1:3)+Number(has(t,'beat')),s.ice);
       if(!t.forecast.length) return '暂无可用路径';
       break;
     case 'rotate': case 'region': case 'jam': case 'encore': case 'laugh': {
@@ -160,7 +169,7 @@ function cast(s,{type,target},now) {
     default: return '技能未配置';
   }
   t[meter(skill)]-=price;
-  t.cool[type]=now+skill.cooldown*1000;
+  t.cool[type]=t.noCooldown?0:now+skill.cooldown*1000;
   t[type+'Count']++;
   if(type==='active') trigger(t,['cast'],now);
   t.note=note;
@@ -178,7 +187,9 @@ export function tacticalPlay(db,action,body,now=Date.now()) {
     case 'pulse': return pulse(s,now);
     case 'hint': {
       if(!s.hints_left) return '提示已用完';
-      t.forecast=predict(s.board,has(t,'beat')?2:1);
+      t.forecast=predict(s.board,has(t,'beat')?2:1,s.ice);
+      if(!t.forecast.length)return '暂无推荐路径';
+      s.hintLock=t.forecast[0];
       s.hints_left--;
       t.note='推荐路径 · 请手动配对';
       return {pair:[t.forecast[0][0],t.forecast[0].at(-1)]};

@@ -1,16 +1,18 @@
-import { play, voice, stopVoice, speaking } from './sound.js?v=voices2';
-import { cast, chapters, tiles } from './chapters.js?v=team2';
-import { party } from './party.js?v=voices2';
-import { answer as rewardChoice, team, resetParty } from './skills.js?v=team2';
+import { lite } from './presentation.js?v=encore21';
+import { routes, finales, finaleFor } from './routes.js';
+import { play, voice, stopVoice, speaking } from './sound.js?v=encore21';
+import { cast, chapters, tiles, greetings, exchanges } from './chapters.js?v=encore21';
+import { party } from './party.js?v=encore21';
+import { developer, demo } from './mode.js';
+import { profile, save as store, loadSlot, award, trackPair, love, answer as rewardChoice, team, resetParty } from './skills.js?v=encore21';
 
 const $ = selector => document.querySelector(selector);
 const cinema = $('#cinema');
 const history = $('#history');
-const storageKey = new URLSearchParams(location.search).get('mock') === '1'
+const storageKey = developer ? 'link.devStory' : demo
   ? 'link.demoStory' : 'link.story';
 const empty = () => ({ index: 0, choices: [], history: [], finished: null });
 let progress = JSON.parse(sessionStorage.getItem(storageKey)) || empty();
-let enabled = true;
 let phase = 'idle';
 let lines = [];
 let cursor = 0;
@@ -25,17 +27,11 @@ let types = [];
 
 const chapter = () => chapters[progress.index];
 const episode = () => 'CHAPTER　0' + (progress.index + 1);
-const save = () => sessionStorage.setItem(storageKey, JSON.stringify(progress));
-
-function mode(on) {
-  enabled = on;
-  document.body.classList.toggle('story', on);
-  $('#novelMode').setAttribute('aria-pressed', on);
-  $('#classicMode').setAttribute('aria-pressed', !on);
-  $('#board').setAttribute('aria-label', on ? '角色棋盘' : '水果棋盘');
-  document.title = on ? '放课后的来信 · Link Link' : 'Link Link · 水果连连看';
-  $('link[rel=icon]').href = on ? cast.anon.avatar : './assets/fruits/cherry.svg';
-}
+const save = () => {
+  sessionStorage.setItem(storageKey, JSON.stringify(progress));
+  if(!progress.special) profile.checkpoint = { index:progress.index, choices:[...progress.choices] };
+  store();
+};
 
 function remember(name, text) {
   progress.history.push({ name, text });
@@ -62,8 +58,10 @@ function showHistory() {
 function portrait(element, key, expression, compact = false) {
   const actor = cast[key];
   const head = actor.expressions[expression] || actor.avatar;
-  const full = actor.expressions[expression + 'Portrait'] || actor.portrait;
+  const full = actor.expressions[expression + 'Portrait'] ||
+    (profile.costumes?.[key] && ['anon','tomori'].includes(key)?'./assets/cast/'+key+'-alt-full.png':actor.portrait);
   element.src = compact ? head : full;
+  element.dataset.emotion=expression||'normal';
   element.alt = actor.name;
 }
 
@@ -82,7 +80,7 @@ function schedule() {
   if (phase === 'typing') {
     const target = $('#speech');
     const text = lines[cursor][1];
-    if (reading === 'fast' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reading === 'fast' || lite()) {
       target.textContent = text;
     }
     if (target.textContent.length < text.length) {
@@ -110,7 +108,7 @@ function speak() {
   phase = 'typing';
   const [key, text, expression] = lines[cursor];
   // 结尾第一句沿用本局的胜利语音。
-  if (reading !== 'fast' && !(cinema.dataset.kind==='ending' && cursor===0)) {
+  if (cinema.dataset.kind!=='boss' && reading !== 'fast' && !(cinema.dataset.kind==='ending' && cursor===0)) {
     voice(key,'line:'+text,true);
   }
   const { lead, partner } = chapter();
@@ -122,10 +120,13 @@ function speak() {
     return;
   }
   // 只有头像的角色同场时，两侧都取近景，避免一边是半身、一边悬空。
-  const pair = [lead, partner];
+  const exchange=exchanges.find(rows=>rows.slice(1).some(([id,t])=>id===key && t===text));
+  const solo=['personal','prologue'].includes(cinema.dataset.kind);
+  const pair = solo?[key]:exchange?[...exchange[0]]:[lead, partner];
   if (!pair.includes(key)) pair[0] = key;
   const compact = pair.some(id => cast[id].portrait === cast[id].avatar);
   $('.duo').classList.toggle('close-up', compact);
+  $('.duo').children[1].hidden=solo;
   pair.forEach((person, i) => {
     const photo = $('.duo').children[i];
     photo.classList.toggle('speaking', key === person);
@@ -144,18 +145,43 @@ function choose() {
   panel.replaceChildren();
   panel.hidden = false;
   $('#speech').textContent = lines[cursor][1];
-  for (const [i, [answer, ...reply]] of chapter().choices.entries()) {
+  const personal=cinema.dataset.kind==='personal';
+  const id=team()[0].id;
+  const route=routes[id];
+  const choices=personal?[2,4].map(n=>[route[n],id,route[n+1],'excited']):chapter().choices;
+  for (const [i, [answer, ...reply]] of choices.entries()) {
     const button = document.createElement('button');
     button.textContent = answer;
     button.onclick = () => {
       if (phase !== 'choosing') return;
-      progress.choices[progress.index] = i;
+      const book=profile.collection??={};
+      lines=[reply];
       rewardChoice(reply[0]);
+      if(personal){
+        profile.run.routeAnswered=true;
+        book[id]=(book[id]||0)|(1<<i);
+        if(book[id]===3 && love(id)>=3)lines.push([id,route[6],'excited']);
+        $('#epilogue').textContent=cast[id].name+'　'+reply[1];
+      }else{
+        progress.choices[progress.index] = i;
+        profile.album ??= {};
+        profile.album[progress.index] = i;
+        if(progress.index===chapters.length-1){
+          award('finale');
+          const n=finaleFor(progress.choices);
+          book.endings=(book.endings||0)|(1<<n);
+          const [title,person,text]=finales[n];
+          lines.push([person,text,'excited']);
+          $('#sceneName').textContent='终章 · '+title;
+          $('#epilogue').textContent=title+'　'+text;
+        }
+      }
+      save();
       play('affection_up',.5);
       party.results();
       remember('我', answer);
       panel.hidden = true;
-      lines = [reply];
+
       cursor = 0;
       speak();
       $('#advance').focus({ preventScroll: true });
@@ -168,6 +194,7 @@ function choose() {
 function finishScene() {
   clearTimeout(timer);
   if (phase === 'choosing') return;
+  if(cinema.dataset.kind==='personal' && !profile.run.routeAnswered)return choose();
   if (cinema.dataset.kind === 'ending' && progress.choices[progress.index] == null) {
     if (cursor !== lines.length - 1) {
       cursor = lines.length - 1;
@@ -202,8 +229,8 @@ function scene(kind, script) {
     resolveScene = resolve;
     lines = script;
     cursor = 0;
-    $('#sceneNumber').textContent = episode();
-    $('#sceneName').textContent = chapter().title;
+    $('#sceneNumber').textContent = ['personal','prologue'].includes(kind)?'角色挑战':episode();
+    $('#sceneName').textContent = kind==='boss'?'首领战 · '+chapter().title:['personal','prologue'].includes(kind)?routes[script[0][0]][0]:chapter().title;
     $('main').hidden = true;
     play(kind==='bond'?'story_unlock':'dialog_open',.5);
     cinema.dataset.kind = kind;
@@ -239,11 +266,13 @@ function react(event) {
     start: '一起把照片收好吧。', pair: '找到啦。', combo: '再来一对！',
     rush: '整页都要收齐了！', low: '看看时间，我们得快一点了。'
   })[event];
-  $('#partnerPhoto').src = actor.illustration;
+  const alternate=profile.costumes?.[actor.id] && ['tomori','anon'].includes(actor.id);
+  $('#partnerPhoto').src = event==='rush' && actor.skillImage?actor.skillImage:alternate?'./assets/cast/'+actor.id+'-alt-full.png':actor.illustration;
   $('#partnerPhoto').alt = actor.name;
   $('#partnerName').textContent = actor.name;
   $('#reaction').textContent = text;
   if (event !== 'pair') remember(actor.name, text);
+  $('#talkPartner').dataset.reaction=event;
 }
 
 function boardState(state) {
@@ -257,6 +286,7 @@ function boardState(state) {
     progress.types = types;
     $('#episode').textContent = episode();
     $('#episodeName').textContent = chapter().title;
+    if(state.challenge?.label) $('#episodeName').textContent=state.challenge.label;
     // 仅作关卡目标展示，每对 100 分。实际成绩和胜负始终读取 API。
     $('#target').textContent = state.board.length ** 2 / 2 * 100;
     react('start');
@@ -280,7 +310,7 @@ function boardState(state) {
 }
 
 function art(id) {
-  return enabled ? tiles[(id - 1) % tiles.length] : null;
+  return tiles[(id - 1) % tiles.length];
 }
 
 function end(state) {
@@ -294,6 +324,19 @@ function end(state) {
   progress.finished = state.game_id;
   save();
   history.close();
+  if(state.challenge && state.challenge.kind!=='story'){
+    phase='result';
+    if(won && state.challenge.kind==='solo'){
+      const route=routes[lead];
+      $('#epilogue').textContent=actor.name+'　'+route[0];
+      if(!profile.run.routeAnswered)scene('personal',[[lead,route[1],'excited']]).then(()=>{phase='result';});
+    }
+    if(won && state.challenge.kind==='endless'){
+      $('#nextChapter').hidden=false;
+      $('#nextChapter').textContent='继续挑战 · 第 '+(state.challenge.round+1)+' 轮';
+    }
+    return;
+  }
   if (!won) {
     phase = 'result';
     if (progress.history.at(-1)?.text !== text) remember(actor.name, text);
@@ -314,15 +357,23 @@ $('.duo').onclick = advance;
 $('#autoRead').onclick = () => readingMode(reading === 'auto' ? 'click' : 'auto');
 $('#fastRead').onclick = () => readingMode(reading === 'fast' ? 'click' : 'fast');
 $('#skip').onclick = finishScene;
-$('#novelMode').onclick = () => mode(true);
-$('#classicMode').onclick = () => mode(false);
 for (const button of document.querySelectorAll('.logButton')) button.onclick = showHistory;
 $('#history .close').onclick = () => history.close();
 history.onclose = schedule;
 
 export const story = {
-  init(hasSession) {
-    mode(!hasSession || !!sessionStorage.getItem(storageKey));
+  sync(state) {
+    if (chapters[state.chapter]) progress.index = state.chapter;
+    profile.team = [...state.tactics.ids];
+  },
+  go(index) { if(chapters[index]) progress.index=index; },
+  get index() { return progress.index; },
+  load(slot) {
+    const point = loadSlot(slot);
+    if (point && chapters[point.index] && Array.isArray(point.choices)) {
+      progress = { ...empty(), ...point };
+      if (progress.choices[progress.index] != null && progress.index < chapters.length - 1) progress.index++;
+    }
   },
   reset() {
     stopVoice();
@@ -332,35 +383,78 @@ export const story = {
     history.close();
     sessionStorage.removeItem(storageKey);
   },
-  get finished() { return enabled && (progress.finished || progress.boardId); },
-  get level() { return enabled && progress.level; },
-  get enabled() { return enabled; },
+  get finished() { return (progress.finished || progress.boardId); },
+  get level() { return progress.level; },
+  get preparing() { return progress.preparing; },
   art,
   next() {
     if (progress.index === chapters.length - 1) progress = empty();
     else progress.index++;
   },
-  async before(level) {
-    if (!enabled) return;
-    const { lead, intro, branches } = chapter();
-    const previous = progress.choices[progress.index - 1];
+  async before(level, challenge) {
+    if (developer) {
+      const select = $('#devChapter');
+      select.replaceChildren(...chapters.map((c,i)=>new Option('第 '+(i+1)+' 章 · '+c.title, i)));
+      select.value = String(progress.index);
+      select.onchange = () => {
+        const index = Number(select.value);
+        if (!chapters[index]) return;
+        progress.index = index;
+        $('#stage').textContent = episode() + '　/　' + chapter().title;
+        save();
+      };
+    }
     progress.finished = null;
     progress.boardId = null;
     progress.level = level;
+    progress.preparing=challenge;
+    progress.special=!!challenge && challenge.kind!=='story';
+    save();
+    const preparing=party.prepare(episode(),chapter().title,level,bond);
+    if(challenge){
+      $('#stageGoal').textContent=challenge.label;
+      if(challenge.kind==='boss')$('#stage').textContent='首领战 · '+chapter().title;
+    }
+    $('.deploy span').textContent=challenge?.interval?'选中保留原位 · 每 5 连击延后重排 3 秒':'手动连消可加速充能';
+    if(!developer) $('#debugOpen').hidden=true;
+    await preparing;
+    $('main').hidden=false;
+    if(challenge && challenge.kind!=='story') {
+      if(challenge.kind==='boss'){
+        const {lead,partner}=chapter();
+        await scene('boss',[[lead,'这次我来出题。被冰晶锁住的照片，得先从旁边打开。'],
+          [partner,'雾一起就别急着点。跟着拍子，等照片重新露出来。']]);
+      }
+      if(challenge.kind==='solo') {
+        const hero=team()[0];
+        await scene('prologue',[[hero.id,greetings[hero.id]],[hero.id,hero.dialogue[1]]]);
+      }
+      return;
+    }
     progress.choices.length = progress.index;
     save();
-    const script = branches && previous != null ? [[lead, branches[previous]], ...intro] : intro;
-    await party.prepare(episode(), chapter().title, level, bond);
-    await scene('intro', script);
+    const { lead, intro, branches } = chapter();
+    const previous = progress.choices[progress.index - 1];
+    const script = branches && previous != null ? [[lead, branches[previous]], ...intro] : [...intro];
+    const ids = profile.team;
+    for(const [pair,...dialogue] of exchanges){
+      if(pair.every(id=>ids.includes(id))) script.unshift(...dialogue);
+    }
+    const extras = [];
+    if (ids.includes('anon') && ids.includes('anon_doll')) award('twins');
+    if (team().every(c=>['anon','tomori','rana','soyo','taki'].includes(c.id)) && award('band')) {
+      extras.push([ids[0],'今天排练室空着。拍完照片，再合一遍副歌吧。']);
+    }
+    if (love(ids[0]) >= 10) extras.push([ids[0],greetings[ids[0]]]);
+    await scene('intro', [...extras,...script]);
   },
   display(state) {
-    if (!enabled) return;
     if (state.status !== 'playing') return end(state);
     phase = 'playing';
     boardState(state);
   },
   clock(seconds, total, formatted) {
-    if (!enabled || phase !== 'playing') return;
+    if (phase !== 'playing') return;
     $('#watch').textContent = formatted;
     $('#watch').classList.toggle('urgent', seconds <= 15);
     $('#sand').value = seconds / total;
@@ -370,14 +464,26 @@ export const story = {
     }
   },
   match(success, combo) {
-    if (!enabled) return;
     const now = performance.now();
     streak = success ? ((combo ?? (now - lastMatch < 4500)) ? streak + 1 : 1) : 0;
     lastMatch = now;
+    trackPair(success, streak);
+    if([3,5,10,15].includes(streak)){
+      const chain=$('#chain');
+      chain.hidden=false;
+      chain.textContent=streak+' COMBO';
+      chain.dataset.strong=streak>=10;
+      clearTimeout(chain.timer);
+      chain.timer=setTimeout(()=>chain.hidden=true,950);
+    }
+    if (!profile.run.training && !success && profile.run.misses === 3 && profile.team.includes('sakiko') && award('debug')) {
+      $('#reaction').textContent = '丰川祥子 · 沿着棋盘的边缘绕过去试试看。';
+      voice('sakiko','line:沿着棋盘的边缘绕过去试试看。',true);
+    }
     if (success) react(streak >= 4 ? 'rush' : streak >= 2 ? 'combo' : 'pair');
   },
   sparks(cell) {
-    if (!enabled || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (lite()) return;
     const field = $('#playfield');
     const rect = cell.getBoundingClientRect();
     const bounds = field.getBoundingClientRect();

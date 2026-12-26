@@ -31,8 +31,8 @@ export function route(b,a,z) {
   return best;
 }
 const length = path => path.slice(1).reduce((sum,p,i) => sum+distance(path[i],p),0);
-function bestPair(b) {
-  const list=occupied(b);
+function bestPair(b,ice=[]) {
+  const list=occupied(b).filter(p=>!ice.includes(p.row*b.length+p.col));
   let best=null;
   for (let i=0;i<list.length;i++) for (let j=i+1;j<list.length;j++) {
     const path=route(b,list[i],list[j]);
@@ -42,10 +42,10 @@ function bestPair(b) {
   }
   return best;
 }
-export function predict(board,count) {
+export function predict(board,count,ice=[]) {
   const b=board.map(line=>line.slice()), result=[];
   while (result.length<count) {
-    const path=bestPair(b);
+    const path=bestPair(b,ice);
     if (!path) break;
     result.push(path);
     for (const {row,col} of [path[0],path.at(-1)]) b[row][col]=0;
@@ -64,7 +64,8 @@ export function move(state,kind,target={}) {
   const {axis,index,top,left,bottom,right}=target;
   if (kind==='rotate' && (!['row','col'].includes(axis) || !valid(index))) return false;
   if (kind==='region' && ![top,left,bottom,right].every(valid)) return false;
-  const list=occupied(original).filter(p=>kind!=='region' ||
+  const list=occupied(original).filter(p=>kind!=='shuffle' || !target.fixed?.has(p.row*n+p.col))
+    .filter(p=>kind!=='region' ||
     (p.row>=top && p.row<=bottom && p.col>=left && p.col<=right));
   for(let attempt=0;attempt<24;attempt++) {
     const b=original.map(line=>line.slice());

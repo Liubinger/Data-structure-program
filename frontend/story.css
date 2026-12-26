@@ -1,8 +1,4 @@
-body:not(.story) .novel, .story :is(.fan, #login > h1, .caption, header h1, footer .stats, #account img) { display: none }
-.mode { display: flex; margin-bottom: 22px; border-bottom: 1px solid var(--line) }
-.mode button { width: 50%; padding: 12px 0; border-radius: 0; color: var(--soft) }
-.mode [aria-pressed=true] { color: var(--accent); box-shadow: 0 2px var(--accent) }
-
+.story footer .stats { display:none }
 .story {
   --ink: #323758;
   --soft: #64688b;
@@ -12,9 +8,11 @@ body:not(.story) .novel, .story :is(.fan, #login > h1, .caption, header h1, foot
   --glass: linear-gradient(130deg, #292e58ed, #36365fcf);
   --rim: 1px solid #d2d2ff8c;
   --shadow: 0 14px 38px #1b214335;
-  --serif: Georgia, "Songti SC", "STSong", SimSun, serif;
   color: var(--ink);
   isolation: isolate;
+}
+.story :where(h2, #speaker, #partnerName, #host span, #roster b) {
+  font-family: var(--display-font);
 }
 .campus, .campus::before, .campus::after { position: fixed; inset: 0; pointer-events: none }
 .campus { z-index: -1; background: #afb5e3; overflow: hidden }
@@ -48,7 +46,6 @@ body:not(.story) .novel, .story :is(.fan, #login > h1, .caption, header h1, foot
 .story .levels [aria-pressed=true] { background: #fff; color: #505695 }
 .story #notice { background: #282c53f5 }
 .story .card button, .story .levels, .story input { border-radius: 9px }
-.story .mode button { border-radius: 0 }
 .story input { border-color: #d6d8ee }
 .story .card button:not(.primary):enabled:hover, .story dialog button:not(.primary):enabled:hover { background: #e5e7fe }
 
@@ -63,7 +60,7 @@ body:not(.story) .novel, .story :is(.fan, #login > h1, .caption, header h1, foot
 }
 .cover-title { text-align: left; padding-left: 4% }
 .cover-title small, .chapter small, .sceneTitle small {
-  font: 600 12px/1.5 "Segoe UI", sans-serif;
+  font: 600 12px/1.5 var(--ui-font);
   letter-spacing: .23em;
 }
 .cover-title small { color: #515689 }
@@ -78,7 +75,7 @@ body:not(.story) .novel, .story :is(.fan, #login > h1, .caption, header h1, foot
 }
 .cover-title h1 {
   color: #373d74;
-  font: 700 min(5.6vw, 67px)/1.5 var(--serif);
+  font: 700 min(5.6vw, 67px)/1.5 var(--display-font);
   letter-spacing: .06em;
   text-shadow: 0 2px 20px #fffcff;
 }
@@ -113,11 +110,11 @@ body:not(.story) .novel, .story :is(.fan, #login > h1, .caption, header h1, foot
 }
 .chapter { flex: 1 }
 .chapter small, .sceneTitle small { color: #f7cfe8; font-size: 11px }
-.chapter h2, .sceneTitle h2 { font: bold 25px/1.35 var(--serif); letter-spacing: .08em }
+.chapter h2, .sceneTitle h2 { font: bold 25px/1.35 var(--display-font); letter-spacing: .08em }
 .total { display: flex; gap: 15px; align-items: center; margin-right: auto; flex: 1.5 }
 .total span { color: #e4e5ff; white-space: nowrap; font-size: 14px }
 .total i { color: #abafdc; font-size: 22px }
-.total strong { margin: 0; font: 600 26px/1.1 Georgia, serif; min-width: 2.35em }
+.total strong { margin: 0; font: 600 26px/1.1 var(--ui-font); min-width: 2.35em }
 #current { color: #ffe0ef }
 .story #account { padding: 9px 13px; background: #ffffff21; border-radius: 7px }
 .story .down, .story header .trophy { color: #f5d5ee }
@@ -363,7 +360,6 @@ body:not(.story) .novel, .story :is(.fan, #login > h1, .caption, header h1, foot
   .prints { padding: 13px 0 20px }
   .prints img { width: min(42%,140px) }
   .prints img + img { margin-left: -9% }
-  .story #login .mode { margin-bottom: 16px }
   .duo { gap: 0; align-items: center }
   .duo .photo { width: 50%; height: min(58vw, 45svh); mask-image: linear-gradient(#000 86%,transparent) }
   .duo.close-up img { top: 50%; transform: translate(-50%, -45%) }
@@ -448,7 +444,7 @@ body:not(.story) .novel, .story :is(.fan, #login > h1, .caption, header h1, foot
   .story #login { width: 92%; padding: 12px 4% 8px 51% }
   .album { width: 46%; position: absolute; right: 52%; transform: translateY(-50%) }
   .cover-title h1 { font-size: 4.5vw }
-  .story #login .levels, .story #login .mode, .story #login .ranking { margin-block: 5px }
+  .story #login .levels, .story #login .ranking { margin-block: 5px }
   .story #login .primary { min-height: 38px }
   #cinema { padding: 8px 4vw }
   .sceneTitle { padding-block: 4px }

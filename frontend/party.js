@@ -1,6 +1,7 @@
-import { accent, voice } from './sound.js?v=voices2';
-import { roster, roles, byId, bondStory, upgrade, links } from './characters.js?v=team2';
-import { profile, love, confirmTeam, team } from './skills.js?v=team2';
+import { lite, burst } from './presentation.js?v=encore21';
+import { accent, voice } from './sound.js?v=encore21';
+import { roster, roles, byId, bondStory, upgrade, links } from './characters.js?v=encore21';
+import { save, unlocked, profile, love, confirmTeam, team } from './skills.js?v=encore21';
 
 import { cost, meter, reason } from './skill-rules.js';
 const $ = selector => document.querySelector(selector);
@@ -30,7 +31,7 @@ function prepare(number, title, level, bond) {
   $('#prep').hidden = false;
   $('#stage').textContent = number + '　/　' + title;
   $('#stageGoal').textContent = level === 'easy' ? '简单　·　18 对 · 26 步 · 180 秒' : '普通　·　32 对 · 44 步 · 240 秒';
-  $('#owned').textContent = '已收集　' + roster.filter(c => c.wins <= profile.wins).length + ' / ' + roster.length;
+  $('#owned').textContent = '已收集　' + roster.filter(unlocked).length + ' / ' + roster.length;
 
   function render() {
     $('#slots').replaceChildren(...draft.map((id,i) => {
@@ -47,7 +48,7 @@ function prepare(number, title, level, bond) {
         focus = c.id;
         render();
       });
-      const locked = c.wins > profile.wins;
+      const locked = !unlocked(c);
       button.classList.toggle('locked', locked);
       button.append(photo(c),element('b',c.name),element('small', locked ? '未解锁' :
         roles[draft.indexOf(c.id)] || '好感 ' + love(c.id)));
@@ -69,12 +70,12 @@ function prepare(number, title, level, bond) {
       panel.append(row);
     }
     const story = element('button',aff < bondStory ? '好感 3 解锁「' + c.dialogue[0] + '」' : '阅读「' + c.dialogue[0] + '」 ▸');
-    story.disabled = aff < bondStory || c.wins > profile.wins;
+    story.disabled = aff < bondStory || !unlocked(c);
     story.onclick = () => bond(c);
-    const equip = element('button',c.wins > profile.wins ? '累计通关 ' + c.wins + ' 次解锁' :
+    const equip = element('button',!unlocked(c) ? '累计通关 ' + c.wins + ' 次解锁' :
       index === slot ? '已担任' + roles[slot] : (index >= 0 ? '换位至' : '设为') + roles[slot]);
     equip.id = 'equip';
-    equip.disabled = c.wins > profile.wins || index === slot;
+    equip.disabled = !unlocked(c) || index === slot;
     equip.onclick = () => {
       if (index >= 0) draft[index] = draft[slot];
       draft[slot] = focus;
@@ -83,6 +84,22 @@ function prepare(number, title, level, bond) {
     };
     panel.append(story,element('p',aff >= upgrade ? '已强化 · 双技能消耗 −5' : '好感 6 强化 · 双技能消耗 −5'),equip);
   }
+  const preset=$('#preset'), info=$('#presetInfo');
+  const describe=()=>{info.textContent=profile.presets?.[preset.selectedIndex]?.map(id=>byId[id].name).join(' · ')||'未保存';};
+  preset.onchange=describe;
+  $('#saveTeam').onclick=()=>{
+    profile.presets ??= {};
+    profile.presets[preset.selectedIndex]=[...draft];
+    save(); describe();
+  };
+  $('#useTeam').onclick=()=>{
+    const ids=profile.presets?.[preset.selectedIndex];
+    if(!ids) {info.textContent='请先保存当前阵容';return;}
+    draft.splice(0,3,...ids);
+    focus=draft[slot];
+    render();
+  };
+  describe();
   render();
   return new Promise(resolve => {
     $('#deploy').onclick = () => {
@@ -240,13 +257,15 @@ function animate(skill) {
   accent(leader.id+'_'+skill.skillType);
   voice(leader.id,skill.skillType,true);
   dialog.dataset.actor=leader.id;
+  dialog.dataset.type=skill.skillType;
   dialog.querySelector('img').src = leader.skillImage || leader.illustration;
   dialog.querySelector('small').textContent = leader.name + (skill.skillType === 'active' ? '　/　主动' : '　/　终极');
   dialog.querySelector('h2').textContent = skill.skillName;
   dialog.querySelector('p').textContent = skill.description;
   dialog.showModal();
+  burst(dialog);
   return new Promise(resolve => {
-    const timer = setTimeout(() => dialog.close(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 1050);
+    const timer = setTimeout(() => dialog.close(), lite() ? 350 : 1250);
     dialog.querySelector('button').onclick = () => dialog.close();
     dialog.onclose = () => { clearTimeout(timer); resolve(); };
   });

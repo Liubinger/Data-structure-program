@@ -1,6 +1,8 @@
 # Link Link 声音资源
 
-游戏本地加载 after-school.mp3、effects.wav、effects.json。首次点击或按键后开始播放，设置保存在浏览器 localStorage 的 link.volume 中。角色配音通过 voices/manifest.json 索引，当前含八名角色共 429 条本地音频。角色录音和合成配音不适用下文的 Kenney 授权，公开分发前请单独核对授权。模型、训练集与参考录音不随前端提交。
+游戏本地加载 after-school.mp3、effects.wav、effects.json。首次点击或按键后开始播放，设置保存在浏览器 localStorage 的 link.volume 中。角色配音通过 voices/manifest.json 索引，当前含八名角色共 520 条本地音频。角色录音和合成配音不适用下文的 Kenney 授权，公开分发前请单独核对授权。模型、训练集与参考录音不随前端提交。
+
+丰川祥子（sakiko）使用本机 GPT-SoVITS 白版模型及月之森参考音频合成 60 条中文台词。旧角色音频保留在磁盘，已退出游戏索引。
 
 ## 来源与处理
 

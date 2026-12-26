@@ -1,9 +1,9 @@
 // 从仓库根目录运行 node --test frontend/tactics.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { initBattle, tacticalPlay, expire } from './mock-tactics.js';
+import { initBattle, tacticalPlay, expire } from './mock-tactics.js?v=storyOnly';
 import { predict, route } from './mock-board.js';
-import { roster } from './characters.js?v=team2';
+import { roster } from './characters.js?v=storyOnly';
 
 const now=100000;
 function game(...ids) {
@@ -26,7 +26,7 @@ function match(db,time=now) {
 }
 const miss=db=>tacticalPlay(db,'match',{p1:{row:0,col:0},p2:{row:0,col:1}},now);
 test('八名角色、独立技能 ID',()=>{
-  assert.deepEqual(roster.map(c=>c.id),['anon','tomori','taki','soyo','rana','taffy','deepseek','anon_doll']);
+  assert.deepEqual(roster.map(c=>c.id),['anon','tomori','taki','soyo','rana','taffy','sakiko','anon_doll']);
   assert.equal(new Set(roster.flatMap(c=>[c.activeSkill,c.passiveSkill,c.assistSkill,c.ultimateSkill].map(s=>s.skillId))).size,32);
 });
 test('爱音 · 免费和失误分离，定格加分，不可叠加',()=>{
@@ -87,8 +87,8 @@ test('乐奈与塔菲 · 固定随机数验证奇遇概率和领域上限',t=>{
   assert.equal(field.state.tactics.pulses,0);
   assert.equal(typeof tacticalPlay(field,'pulse',{},now+15000),'string');
 });
-test('DeepSeek · 充能扣费、冷却、次数和团队增益',()=>{
-  const db=game('deepseek','tomori','taki'),t=db.state.tactics;
+test('丰川祥子 · 充能扣费、冷却、次数和团队增益',()=>{
+  const db=game('sakiko','tomori','taki'),t=db.state.tactics;
   cast(db,'active','leader');
   assert.equal(t.energy,72);
   assert.equal(typeof tacticalPlay(db,'skill',{type:'active',target:'leader'},now),'string');

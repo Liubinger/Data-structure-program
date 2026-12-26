@@ -4,10 +4,28 @@ const version = new URL(import.meta.url).search;
 const picture = file => './assets/cast/' + file + '.png' + version;
 
 function actor(name, file, lines, expressions = {}) {
+  if (file === 'sakiko') {
+    const sheet = './assets/cast/sakiko.svg' + version;
+    return { name, avatar:sheet+'#face', portrait:sheet+'#full', expressions, lines };
+  }
+  if(file==='taffy'){
+    expressions.excited=expressions.excitedPortrait='./assets/cast/taffy-laugh.webp';
+  }
   const avatar = picture(file);
-  const portrait = ['taffy','blue-maid','anon-plush'].includes(file) ? avatar : picture(file + '-full');
+  const portrait = ['taffy','anon-plush'].includes(file) ? avatar : picture(file + '-full');
   return { name, avatar, portrait, expressions, lines };
 }
+
+export const greetings = {
+  anon:'给你留了靠窗的位子！今天的第一张合照，咱俩先拍吧。',
+  tomori:'你来了。今天的第一句歌词，我想先念给你听。',
+  taki:'耳机分你一边。上次你说喜欢的那段，我重新录了。',
+  soyo:'还是上次那杯茶？这次正好放凉到你喜欢的温度了。',
+  rana:'猫把座位让给你了。今天想听哪首？',
+  taffy:'接好！这架纸飞机，今天只飞到你手里。',
+  sakiko:'上次没弹完的那一段，今天想先弹给你听。',
+  anon_doll:'口袋里有两颗糖。你先挑，我不偷看。'
+};
 
 export const cast = {
   tomori: actor('高松灯', 'tomori', {
@@ -36,9 +54,9 @@ export const cast = {
     start: '准备好了吗？塔菲要开始数啦。', pair: '这一对算你的。', combo: '你是不是偷偷练过了？',
     rush: '等等，塔菲数不过来了！', low: '时间不多了，别忘记提示呀。', lost: '这次不算，塔菲陪你再来。', won: '全找到了！说好要留一张给塔菲哦。'
   }),
-  deepseek: actor('DeepSeek','blue-maid',{
-    start:'今天的目标已经排好了。', pair:'好，记录下来。', combo:'节奏很稳定。', rush:'处理速度还在上升！',
-    low:'注意倒计时，先看相邻的照片。', won:'全部归档。', lost:'下一次换个顺序试试吧。'
+  sakiko: actor('丰川祥子','sakiko',{
+    start:'准备好了吗？那就从第一小节开始吧。', pair:'正好一对。', combo:'保持这个节奏。', rush:'真是令人惊喜！',
+    low:'时间不多了，先看相邻的照片。', won:'最后一个音，落得恰到好处。', lost:'没关系，明天再一起练习吧。'
   }),
   anon_doll: actor('爱音玩偶','anon-plush',{
     start:'把我放在桌角就好啦。', pair:'一模一样！', combo:'再抱一对。', rush:'口袋快装满啦！',
@@ -47,7 +65,7 @@ export const cast = {
 };
 
 // 前六种供简单局使用，普通局再加入两张独立头像。
-export const tiles = ['tomori','anon','taki','rana','soyo','taffy','deepseek','anon_doll']
+export const tiles = ['tomori','anon','taki','rana','soyo','taffy','sakiko','anon_doll']
   .map(id => ({ id, name: cast[id].name, src: cast[id].avatar }));
 
 export const chapters = [
@@ -99,5 +117,49 @@ export const chapters = [
       ['明天，还是这个时间见', 'rana', '嗯。明天见。'],
       ['下次换你来拍吧', 'taffy', '说定了！下次你也要站进镜头里哦。']
     ]
+  },
+  {
+    title:'没写地址的信', lead:'sakiko', partner:'anon_doll',
+    branches:['约定的时间到了。信还在。','相机已经架好，可镜头前只有一只玩偶。'],
+    intro:[['sakiko','信封上写的是明天。按这个地址，邮差每天都得再等一天。'],
+      ['anon_doll','那就把我也装进去。等有人打开，我就说，今天到啦！']],
+    end:[['sakiko','信背面有一行很浅的字。像是写在上一页，笔尖压下来的。'],
+      ['anon_doll','给……第一次上台的我。要把它送去哪儿？']],
+    choices:[['去找排练室的钥匙','sakiko','钥匙一直在门上。是有人在等我们。'],
+      ['把信放进吉他包','anon_doll','拉链别全拉上，留个缝，我也想听。']]
+  },
+  {
+    title:'半拍的空白', lead:'anon', partner:'taki',
+    branches:['门没锁！我还以为得爬窗呢。','谁在我包里塞了封信？还有一撮粉色的毛。'],
+    intro:[['anon','第一场演出前我写的。那天手抖，连自己的名字都写错了。'],
+      ['taki','可是前奏一响，你就没抖了。'],['anon','因为你多敲了一下鼓。我还以为自己进早了！']],
+    end:[['taki','那一下是给你的。台下太吵了，怕你听不见。'],['anon','今晚重录，要不要把它剪掉？']],
+    choices:[['保留那一拍','taki','行。下次也听着这一下进。'],['把它留在花絮里','anon','那花絮的名字就叫「立希的小秘密」。']]
+  },
+  {
+    title:'灯熄之前', lead:'tomori', partner:'soyo',
+    branches:['耳机里有一下很轻的鼓声。像敲门。','花絮的最后，有大家一起笑的声音。'],
+    intro:[['soyo','最后这张照片全黑了。按快门的时候刚好关了灯。'],
+      ['tomori','等一下。放大一点……窗户上，有五个人的影子。']],
+    end:[['soyo','把它放在相册的最后一页吧。'],['tomori','最后一页……可以留白吗？']],
+    choices:[['明天再拍一张','tomori','嗯。明天的我们，和今天会有一点不一样。'],
+      ['给下一封信留个位置','soyo','那就夹一只空信封。等你回来拆。']]
   }
+];
+
+export const second = {
+  anon:['吉他包的夹层','那天的拨片找到了！它一直卡在夹层里。','给你保管吧。下次上台前，我就有理由来找你了。'],
+  tomori:['雨的名字','以前写雨，我只写过淋湿的鞋。','现在还想写，两个人走在一把伞下的声音。'],
+  taki:['节拍器','今天没带节拍器。你能替我数四下吗？','慢了半拍……算了，今天就按你的速度来。'],
+  soyo:['第二杯茶','你来的时候水刚好开。','哪有什么碰巧。我记得你下课的时间呀。'],
+  rana:['空椅子','猫趴在你的椅子上睡着了。','别叫醒它。我的这把椅子够宽。'],
+  taffy:['返航','第一次飞回来的纸飞机，我还没拆。','因为一拆就飞不动啦。你读给我听吧。'],
+  sakiko:['四手联弹','谱子上有两个声部，一个人弹不了。','所以，我一直在等你来。'],
+  anon_doll:['口袋里的春天','今天口袋里多了一朵干花。','你低头看看，另一朵在你那边哦。']
+};
+
+export const exchanges = [
+  [['anon','sakiko'],['anon','祥子，这里的休止符，我总是数得太快。'],['sakiko','看我的手。等我抬起手腕，你再进来。']],
+  [['tomori','sakiko'],['tomori','祥子……这页谱子，我还能留着吗？'],['sakiko','当然。那行歌词，本来就是你写的。']],
+  [['anon','anon_doll'],['anon','等一下，合照里怎么有两个我？'],['anon_doll','今天我负责笑，你负责弹吉他！']]
 ];

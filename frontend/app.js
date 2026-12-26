@@ -1,19 +1,22 @@
-import { play, onClock, onState, onPair, stopVoice, voice } from './sound.js?v=voices2';
-import { api, session } from './api.js?v=team2';
-import { story } from './story.js?v=voices2';
-import { party } from './party.js?v=voices2';
-import { battle, setup, settle, team } from './skills.js?v=team2';
+import { meters, celebrate } from './encore.js?v=encore21';
+import { slide, pat, lite } from './presentation.js?v=encore21';
+import { play, onClock, onState, onPair, stopVoice, voice } from './sound.js?v=encore21';
+import { demo, developer } from './mode.js';
+import { showSlots } from './album.js?v=encore21';
+import { recordRoute, resetRoute } from './lab.js?v=encore21';
+import { api, session } from './api.js?v=encore21';
+import { story } from './story.js?v=encore21';
+import { party } from './party.js?v=encore21';
+import { award, profile, love, battle, setup, settle, team } from './skills.js?v=encore21';
 
 import { reason } from './skill-rules.js';
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
-const durations = { easy: 180, normal: 240 };
-const fruits = [
-  null, ['apple', '苹果'], ['lemon', '柠檬'], ['grape', '葡萄'], ['watermelon', '西瓜'],
-  ['strawberry', '草莓'], ['orange', '橙子'], ['pear', '梨'], ['blueberry', '蓝莓'],
-  ['cherry', '樱桃'], ['peach', '桃子'], ['banana', '香蕉'], ['pineapple', '菠萝'],
-  ['kiwi', '猕猴桃'], ['mango', '芒果'], ['tomato', '樱桃番茄'], ['avocado', '牛油果']
-];
+import { lobby, debug, scene, selectedChapter, options, describe } from './lobby.js?v=encore21';
+import { kinds, protectedCell } from './challenge.js?v=encore21';
+const durations = { easy: 180, normal: 240, hard:225 };
+let variant={kind:'story'};
+const label={easy:'简单',normal:'普通',hard:'困难'};
 const board = $('#board');
 const ranks = $('#ranks');
 const confirmBox = $('#confirm');
@@ -39,22 +42,37 @@ function show(id) {
 }
 
 function choose(container, level) {
+  if(container===$('#login') && demo){
+    const r=describe(level,{kind:'story'});
+    $('#tempo').textContent=r.seconds+' 秒限时　·　每 '+r.interval+' 秒随机重排';
+  }
   for (const button of container.querySelectorAll('[data-level]')) {
     button.setAttribute('aria-pressed', button.dataset.level === level);
   }
 }
 
+let roundTimer;
+function stopEndless(){
+  clearInterval(roundTimer);
+  $('#stopEndless').hidden=true;
+}
+$('#stopEndless').onclick=stopEndless;
 function loginScreen() {
+  stopEndless();
   story.reset();
+  if (!developer) showSlots();
+  resetRoute();
   game = null;
   paused = false;
   clearSelection();
   menu(false);
   board.replaceChildren();
   $('#name').textContent = '';
-  $('#nickname').value = '';
+  $('#nickname').value = developer ? '开发者' : '';
+  $('#slot').disabled = false;
   choose($('#login'), difficulty);
-  show('login');
+  lobby();
+  show(developer?'login':'home');
 }
 
 function time(seconds) {
@@ -64,9 +82,10 @@ function time(seconds) {
 
 function controls() {
   $('main').setAttribute('aria-busy', busy);
+  $('#slot').disabled = busy;
   for (const button of all('main button, main input')) button.disabled = busy;
   if (game?.status !== 'playing') return;
-  if (story.enabled) party.controls(busy || paused);
+  party.controls(busy || paused);
   board.inert = busy || paused;
   $('#cover').hidden = !paused;
   $('#pause').disabled = busy || paused;
@@ -94,16 +113,22 @@ function renderBoard() {
       cells.append(document.createElement('span'));
       return;
     }
-    const [file, label] = fruits[id];
     const tile = story.art(id);
     const button = document.createElement('button');
-    button.className = 'tile ' + (tile ? 'avatar' : file);
-    button.setAttribute('aria-label', '第' + (r + 1) + '行第' + (c + 1) + '列 ' + (tile?.name || label));
+    button.className = 'tile avatar';
+    if(game.ice?.includes(r*n+c)){
+      button.classList.add('iced');
+      button.disabled=true;
+      button.title='先消除上下左右的头像';
+    }
+    if(game.mistUntil>Date.now() && game.mist?.includes(r*n+c))button.classList.add('foggy');
+    if(protectedCell(game.lock,r,c))button.classList.add('locked');
+    button.setAttribute('aria-label', '第' + (r + 1) + '行第' + (c + 1) + '列 ' + tile.name);
     button.setAttribute('aria-pressed', 'false');
     const image = new Image();
     image.alt = '';
     image.draggable = false;
-    image.src = tile?.src || './assets/fruits/' + file + '.svg';
+    image.src = tile.src;
     button.append(image);
     button.addEventListener('click', () => select({ row: r, col: c }, button));
     cells.append(button);
@@ -112,30 +137,56 @@ function renderBoard() {
 }
 
 function display(state, receivedAt = Date.now()) {
-  if (game?.game_id !== state.game_id) paused = false;
+  if (game?.game_id !== state.game_id) {
+    resetRoute();
+    paused = false;
+  }
+  story.sync(state);
+  if(state.challenge) {
+    variant=state.challenge;
+    scene(state.chapter);
+  }
   onState(game,state);
   game = state;
-  if (story.enabled) battle(state);
+  battle(state);
   difficulty = state.difficulty;
   clearSelection();
   if (state.status !== 'playing') {
     paused = false;
+    $('#lab').close();
     $('#soundPanel').close();
     confirmBox.close('no');
     ranks.close();
     const won = state.status === 'won';
-    $('#outcome').src = './assets/fruits/' + (won ? 'pineapple' : 'lemon') + '.svg';
     $('#verdict').textContent = won ? '恭喜通关！' : (state.remaining_seconds ? '本局已结束' : '时间到啦');
-    $('#summary').textContent = (difficulty === 'easy' ? '简单' : '普通') + ' · ' + session().nickname;
+    $('#summary').textContent = label[difficulty] + ' · ' + session().nickname;
     $('#points').textContent = state.score;
+    $('#summary').textContent+=state.challenge?.kind==='training'?' · 训练成绩不入榜':'';
     $('#elapsed').textContent = time(state.elapsed ?? (durations[difficulty] - state.remaining_seconds));
     if (!won && state.tactics?.steps===0) $('#verdict').textContent = '步数用完了';
+    $('#result .ranking').hidden=developer||!!(state.challenge && state.challenge.kind!=='story');
+    const report=state.report;
+    $('#report').textContent=report?(won?report.rank+'　':'')+'最高 '+report.best+' 连 · 失误 '+report.misses+' · 道具 '+report.props+' · 冻结 '+report.freezes:'';
+    $('#grade').textContent=state.stars?'★'.repeat(state.stars)+'☆'.repeat(3-state.stars)+'　通关 / 剩时 ≥30% 且余 3 步 / 无道具':'';
+    $('#debugPanel').close();
+    $('#challengeBoss').hidden=!demo||!won||state.challenge?.kind!=='story';
     show('result');
-    if (story.enabled) {
-      settle(state);
-      party.results();
-    }
+    celebrate(state);
+    settle(state);
+    party.results();
     story.display(state);
+    stopEndless();
+    if(won && state.challenge?.kind==='endless'){
+      let left=6;
+      const cancel=$('#stopEndless');
+      cancel.hidden=false;
+      cancel.textContent='停止自动挑战 · '+left+' s';
+      roundTimer=setInterval(()=>{
+        if(document.hidden || busy || document.querySelector('dialog[open]'))return;
+        cancel.textContent='停止自动挑战 · '+(--left)+' s';
+        if(!left) $('#nextChapter').click();
+      },1000);
+    }
     return;
   }
 
@@ -147,34 +198,59 @@ function display(state, receivedAt = Date.now()) {
   $('#hints').textContent = state.hints_left;
   $('#shuffles').textContent = state.shuffles_left;
   choose($('#game'), difficulty);
+  $('#game .levels').hidden=['daily','custom','endless'].includes(state.challenge?.kind);
+  $('#partnerPhoto').dataset.id=team()[0].id;
   renderBoard();
+  $('#shiftTime').hidden=!state.nextShuffle;
+  $('#playfield').classList.toggle('timed',!!state.nextShuffle);
+  shiftReadout();
   show('game');
   story.display(state);
   $('#budget').textContent = state.tactics ? '剩余' : '待消';
   if (state.tactics) {
-    $('#leftPairs').textContent = state.tactics.steps + ' 步';
+    $('#leftPairs').textContent = state.cheats?.steps?'∞ 步':state.tactics.steps + ' 步';
+    if(state.challenge){
+      const c=state.challenge;
+      if(c.kind!=='story'){
+        $('#episode').textContent=kinds[c.kind];
+        $('#episodeName').textContent=({training:'不限时 · 不限步',boss:'第 '+(state.chapter+1)+' 章 · 冰雾合奏',ice:'相邻消除解冻',mist:'重排后短暂遮挡',endless:'第 '+c.round+' 轮',daily:c.day,solo:team()[0].name,custom:c.size+'×'+c.size})[c.kind];
+      }
+
+      $('#playfield').dataset.level=c.size>=10?'hard':c.size===8?'normal':'easy';
+    }
     const path = state.tactics.forecast[0];
     if(path) {
       drawPath(path);
       for (const point of [path[0],path.at(-1)]) cellAt(point).classList.add('hinted');
     }
   }
-  story.clock(state.remaining_seconds, durations[difficulty], time(state.remaining_seconds));
+  story.clock(state.remaining_seconds, state.challenge?.seconds||durations[difficulty],state.cheats?.time?'∞':time(state.remaining_seconds));
 }
 
-async function start(level) {
+async function start(level,auto=false) {
+  stopEndless();
   if (game?.status === 'playing') {
     const { state } = await api.abandon(game);
     game = state;
+    clearSelection();
+    board.replaceChildren();
   }
   difficulty = level;
-  await story.before(level);
-  display((await api.create(level, story.enabled ? setup() : null)).state);
+  scene(story.index);
+  if(!auto)await story.before(level,demo?{...variant,...describe(level,variant)}:null);
+  scene(story.index);
+  const partyData={...setup(),challenge:variant};
+  display((await api.create(level, partyData, story.index)).state);
 }
 
 async function restore() {
   if (!session()) return loginScreen();
   const { state } = await api.active();
+  if (state && !state.tactics) {
+    loginScreen();
+    toast('旧版对局已停止支持，请重新进入剧情。');
+    return;
+  }
   if (state) display(state);
   else if (story.finished) {
     try {
@@ -186,6 +262,7 @@ async function restore() {
     }
   } else {
     game = null;
+    if(demo && story.preparing)variant=story.preparing;
     await start(story.level || difficulty);
   }
 }
@@ -256,13 +333,14 @@ async function animateMatch(path) {
   cellAt(path.at(-1)).classList.add('matched');
   story.sparks(cellAt(path[0]));
   story.sparks(cellAt(path.at(-1)));
-  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 360;
+  const duration = lite() ? 120 : 360;
   await new Promise(resolve => setTimeout(resolve, duration));
   for (const stroke of line.children) stroke.removeAttribute('points');
 }
 
 function select(point, button) {
   if (busy || paused) return;
+  button.classList.remove('foggy');
   notice.hidden = true;
   if (button === selected?.button) { play('tile_cancel',.55); return clearSelection(); }
   if (!selected) play('tile_select',.62);
@@ -279,14 +357,15 @@ function select(point, button) {
     story.match(result.matched,t?.combo);
     const receivedAt = Date.now();
     if (result.matched) {
+      recordRoute(game.board, result.path, result.reshuffled);
       await animateMatch(result.path);
       if (result.reshuffled) play("board_recover");
       if (result.reshuffled) toast('暂无可消除的组合，已自动重排');
     } else if (result.state.status === 'playing') {
-      toast(story.enabled ? '这两张照片不能相连' : '这两个水果不能相连');
+      toast('这两张照片不能相连');
     }
     display(result.state, receivedAt);
-    if (t && !result.reshuffled && (!result.matched || t.note.includes('免费') || t.note.includes('拥抱'))) toast(t.note);
+    if (t && !result.reshuffled && (!result.matched || t.note.includes('免费') || t.note.includes('拥抱') || t.note.includes('冻结'))) toast(t.note);
   });
 }
 
@@ -303,7 +382,9 @@ async function castSkill(skill) {
   } finally {
     await animation;
   }
+  const before=game.board;
   display(result.state,received);
+  if(game.status==='playing')await slide(board,before,game.board);
   toast(result.state.tactics.note);
 }
 $('#activeSkill').onclick = () => run(() => castSkill(team()[0].activeSkill));
@@ -317,7 +398,17 @@ $('#entry').onsubmit = event => {
     return;
   }
   run(async () => {
+    const slot = $('#slot').value;
+    variant=demo?options():{kind:'story'};
+    if(['daily','endless','custom'].includes(variant.kind)){
+      difficulty=({4:'easy',6:'easy',8:'normal',10:'hard'})[describe(difficulty,variant).size];
+    }
+    if(variant.kind==='custom' && variant.pool.length<2)return toast('至少选择两名角色');
+
     await api.login(nickname);
+    story.load(slot);
+    if(variant.kind==='boss')story.go(variant.boss);
+    if(selectedChapter!==undefined && variant.kind==='story') story.go(selectedChapter);
     await start(difficulty);
   });
 };
@@ -329,16 +420,30 @@ $('#hint').onclick = () => run(async () => {
 });
 
 $('#shuffle').onclick = () => run(async () => {
+  const before=game.board;
   display((await api.shuffle(game)).state);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    board.animate([{ opacity: 0.4 }, { opacity: 1 }], 260);
-  }
-  toast(story.enabled ? '已重新排列照片' : '已重新排列水果');
+  if(game.status==='playing')await slide(board,before,game.board);
+  toast('已重新排列照片');
 });
 
 $('#talkPartner').onclick = () => {
   if (paused || busy || game?.status!=='playing') return;
   const id = team()[0].id;
+  pat($('#partnerPhoto'),love(id));
+  profile.run.taps = (profile.run.taps || 0) + 1;
+  if(profile.run.taps===3){
+    const text=team()[0].dialogue[love(id)>=10?2:1];
+    $('#reaction').textContent=text;
+    return voice(id,'line:'+text,true);
+  }
+  if (id === 'taffy') {
+    if (profile.run.taps === 5) {
+      award('laugh');
+      $('#partnerPhoto').src = team()[0].skillImage;
+      $('#reaction').textContent = '第五下啦……忍不住了，哈哈哈哈！';
+      return voice(id,'laugh',true);
+    }
+  }
   const events = id==='taffy' ? ['touch','laugh','meow','confused','mock'] : ['touch'];
   voice(id,events[Math.floor(Math.random()*events.length)],true);
 };
@@ -365,8 +470,17 @@ function ask(question, action) {
 }
 
 $('#restart').onclick = () => ask('重新开始本局？', () => start(difficulty));
+$('#challengeBoss').onclick=()=>run(()=>{
+  variant={kind:'boss',boss:story.index};
+  return start(difficulty);
+});
 $('#again').onclick = () => run(() => start(difficulty));
 $('#nextChapter').onclick = () => run(() => {
+  if(variant.kind==='endless'){
+    variant={...variant,round:variant.round+1};
+    const size=describe(difficulty,variant).size;
+    return start(size===10?'hard':size===8?'normal':'easy',true);
+  }
   story.next();
   return start(difficulty);
 });
@@ -391,11 +505,11 @@ $('#logout').onclick = () => ask('退出并更换昵称？', async () => {
 async function ranking(level) {
   const request = ++rankingRequest;
   choose(ranks, level);
-  const body = $('tbody');
+  const body = ranks.querySelector('tbody');
   body.replaceChildren();
   $('#empty').textContent = '加载中…';
   if (!ranks.open) ranks.showModal();
-  $('.list').scrollTop = 0;
+  ranks.querySelector('.list').scrollTop = 0;
   try {
     const { items } = await api.ranking(level);
     if (request !== rankingRequest) return;
@@ -429,14 +543,44 @@ for (const button of all('button[data-level]')) {
 }
 
 // 仅插值显示。后台标签页恢复或本地读数到零时向服务端确认胜负。
+function shiftReadout(){
+  meters(game);
+  if(!game?.nextShuffle){board.classList.remove('warning');return;}
+  const left=Math.max(0,(game.nextShuffle-Date.now())/1000);
+  const frozen=Math.max(0,((game.freezeUntil||0)-Date.now())/1000);
+  $('#shiftTime').textContent=(frozen?'冻结 '+frozen.toFixed(1):(game.lock?'保护 · ':'')+'重排 '+left.toFixed(1))+' s';
+  $('#shiftTime').classList.toggle('soon',left<=.5);
+  board.classList.toggle('warning',left<=.5);
+}
+async function syncBoard(){
+  const old=game,point=selected?.point;
+  const {state}=await api.get(game.game_id,point);
+  display(state);
+  if(state.status!=='playing')return;
+  if(point && old.board[point.row][point.col]===state.board[point.row][point.col]){
+    const button=cellAt(point);
+    button.classList.add('selected');
+    button.setAttribute('aria-pressed','true');
+    selected={point,button};
+  }
+  if(old.shuffleCount!==state.shuffleCount){
+    play('board_recover',.3);
+    await slide(board,old.board,state.board);
+  }
+}
 function updateClock() {
   if (game?.status !== 'playing' || $('#game').hidden) return;
-  const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-  $('#time').textContent = time(seconds);
-  if (!paused) onClock(seconds,game.tactics);
-  story.clock(seconds, durations[difficulty], time(seconds));
+  const seconds = game.cheats?.time ? game.remaining_seconds : Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  $('#time').textContent = game.cheats?.time?'∞':time(seconds);
+  shiftReadout();
+  if(seconds && game.nextShuffle && Date.now()>=game.nextShuffle && !busy && !paused) {
+    return run(syncBoard);
+  }
+  if (!paused && !game.cheats?.time) onClock(seconds,game.tactics);
+  story.clock(seconds, game.challenge?.seconds||durations[difficulty], time(seconds));
   $('#time').classList.toggle('urgent', seconds <= 15);
   if (game.tactics) {
+    if(game.cheats?.time)$('#watch').textContent='∞';
     party.refresh(busy || paused);
     if (!seconds && $('#aim').open) $('#aim').close('cancel');
     if (seconds && !busy && !paused && game.tactics.pulses && Date.now()>=game.tactics.nextPulse) {
@@ -449,11 +593,37 @@ function updateClock() {
   }
   if (!seconds && !busy) run(async () => display((await api.get(game.game_id)).state));
 }
-setInterval(updateClock, 250);
+setInterval(updateClock, 100);
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && game?.status === 'playing' && !$('#game').hidden) {
-    run(async () => display((await api.get(game.game_id)).state));
+    run(syncBoard);
   }
 });
-story.init(!!session());
+$('#devSwitch').hidden = !demo;
+if (developer) {
+  $('#devSwitch').href = '?mock=1';
+  $('#devSwitch').textContent = '返回普通模式';
+  $('#devNotice').hidden = false;
+  $('#slot').hidden = true;
+  $('#devTools').hidden = false;
+  for (const b of all('.ranking')) b.hidden = true;
+  for (const b of all('.devJump')) {
+    b.hidden = false;
+    b.onclick = () => {
+      if (game?.status === 'playing') ask('结束当前开发局，返回编队选关？', () => start(difficulty));
+      else run(() => start(difficulty));
+    };
+  }
+}
+if(demo) for(const b of all('[data-level=hard]')) b.hidden=false;
+$('#toHome').onclick=()=>run(async()=>{await api.logout();loginScreen();});
+debug(()=>game,cmd=>run(async()=>display((await api.debug(game,cmd)).state)));
 run(restore);
+
+// 正常对局可恢复。仅在提交中、编队或未完成的剧情中提示刷新。
+window.addEventListener('beforeunload',event=>{
+  if(!$('#prep').hidden || !$('#cinema').hidden || (busy && game?.status==='playing')){
+    event.preventDefault();
+    event.returnValue=true;
+  }
+});
