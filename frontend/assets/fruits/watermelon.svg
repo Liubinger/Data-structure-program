@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>西瓜</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#ffae95"/><stop offset="0.41" stop-color="#ff625b"/><stop offset="0.8" stop-color="#ed3e53"/><stop offset="1" stop-color="#c52b54"/></radialGradient>
+    <radialGradient id="leaf" cx="54%" cy="0%" r="91%"><stop offset="0" stop-color="#e9f797"/><stop offset="0.5" stop-color="#a1cc43"/><stop offset="1" stop-color="#518f37"/></radialGradient>
+  </defs>
+  <g transform="rotate(37 50 50)">
+    <path d="M5 35H95A45 45 0 0 1 5 35" fill="url(#leaf)"/>
+    <path d="M9 35H91A41 41 0 0 1 9 35" fill="#fff4b9"/>
+    <path d="M13 35H87A37 37 0 0 1 13 35" fill="url(#skin)"/>
+    <ellipse cx="26" cy="44" rx="2.5" ry="3.7" fill="#55274a" transform="rotate(-50 26 44)"/>
+    <ellipse cx="26.65" cy="43" rx="0.8" ry="1.2" fill="#c08092" transform="rotate(-50 26.65 43)"/>
+    <ellipse cx="40" cy="55" rx="2.5" ry="3.7" fill="#55274a" transform="rotate(-27 40 55)"/>
+    <ellipse cx="40.65" cy="54" rx="0.8" ry="1.2" fill="#c08092" transform="rotate(-27 40.65 54)"/>
+    <ellipse cx="50" cy="43" rx="2.5" ry="3.7" fill="#55274a"/>
+    <ellipse cx="50.65" cy="42" rx="0.8" ry="1.2" fill="#c08092"/>
+    <ellipse cx="61" cy="56" rx="2.5" ry="3.7" fill="#55274a" transform="rotate(22 61 56)"/>
+    <ellipse cx="61.65" cy="55" rx="0.8" ry="1.2" fill="#c08092" transform="rotate(22 61.65 55)"/>
+    <ellipse cx="74" cy="44" rx="2.5" ry="3.7" fill="#55274a" transform="rotate(52 74 44)"/>
+    <ellipse cx="74.65" cy="43" rx="0.8" ry="1.2" fill="#c08092" transform="rotate(52 74.65 43)"/>
+    <ellipse cx="50" cy="64" rx="2.5" ry="3.7" fill="#55274a"/>
+    <ellipse cx="50.65" cy="63" rx="0.8" ry="1.2" fill="#c08092"/>
+  </g>
+</svg>

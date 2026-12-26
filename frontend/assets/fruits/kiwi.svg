@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>猕猴桃</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#d9f880"/><stop offset="0.41" stop-color="#b4d949"/><stop offset="0.8" stop-color="#7db32b"/><stop offset="1" stop-color="#59932e"/></radialGradient>
+    <radialGradient id="peel" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#daa65c"/><stop offset="0.5" stop-color="#976331"/><stop offset="1" stop-color="#704322"/></radialGradient>
+  </defs>
+  <ellipse cx="50" cy="51" rx="39" ry="40" fill="url(#peel)" transform="rotate(25 50 51)"/>
+  <ellipse cx="50" cy="49" rx="36.5" ry="36.5" fill="url(#skin)"/>
+  <g transform="rotate(0 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(15 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(30 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(45 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(60 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(75 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(90 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(105 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(120 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(135 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(150 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(165 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(180 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(195 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(210 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(225 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(240 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(255 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(270 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(285 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(300 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(315 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(330 50 49)">
+    <path d="M47 41L50 23L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="28" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <g transform="rotate(345 50 49)">
+    <path d="M47 41L50 18L52 41Z" fill="#eef4a0" opacity=".6"/>
+    <ellipse cx="50" cy="31" rx="1.34" ry="2.6" fill="#473934"/>
+  </g>
+  <ellipse cx="50" cy="49" rx="10" ry="13" fill="#fff7c0" transform="rotate(-15 50 49)"/>
+</svg>

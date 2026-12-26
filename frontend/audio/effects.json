@@ -1,0 +1,326 @@
+{
+ "ui_hover": [
+  0,
+  1407
+ ],
+ "ui_click": [
+  3007,
+  2327
+ ],
+ "ui_confirm": [
+  6934,
+  11910
+ ],
+ "ui_cancel": [
+  20444,
+  7267
+ ],
+ "ui_open": [
+  29311,
+  7652
+ ],
+ "ui_close": [
+  38563,
+  7733
+ ],
+ "ui_switch": [
+  47896,
+  3893
+ ],
+ "ui_error": [
+  53389,
+  10684
+ ],
+ "ui_unlock": [
+  65673,
+  38631
+ ],
+ "ui_reward": [
+  105904,
+  33741
+ ],
+ "tile_select": [
+  141245,
+  4444
+ ],
+ "tile_cancel": [
+  147289,
+  5626
+ ],
+ "tile_match": [
+  154515,
+  14417
+ ],
+ "tile_miss": [
+  170532,
+  9289
+ ],
+ "tile_connect": [
+  181421,
+  4631
+ ],
+ "tile_disappear": [
+  187652,
+  4431
+ ],
+ "combo_02": [
+  193683,
+  12862
+ ],
+ "combo_03": [
+  208145,
+  11508
+ ],
+ "combo_04": [
+  221253,
+  10754
+ ],
+ "combo_05": [
+  233607,
+  9576
+ ],
+ "combo_high": [
+  244783,
+  25151
+ ],
+ "hint": [
+  271534,
+  12051
+ ],
+ "shuffle": [
+  285185,
+  14225
+ ],
+ "tile_move": [
+  301010,
+  6285
+ ],
+ "tile_rotate": [
+  308895,
+  9151
+ ],
+ "board_recover": [
+  319646,
+  17126
+ ],
+ "energy_gain": [
+  338372,
+  5970
+ ],
+ "energy_full": [
+  345942,
+  35605
+ ],
+ "skill_ready": [
+  383147,
+  29917
+ ],
+ "skill_activate": [
+  414664,
+  13159
+ ],
+ "skill_cutin": [
+  429423,
+  14712
+ ],
+ "skill_ultimate": [
+  445735,
+  34341
+ ],
+ "skill_passive": [
+  481676,
+  6799
+ ],
+ "skill_assist": [
+  490075,
+  17301
+ ],
+ "skill_cooldown": [
+  508976,
+  9379
+ ],
+ "skill_combo": [
+  519955,
+  23935
+ ],
+ "buff_start": [
+  545490,
+  16127
+ ],
+ "buff_end": [
+  563217,
+  10239
+ ],
+ "shield_gain": [
+  575056,
+  19666
+ ],
+ "shield_break": [
+  596322,
+  11282
+ ],
+ "emergency_save": [
+  609204,
+  43587
+ ],
+ "anon_active": [
+  654391,
+  31359
+ ],
+ "anon_ultimate": [
+  687350,
+  40551
+ ],
+ "tomori_active": [
+  729501,
+  30171
+ ],
+ "tomori_ultimate": [
+  761272,
+  48262
+ ],
+ "taki_active": [
+  811134,
+  10111
+ ],
+ "taki_ultimate": [
+  822845,
+  20479
+ ],
+ "soyo_active": [
+  844924,
+  20532
+ ],
+ "soyo_ultimate": [
+  867056,
+  27749
+ ],
+ "rana_active": [
+  896405,
+  20207
+ ],
+ "rana_ultimate": [
+  918212,
+  44669
+ ],
+ "taffy_active": [
+  964481,
+  10346
+ ],
+ "taffy_ultimate": [
+  976427,
+  29241
+ ],
+ "deepseek_active": [
+  1007268,
+  13199
+ ],
+ "deepseek_ultimate": [
+  1022067,
+  49293
+ ],
+ "anon_doll_active": [
+  1072960,
+  7714
+ ],
+ "anon_doll_ultimate": [
+  1082274,
+  42111
+ ],
+ "dialog_open": [
+  1125985,
+  8000
+ ],
+ "dialog_next": [
+  1135585,
+  1999
+ ],
+ "dialog_type": [
+  1139184,
+  1157
+ ],
+ "dialog_choice": [
+  1141941,
+  8652
+ ],
+ "dialog_history": [
+  1152193,
+  9666
+ ],
+ "dialog_skip": [
+  1163459,
+  8693
+ ],
+ "affection_up": [
+  1173752,
+  35199
+ ],
+ "affection_level": [
+  1210551,
+  32095
+ ],
+ "story_unlock": [
+  1244246,
+  20359
+ ],
+ "chapter_start": [
+  1266205,
+  34229
+ ],
+ "chapter_end": [
+  1302034,
+  23962
+ ],
+ "scene_transition": [
+  1327596,
+  11130
+ ],
+ "game_start": [
+  1340326,
+  19865
+ ],
+ "countdown_03": [
+  1361791,
+  5581
+ ],
+ "time_warning": [
+  1368972,
+  22187
+ ],
+ "time_tick": [
+  1392759,
+  3934
+ ],
+ "steps_warning": [
+  1398293,
+  11189
+ ],
+ "pause": [
+  1411082,
+  9048
+ ],
+ "resume": [
+  1421730,
+  5866
+ ],
+ "victory": [
+  1429196,
+  41929
+ ],
+ "defeat": [
+  1472725,
+  35891
+ ],
+ "score_count": [
+  1510216,
+  1852
+ ],
+ "rank_update": [
+  1513668,
+  9861
+ ],
+ "new_record": [
+  1525129,
+  39972
+ ]
+}
