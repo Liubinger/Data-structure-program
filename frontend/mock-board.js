@@ -55,11 +55,22 @@ export function predict(board,count,ice=[]) {
 function swap(b,a,z) {
   [b[a.row][a.col],b[z.row][z.col]]=[cell(b,z),cell(b,a)];
 }
-function random(list) { return list[Math.floor(Math.random()*list.length)]; }
+// 每日挑战把各类随机序列的游标随快照保存。技能不会消耗定时重排的随机数。
+export function drawRandom(state,stream) {
+  const c=state.challenge;
+  if(c?.kind!=='daily')return Math.random();
+  const cursors=c.cursors??={};
+  const salt={deal:0,auto:1171,shuffle:2371,skill:3571,reward:4771}[stream];
+  const seed=cursors[stream]??(Number(c.day.replaceAll('-',''))+salt);
+  cursors[stream]=(Math.imul(seed,1664525)+1013904223)>>>0;
+  return cursors[stream]/4294967296;
+}
 
 // 在副本上尝试，拒绝无变化、死局或越界操作；不会改动范围外格子。
 export function move(state,kind,target={}) {
   const original=state.board, n=original.length;
+  const stream=kind==='shuffle'?(target.fixed?'auto':'shuffle'):'skill';
+  const pick=list=>list[Math.floor(drawRandom(state,stream)*list.length)];
   const valid=x=>Number.isInteger(x) && x>=0 && x<n;
   const {axis,index,top,left,bottom,right}=target;
   if (kind==='rotate' && (!['row','col'].includes(axis) || !valid(index))) return false;
@@ -75,12 +86,12 @@ export function move(state,kind,target={}) {
         else b[(i+1)%n][index]=original[i][index];
       }
     } else if (['region','shuffle'].includes(kind)) {
-      for(let i=list.length-1;i>0;i--) swap(b,list[i],list[Math.floor(Math.random()*(i+1))]);
+      for(let i=list.length-1;i>0;i--) swap(b,list[i],list[Math.floor(drawRandom(state,stream)*(i+1))]);
     } else {
       let pool=[...list];
       const limit=kind==='field'?1:kind==='laugh'?2:3;
       for(let i=0;i<limit && pool.length>1;i++) {
-        const a=random(pool), z=random(pool.filter(p=>cell(b,p)!==cell(b,a)));
+        const a=pick(pool), z=pick(pool.filter(p=>cell(b,p)!==cell(b,a)));
         if(!z) break;
         swap(b,a,z);
         pool=pool.filter(p=>p!==a && p!==z);

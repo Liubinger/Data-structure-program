@@ -1,4 +1,4 @@
-import { currentId, oldIds, byId, roster, bondStory, upgrade } from './characters.js?v=encore21';
+import { currentId, oldIds, byId, roster, bondStory, upgrade } from './characters.js';
 
 import { developer, environment } from './mode.js';
 

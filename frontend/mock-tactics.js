@@ -1,7 +1,7 @@
 // 仅由 Mock 服务调用。技能、配对、步数、时钟和胜负在同一个版本中提交。
-import { byId, links } from './characters.js?v=encore21';
+import { byId, links } from './characters.js';
 
-import { route, move, predict, repair } from './mock-board.js';
+import { route, move, predict, repair, drawRandom } from './mock-board.js';
 
 import { cost, meter, reason } from './skill-rules.js';
 
@@ -13,7 +13,7 @@ export function initBattle({ids,upgraded},size) {
     rescue:false, echo:0, chorus:0, turbo:0, field:0, pulses:0, forecast:[], note:'' };
 }
 const has=(t,key)=>t.bonuses.includes(key);
-const chance=(t,base)=>Math.random()<base+(has(t,'luck') ? 0.2 : 0);
+const chance=(s,base)=>drawRandom(s,'reward')<base+(has(s.tactics,'luck') ? 0.2 : 0);
 function charge(t,key,amount,now) {
   const rate=1+(has(t,'compute') ? 0.2 : 0)+(t.turbo>now ? 0.5 : 0);
   t[key]=Math.min(key==='energy'?100:60,t[key]+Math.round(amount*rate));
@@ -107,7 +107,7 @@ function pulse(s,now) {
     t.nextPulse+=4000;
     const moved=move(s,'field');
     if(moved) t.forecast=[];
-    const extra=chance(t,.4);
+    const extra=chance(s,.4);
     if(extra) t.steps++;
     notes.push((moved?'换位':'无可换位')+(extra?' +1 步':''));
   }
@@ -139,13 +139,13 @@ function cast(s,{type,target},now) {
       if(!moved && kind!=='encore') return '无法安全换位，请换个目标，未消耗能量';
       if(moved) t.forecast=[];
       if(kind==='jam') {
-        if(chance(t,.3)) { t.steps++; note+=' · +1 步'; } else note+=' · 换位完成';
+        if(chance(s,.3)) { t.steps++; note+=' · +1 步'; } else note+=' · 换位完成';
       }
       if(kind==='laugh') {
-        if(chance(t,.3)) { t.shields++; note+=' · 护盾 +1'; } else note+=' · 换位完成';
+        if(chance(s,.3)) { t.shields++; note+=' · 护盾 +1'; } else note+=' · 换位完成';
       }
       if(kind==='encore') {
-        if(chance(t,.5)) { t.steps+=3; note+=' · +3 步'; }
+        if(chance(s,.5)) { t.steps+=3; note+=' · +3 步'; }
         else { t.shields+=2; note+=' · 护盾 +2'; }
       }
       break;

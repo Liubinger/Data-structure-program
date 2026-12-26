@@ -1,9 +1,9 @@
 import { obstacles } from './obstacles.js';
-import { deal, advanceShuffle, stars, rhythm, report } from './challenge.js?v=encore21';
-import { initBattle, tacticalPlay, expire } from './mock-tactics.js?v=encore21';
+import { deal, advanceShuffle, stars, rhythm, report } from './challenge.js';
+import { initBattle, tacticalPlay, expire } from './mock-tactics.js';
 const durations = { easy:180, normal:240, hard:225 };
 import { developer } from './mode.js';
-import { currentId } from './characters.js?v=encore21';
+import { currentId } from './characters.js';
 const dbKey = developer ? 'link.devMock' : 'link.mock';
 function load() {
   const db = JSON.parse(sessionStorage.getItem(dbKey)) || { scores: [] };

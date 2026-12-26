@@ -1,10 +1,10 @@
-import { lite } from './presentation.js?v=encore21';
+import { lite } from './presentation.js';
 import { routes, finales, finaleFor } from './routes.js';
-import { play, voice, stopVoice, speaking } from './sound.js?v=encore21';
-import { cast, chapters, tiles, greetings, exchanges } from './chapters.js?v=encore21';
-import { party } from './party.js?v=encore21';
+import { play, voice, stopVoice, speaking } from './sound.js';
+import { cast, chapters, tiles, greetings, exchanges } from './chapters.js';
+import { party } from './party.js';
 import { developer, demo } from './mode.js';
-import { profile, save as store, loadSlot, award, trackPair, love, answer as rewardChoice, team, resetParty } from './skills.js?v=encore21';
+import { profile, save as store, loadSlot, award, trackPair, love, answer as rewardChoice, team, resetParty } from './skills.js';
 
 const $ = selector => document.querySelector(selector);
 const cinema = $('#cinema');
@@ -279,6 +279,7 @@ function boardState(state) {
   const values = state.board.flat().filter(Boolean);
   if (gameId !== state.game_id) {
     gameId = state.game_id;
+    $('#chain').hidden=true;
     streak = lastMatch = 0;
     warned = false;
     types = progress.boardId === gameId ? progress.types : [...new Set(values)].sort((a, b) => a - b);
@@ -287,10 +288,13 @@ function boardState(state) {
     $('#episode').textContent = episode();
     $('#episodeName').textContent = chapter().title;
     if(state.challenge?.label) $('#episodeName').textContent=state.challenge.label;
-    // 仅作关卡目标展示，每对 100 分。实际成绩和胜负始终读取 API。
-    $('#target').textContent = state.board.length ** 2 / 2 * 100;
     react('start');
   }
+  const total=state.challenge?.pairs??state.board.length**2/2;
+  const cleared=total-values.length/2;
+  $('#target').textContent=cleared+'/'+total+' 对';
+  $('#cleared').max=total;
+  $('#cleared').value=cleared;
   $('#current').textContent = state.score;
   $('#pairs').textContent = values.length / 2;
   $('#leftPairs').textContent = values.length / 2 + ' 对';
@@ -463,12 +467,13 @@ export const story = {
       react('low');
     }
   },
-  match(success, combo) {
+  match(success, combo, confirmed) {
     const now = performance.now();
-    streak = success ? ((combo ?? (now - lastMatch < 4500)) ? streak + 1 : 1) : 0;
+    streak = confirmed ?? (success ? ((combo ?? (now - lastMatch < 4500)) ? streak + 1 : 1) : 0);
+    if(!success)$('#chain').hidden=true;
     lastMatch = now;
     trackPair(success, streak);
-    if([3,5,10,15].includes(streak)){
+    if(streak===3 || (streak && streak%5===0)){
       const chain=$('#chain');
       chain.hidden=false;
       chain.textContent=streak+' COMBO';

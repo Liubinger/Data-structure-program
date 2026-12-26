@@ -1,11 +1,11 @@
-import { pat } from './presentation.js?v=encore21';
+import { pat } from './presentation.js';
 import { developer, demo, environment } from './mode.js';
-import { roster,byId } from './characters.js?v=encore21';
-import { chapters,greetings } from './chapters.js?v=encore21';
-import { profile, readSlot, loadSlot, love, unlocked, save } from './skills.js?v=encore21';
-import { voice,stopVoice, changeMusic } from './sound.js?v=encore21';
-import { showSlots, titles } from './album.js?v=encore21';
-import { kinds,rules } from './challenge.js?v=encore21';
+import { roster,byId } from './characters.js';
+import { chapters,greetings } from './chapters.js';
+import { profile, readSlot, loadSlot, love, unlocked, save } from './skills.js';
+import { voice,stopVoice, changeMusic } from './sound.js';
+import { showSlots, titles } from './album.js';
+import { kinds,rules,dayKey } from './challenge.js';
 const $=id=>document.getElementById(id);
 export let selectedChapter;
 const choiceKey='link.selected.'+environment;
@@ -68,6 +68,12 @@ $('backHome').onclick=()=>{
 $('devLink').hidden=!demo;
 $('variant').hidden=!demo;
 $('variant').onchange=()=>{
+  const daily=$('variant').value==='daily';
+  $('dailyInfo').hidden=!daily;
+  if(daily){
+    const best=readSlot($('slot').value)?.records?.['day-'+dayKey()]?.score;
+    $('dailyInfo').textContent='160 秒 · 每 3 秒重排 · '+(best?'今日最佳 '+best+' 分':'今天还未通关');
+  }
   $('bossChapter').hidden=$('variant').value!=='boss';
   $('custom').hidden=$('variant').value!=='custom';
   for(const input of $('custom').querySelectorAll('input')) input.setCustomValidity('');
@@ -85,6 +91,7 @@ for(const c of roster){
 }
 $('slot').onchange=()=>{
   selectedChapter=undefined;
+  if($('variant').value==='daily')$('variant').onchange();
   if($('slot').value) sessionStorage.setItem(choiceKey,$('slot').value);
 };
 export function options(){

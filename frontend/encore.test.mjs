@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deal,advanceShuffle,rhythm} from './challenge.js';
+import {deal,advanceShuffle,rhythm,report} from './challenge.js';
 import {initBattle,tacticalPlay} from './mock-tactics.js';
 import {obstacles} from './obstacles.js';
-import {predict,route} from './mock-board.js';
+import {predict,route,move,drawRandom} from './mock-board.js';
 
 function setup(kind='story',chapter=0,level='easy'){
   const s={...deal(level,{kind}),score:0,status:'playing',revision:0,chapter,hints_left:3,shuffles_left:2};
@@ -88,4 +88,36 @@ for(const kind of ['ice','mist','boss'])test(kind+' · 每轮洗牌后仍可完�
     assert.equal(s.status,'won');
     assert.equal(s.board.flat().some(Boolean),false);
   }
+});
+
+test('每日挑战 · 同一日期相同操作，刷新前后的自动重排、手动重排和随机技能均一致',()=>{
+  function daily(){
+    return {...deal('normal',{kind:'daily'},'anon','2026-12-27'),status:'playing',interval:3,nextShuffle:3000,revision:0};
+  }
+  const a=daily();
+  let b=daily();
+  for(let i=1;i<=12;i++){
+    b=JSON.parse(JSON.stringify(b));
+    for(const game of [a,b]){
+      if(i===3)move(game,'shuffle');
+      if(i===5)move(game,'jam');
+      assert.equal(advanceShuffle(game,i*3000,{row:1,col:2}),true);
+    }
+    assert.deepEqual(a.board,b.board);
+    assert.equal(drawRandom(a,'reward'),drawRandom(b,'reward'));
+  }
+  const c=daily(),d=daily();
+  drawRandom(c,'skill');
+  drawRandom(c,'reward');
+  assert.equal(drawRandom(c,'auto'),drawRandom(d,'auto'));
+});
+test('评级明细与 SS / SSS 门槛一致，手动道具单独计入',()=>{
+  const s=setup().state;
+  s.status='won';
+  s.remaining_seconds=99;
+  s.tactics.bestChain=5;
+  assert.equal(report(s).rank,'SSS');
+  s.hints_left--;
+  assert.equal(report(s).rank,'SS');
+  assert.deepEqual(report(s).criteria,{time30:true,time55:true,noProps:false,clean:true,chain:true});
 });

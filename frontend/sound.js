@@ -1,5 +1,5 @@
 // 一次解码音效合集。索引使用原始 32 kHz 采样点，播放时换算为秒。
-import { cast } from './chapters.js?v=encore21';
+import { cast } from './chapters.js';
 const panel = document.querySelector('#soundPanel');
 const music = new Audio();
 music.loop = true;

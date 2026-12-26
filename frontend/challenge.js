@@ -1,6 +1,6 @@
 // 仅在本地演示服务中生成棋盘，正式游戏由服务器返回完整状态。
-import { repair, move } from './mock-board.js';
-import { tiles } from './chapters.js?v=encore21';
+import { repair, move, drawRandom } from './mock-board.js';
+import { tiles } from './chapters.js';
 export const kinds = {story:'剧情', daily:'每日挑战', endless:'无尽挑战', solo:'角色挑战', training:'自由训练',ice:'冰晶关',mist:'迷雾关',boss:'章节首领', custom:'自定义'};
 export const dayKey = () => new Date().toISOString().slice(0,10);
 
@@ -21,14 +21,10 @@ export function rules(level,options={}) {
   return {kind,round,size,seconds,steps,interval,pairs};
 }
 
-function seeded(key) {
-  let seed=Number(key.replaceAll('-',''));
-  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-}
 export function deal(level,options={},leader,day=dayKey()) {
   const config=rules(level,options);
   const {size,pairs,kind}=config;
-  const random=kind==='daily'?seeded(day):Math.random;
+  const state={challenge:{...config,day:kind==='daily'?day:null}};
   const ids=tiles.map(t=>t.id);
   let pool=ids.slice(0,Math.min(8,size));
   if(kind==='custom' && Array.isArray(options.pool)){
@@ -42,12 +38,13 @@ export function deal(level,options={},leader,day=dayKey()) {
     values.push(type,type);
   }
   for(let i=values.length-1;i>0;i--){
-    const j=Math.floor(random()*(i+1));
+    const j=Math.floor(drawRandom(state,'deal')*(i+1));
     [values[i],values[j]]=[values[j],values[i]];
   }
-  const state={board:Array.from({length:size},(_,i)=>values.slice(i*size,i*size+size))};
+  state.board=Array.from({length:size},(_,i)=>values.slice(i*size,i*size+size));
+  state.challenge.pool=pool;
   repair(state);
-  return {...state,challenge:{...config,day:kind==='daily'?day:null,pool}};
+  return state;
 }
 // 由 Mock 服务结算时间，不消耗道具。切回标签页只同步一帧，不连播积压动画。
 export function protectedCell(lock,r,c){
@@ -133,7 +130,8 @@ export function report(s){
   const t=s.tactics;
   const speed=s.remaining_seconds/s.challenge.seconds;
   const props=5-s.hints_left-s.shuffles_left;
-  const quality=Number(speed>=.3)+Number(speed>=.55)+Number(!props)+Number(!t.misses)+Number(t.bestChain>=5);
+  const criteria={time30:speed>=.3,time55:speed>=.55,noProps:!props,clean:!t.misses,chain:t.bestChain>=5};
+  const quality=Object.values(criteria).filter(Boolean).length;
   return {rank:s.status==='won'?['B','B','A','S','SS','SSS'][quality]:'—',
-    best:t.bestChain||0,misses:t.misses||0,props,freezes:s.freezes||0};
+    criteria,best:t.bestChain||0,misses:t.misses||0,props,freezes:s.freezes||0};
 }

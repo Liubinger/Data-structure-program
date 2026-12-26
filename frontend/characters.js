@@ -1,4 +1,4 @@
-import { cast } from './chapters.js?v=encore21';
+import { cast } from './chapters.js';
 
 export const roles = ['主角色', '辅助', '支援'];
 export const bondStory = 3;

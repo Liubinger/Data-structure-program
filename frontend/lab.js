@@ -1,5 +1,5 @@
 // 固定教学样例。实战仅展开已返回的折点，绝不搜索玩家棋盘。
-import { tiles } from './chapters.js?v=encore21';
+import { tiles } from './chapters.js';
 import { repair, predict } from './mock-board.js';
 const rate=document.querySelector('#rate'), symbols=document.querySelector('#symbols');
 let pictures=false;

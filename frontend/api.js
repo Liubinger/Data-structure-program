@@ -32,7 +32,7 @@ async function request(path, { post = false, body, auth = true, party, pin } = {
       if(fault==='network') throw Error('offline');
       if(fault==='409') options.body=JSON.stringify({...body,revision:-1});
     }
-    const send = demo ? (await import('./mock.js?v=encore21')).mockFetch : fetch;
+    const send = demo ? (await import('./mock.js')).mockFetch : fetch;
     if (demo && party) options.party = party;
     if (demo && pin) options.pin = pin;
     response = await send('/api' + path, { ...options, signal: AbortSignal.timeout(10000) });

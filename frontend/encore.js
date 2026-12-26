@@ -1,7 +1,7 @@
-import {chapters} from './chapters.js?v=encore21';
-import {profile,save,love,team} from './skills.js?v=encore21';
-import {roster} from './characters.js?v=encore21';
-import {lite} from './presentation.js?v=encore21';
+import {chapters} from './chapters.js';
+import {profile,save,love,team} from './skills.js';
+import {roster} from './characters.js';
+import {lite} from './presentation.js';
 import {demo} from './mode.js';
 const $=id=>document.getElementById(id);
 const node=(tag,text)=>{
@@ -14,13 +14,40 @@ export function meters(s){
   const now=Date.now(),t=s?.tactics;
   const fever=t?.feverUntil>now;
   const left=fever?t.feverUntil-now:t?.last?t.comboUntil-now:0;
-  $('beatLabel').textContent=fever?'FEVER +50':left>0?(t.perfect?'完美 · ':'')+t.chain+' 连':'';
+  $('beatLabel').textContent=fever?'FEVER +50':left>0?(t.perfect?'完美 +5 · ':'')+t.chain+' 连':'';
   $('beatMeter').hidden=!(left>0);
   $('beatMeter').value=left>0?left/(fever?6000:t.comboUntil-t.last):0;
   $('shiftMeter').hidden=!s?.nextShuffle;
   $('shiftMeter').value=s?.nextShuffle?Math.max(0,(s.nextShuffle-now)/(s.interval*1000)):0;
   $('playfield').classList.toggle('fever',fever);
   if(!(s?.mistUntil>now))for(const b of document.querySelectorAll('.foggy'))b.classList.remove('foggy');
+}
+// 只呈现服务端返回的评价。旧服务不返回 criteria 时保留原摘要。
+export function showRating(s){
+  const r=s.report,won=s.status==='won',training=s.challenge?.kind==='training';
+  const rating=$('rating');
+  rating.open=false;
+  rating.hidden=!won||training||!r?.criteria;
+  $('grade').textContent=s.stars&&!training?'★'.repeat(s.stars)+'☆'.repeat(3-s.stars)+'　通关 / 剩时 ≥30% 且余 3 步 / 无道具':'';
+  $('report').replaceChildren();
+  if(!r)return;
+  if(won&&!training)$('report').append(node('strong',r.rank));
+  $('report').append(node('span','最高 '+r.best+' 连 · 失误 '+r.misses+' · 道具 '+r.props+' · 冻结 '+r.freezes));
+  if(rating.hidden)return;
+  const labels={time30:'剩余时间 ≥ 30%',time55:'剩余时间 ≥ 55%',noProps:'不使用提示或手动重排',clean:'零失误',chain:'至少 5 连击'};
+  const list=rating.querySelector('ul');
+  list.replaceChildren();
+  const missed=[];
+  for(const [key,label] of Object.entries(labels)){
+    const ok=r.criteria[key];
+    const li=node('li',(ok?'达成　':'未达成　')+label);
+    li.classList.toggle('missed',!ok);
+    list.append(li);
+    if(!ok)missed.push(label);
+  }
+  const hint=missed.length===1?'SSS 还差一项 · '+missed[0]:
+    missed.length?'SSS 还差 '+missed.length+' 项 · 查看目标':'SSS 全部达成 · 查看详情';
+  rating.querySelector('summary').textContent=hint;
 }
 let countFrame;
 export function celebrate(s){
@@ -120,7 +147,7 @@ for(const button of document.querySelectorAll('.mailOpen'))button.onclick=()=>{i
 for(const id of ['inbox','walk'])$(id).querySelector('.close').onclick=()=>$(id).close();
 
 const lessons=[
- ['把照片连起来','点两张相同的照片。连线最多转两次弯，也可以沿棋盘外缘走。'],
+ ['把照片连起来','清空棋盘即可通关，分数用来排名。点两张相同的照片。连线最多转两次弯，也可以沿棋盘外缘走。'],
  ['三个人，一支乐队','先点编队位置，再选角色。主角色消耗能量发动技能，辅助和支援自动触发。点角色可看消耗和次数。'],
  ['跟上节拍','选中的照片在定时重排时留在原位。提示保护一轮。1 秒内再配对额外充能 5 点。每 5 连冻结重排，10 连开启 6 秒 FEVER，每对加 50 分。'],
  ['融冰与迷雾','冰晶锁住的位置不能选，先消除它上下左右的照片。雾会自行消散。章节首领把两种规则放在一起。'],

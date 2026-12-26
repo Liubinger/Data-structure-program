@@ -1,4 +1,4 @@
-import { roster } from './characters.js?v=encore21';
+import { roster } from './characters.js';
 
 const root=document.documentElement;
 const toggle=document.querySelector('#lite');

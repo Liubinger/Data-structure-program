@@ -161,3 +161,15 @@ test('旧版无编队对局不恢复，旧成绩不会混入剧情排行',async(
   assert.equal(stored.state,undefined);
   assert.deepEqual(stored.scores,scores);
 });
+
+test('游戏入口覆盖所有本地模块，禁止依赖单独锁定旧版脚本',async()=>{
+  const {readFileSync,readdirSync}=await import('node:fs');
+  const dir=new URL('./',import.meta.url);
+  const html=readFileSync(new URL('index.html',dir),'utf8');
+  const files=readdirSync(dir).filter(file=>file.endsWith('.js')).sort();
+  const modules=JSON.parse(html.match(/const modules = (\[.*?\]);/)[1]);
+  assert.deepEqual(modules.sort(),files);
+  for(const file of files){
+    assert.doesNotMatch(readFileSync(new URL(file,dir),'utf8'),/\.js\?v=/,file);
+  }
+});

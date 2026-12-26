@@ -1,8 +1,8 @@
 import { routes, finales } from './routes.js';
-import { save, unlocked, profile, readSlot, love, badges } from './skills.js?v=encore21';
-import { byId, roster } from './characters.js?v=encore21';
-import { chapters, second } from './chapters.js?v=encore21';
-import { voice, stopVoice } from './sound.js?v=encore21';
+import { save, unlocked, profile, readSlot, love, badges } from './skills.js';
+import { byId, roster } from './characters.js';
+import { chapters, second } from './chapters.js';
+import { voice, stopVoice } from './sound.js';
 
 export function showSlots() {
   const select = document.querySelector('#slot');

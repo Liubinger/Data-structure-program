@@ -1,19 +1,19 @@
-import { meters, celebrate } from './encore.js?v=encore21';
-import { slide, pat, lite } from './presentation.js?v=encore21';
-import { play, onClock, onState, onPair, stopVoice, voice } from './sound.js?v=encore21';
+import { meters, celebrate, showRating } from './encore.js';
+import { slide, pat, lite } from './presentation.js';
+import { play, onClock, onState, onPair, stopVoice, voice } from './sound.js';
 import { demo, developer } from './mode.js';
-import { showSlots } from './album.js?v=encore21';
-import { recordRoute, resetRoute } from './lab.js?v=encore21';
-import { api, session } from './api.js?v=encore21';
-import { story } from './story.js?v=encore21';
-import { party } from './party.js?v=encore21';
-import { award, profile, love, battle, setup, settle, team } from './skills.js?v=encore21';
+import { showSlots } from './album.js';
+import { recordRoute, resetRoute } from './lab.js';
+import { api, session } from './api.js';
+import { story } from './story.js';
+import { party } from './party.js';
+import { award, profile, love, battle, setup, settle, team } from './skills.js';
 
 import { reason } from './skill-rules.js';
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
-import { lobby, debug, scene, selectedChapter, options, describe } from './lobby.js?v=encore21';
-import { kinds, protectedCell } from './challenge.js?v=encore21';
+import { lobby, debug, scene, selectedChapter, options, describe } from './lobby.js';
+import { kinds, protectedCell } from './challenge.js';
 const durations = { easy: 180, normal: 240, hard:225 };
 let variant={kind:'story'};
 const label={easy:'简单',normal:'普通',hard:'困难'};
@@ -38,6 +38,11 @@ function toast(message) {
 }
 
 function show(id) {
+  const host=id==='game'?$('.bubble'):document.body;
+  if(notice.parentElement!==host)host.append(notice);
+  const caption=$('#captionLine');
+  if(id==='result')$('#epilogue').after(caption);
+  else if(caption.parentElement!==document.body)document.body.append(caption);
   for (const section of all('main > section')) section.hidden = section.id !== id;
 }
 
@@ -165,9 +170,12 @@ function display(state, receivedAt = Date.now()) {
     $('#elapsed').textContent = time(state.elapsed ?? (durations[difficulty] - state.remaining_seconds));
     if (!won && state.tactics?.steps===0) $('#verdict').textContent = '步数用完了';
     $('#result .ranking').hidden=developer||!!(state.challenge && state.challenge.kind!=='story');
-    const report=state.report;
-    $('#report').textContent=report?(won?report.rank+'　':'')+'最高 '+report.best+' 连 · 失误 '+report.misses+' · 道具 '+report.props+' · 冻结 '+report.freezes:'';
-    $('#grade').textContent=state.stars?'★'.repeat(state.stars)+'☆'.repeat(3-state.stars)+'　通关 / 剩时 ≥30% 且余 3 步 / 无道具':'';
+    showRating(state);
+    if(state.challenge?.kind==='daily'){
+      const best=profile.records?.['day-'+state.challenge.day]?.score||0;
+      $('#summary').textContent='每日挑战 · '+state.challenge.day+' · '+(won&&state.score>best?
+        (best?'刷新纪录 +'+(state.score-best):'首次通关'):best?'今日最佳 '+best+' 分':'再试一次');
+    }
     $('#debugPanel').close();
     $('#challengeBoss').hidden=!demo||!won||state.challenge?.kind!=='story';
     show('result');
@@ -182,7 +190,7 @@ function display(state, receivedAt = Date.now()) {
       cancel.hidden=false;
       cancel.textContent='停止自动挑战 · '+left+' s';
       roundTimer=setInterval(()=>{
-        if(document.hidden || busy || document.querySelector('dialog[open]'))return;
+        if(document.hidden || busy || $('#rating').open || document.querySelector('dialog[open]'))return;
         cancel.textContent='停止自动挑战 · '+(--left)+' s';
         if(!left) $('#nextChapter').click();
       },1000);
@@ -354,7 +362,7 @@ function select(point, button) {
     const result = await api.match(game, selected.point, point);
     const t = result.state.tactics;
     onPair(result.matched,t?.combo,t?.ids[0]);
-    story.match(result.matched,t?.combo);
+    story.match(result.matched,t?.combo,t?.chain);
     const receivedAt = Date.now();
     if (result.matched) {
       recordRoute(game.board, result.path, result.reshuffled);
@@ -365,7 +373,7 @@ function select(point, button) {
       toast('这两张照片不能相连');
     }
     display(result.state, receivedAt);
-    if (t && !result.reshuffled && (!result.matched || t.note.includes('免费') || t.note.includes('拥抱') || t.note.includes('冻结'))) toast(t.note);
+    if (t && !result.reshuffled && (!result.matched || t.note.includes('免费') || t.note.includes('拥抱'))) toast(t.note);
   });
 }
 

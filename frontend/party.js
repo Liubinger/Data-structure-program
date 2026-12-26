@@ -1,7 +1,7 @@
-import { lite, burst } from './presentation.js?v=encore21';
-import { accent, voice } from './sound.js?v=encore21';
-import { roster, roles, byId, bondStory, upgrade, links } from './characters.js?v=encore21';
-import { save, unlocked, profile, love, confirmTeam, team } from './skills.js?v=encore21';
+import { lite, burst } from './presentation.js';
+import { accent, voice } from './sound.js';
+import { roster, roles, byId, bondStory, upgrade, links } from './characters.js';
+import { save, unlocked, profile, love, confirmTeam, team } from './skills.js';
 
 import { cost, meter, reason } from './skill-rules.js';
 const $ = selector => document.querySelector(selector);
