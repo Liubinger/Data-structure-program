@@ -1,6 +1,7 @@
+import { initBattle } from './mock-tactics.js';
 import { currentId, oldIds, byId, roster, bondStory, upgrade } from './characters.js';
 
-import { developer, environment } from './mode.js';
+import { developer, environment, demo } from './mode.js';
 
 const key = 'link.party.' + environment;
 export const unlocked = c => !!c && (developer || c.wins <= profile.wins);
@@ -93,6 +94,13 @@ export function battle(state) {
     profile.run = { id: state.game_id, training:state.challenge?.kind==='training', energy: 0, ultimate: 0, manual: 0, last: 0,
       activeCount: 0, ultimateCount: 0, passive: 0, assist: 0, gains: {}, rewards: [] };
     save();
+  }
+  if (!demo && state.status==='playing' && state.board && !state.tactics && !profile.run.practice) {
+    Object.assign(profile.run, initBattle(setup(),state.board.length), {practice:true});
+  }
+  if (profile.run.practice) {
+    delete profile.run.practicePoints;
+    profile.run.chorus=0;
   }
   if (state.tactics) {
     Object.assign(profile.run, state.tactics);

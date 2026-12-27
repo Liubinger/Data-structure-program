@@ -48,44 +48,14 @@ function pair(db,{p1,p2},now) {
       || (p1.row===p2.row && p1.col===p2.col)) return '请选择两个不同的头像';
   if([p1,p2].some(p=>s.ice?.includes(p.row*b.length+p.col)))return '冰晶尚未融化';
   const path=route(b,p1,p2);
+  const free=applyFeedback(t,b.length,!!path,now,!!s.cheats?.steps,!!s.challenge);
   if(!path) {
-    if(t.shields) { t.shields--; t.note='守护生效 · 未扣步数'; }
-    else if(s.cheats?.steps) t.note='无限步数';
-    else { t.steps--; t.note='无法相连 · −1 步'; }
-    t.last=0;
-    trigger(t,['miss'],now);
     expire(db,now);
     return {matched:false,path:null,reshuffled:false};
   }
-  const free=t.free>0 && now<t.freeUntil;
-  if(free) t.free--; else if(!s.cheats?.steps) t.steps--;
-  const windowMs=(t.echo>now?9000:4500)+(has(t,'beat')?1500:0);
-  const combo=t.last>0 && now-t.last<windowMs;
-  const perfect=s.challenge && t.last>0 && now-t.last<=1000;
-  t.perfect=!!perfect;
-  t.comboUntil=now+windowMs;
-  const fever=t.feverUntil>now;
-  const points=(fever?50:0)+(combo && t.chorus>now?200:100)+(free && has(t,'flash')?30:0);
-  t.last=now;
+  const points=(t.feverUntil>now?50:0)+(t.combo && t.chorus>now?200:100)+(free && has(t,'flash')?30:0);
   s.score+=points;
-  if(perfect)charge(t,'energy',5,now);
-  charge(t,'energy',10+(combo?4+(has(t,'duet')?3:0)+(t.echo>now?6:0):0),now);
-  charge(t,'ultimate',combo?8:6,now);
-  t.manual++;
-  const events=['manual'];
-  if(combo) events.push('combo');
-  if(t.manual===1) events.push('first');
-  if(t.manual===3) events.push('third');
-  if(t.manual%2===0) events.push('even');
-  if(t.manual>=b.length**2/4) events.push('half');
-  if(t.manual>=b.length**2*3/8) events.push('quarter');
-  trigger(t,events,now);
-  if(t.support) {
-    charge(t,'ultimate',Math.min(t.support,10),now);
-    t.support=Math.max(0,t.support-10);
-  }
-  t.combo=!!combo;
-  t.note=(perfect?'完美 +5 能量 · ':'')+(combo?'连击 · ':'')+(free?'免费 · ':'')+'+'+points+' 分';
+  t.note+=' +'+points+' 分';
   b[p1.row][p1.col]=b[p2.row][p2.col]=0;
   if(s.ice)s.ice=s.ice.filter(i=>![p1,p2].some(p=>
     Math.abs(p.row-Math.floor(i/b.length))+Math.abs(p.col-i%b.length)<=1));
@@ -202,4 +172,54 @@ export function tacticalPlay(db,action,body,now=Date.now()) {
       return {};
     default: return '未知操作';
   }
+}
+
+// 只处理配对结果，不接收棋盘或决定配对是否合法。
+function applyFeedback(t,size,matched,now,unlimited,timed) {
+  if(!matched) {
+    if(t.shields) { t.shields--; t.note='守护生效 · 未扣步数'; }
+    else if(unlimited) t.note='无限步数';
+    else { t.steps--; t.note='无法相连 · −1 步'; }
+    t.last=0;
+    trigger(t,['miss'],now);
+    t.combo=false;
+    return 0;
+  }
+  const free=t.free>0 && now<t.freeUntil;
+  if(free) t.free--; else if(!unlimited) t.steps--;
+  const windowMs=(t.echo>now?9000:4500)+(has(t,'beat')?1500:0);
+  const combo=t.last>0 && now-t.last<windowMs;
+  const perfect=timed && t.last>0 && now-t.last<=1000;
+  t.perfect=!!perfect;
+  t.comboUntil=now+windowMs;
+  t.last=now;
+  if(perfect)charge(t,'energy',5,now);
+  charge(t,'energy',10+(combo?4+(has(t,'duet')?3:0)+(t.echo>now?6:0):0),now);
+  charge(t,'ultimate',combo?8:6,now);
+  t.manual++;
+  const events=['manual'];
+  if(combo) events.push('combo');
+  if(t.manual===1) events.push('first');
+  if(t.manual===3) events.push('third');
+  if(t.manual%2===0) events.push('even');
+  if(t.manual>=size**2/4) events.push('half');
+  if(t.manual>=size**2*3/8) events.push('quarter');
+  trigger(t,events,now);
+  if(t.support) {
+    charge(t,'ultimate',Math.min(t.support,10),now);
+    t.support=Math.max(0,t.support-10);
+  }
+  t.combo=!!combo;
+  t.note=[perfect && '完美 +5 能量',combo && '连击',free && '免费配对'].filter(Boolean).join(' · ');
+  return free;
+}
+
+// 正式剧情的本机技能记录。只消费一次已完成的 match 响应，不在刷新快照时补算。
+export function practiceMatch(run,size,matched,now=Date.now()) {
+  applyFeedback(run,size,matched,now,false,true);
+}
+
+export function practiceCast(run,type,target,now=Date.now()) {
+  if(!run.practice) return '技能状态未就绪';
+  return cast({tactics:run},{type,target},now);
 }

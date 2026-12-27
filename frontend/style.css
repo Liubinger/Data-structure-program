@@ -390,3 +390,19 @@ tbody tr:nth-child(-n+3) td:first-child { color: #cc8423; font-weight: 800 }
   .tile.matched { animation: none }
   main[aria-busy="true"]::after { animation-duration: 0s }
 }
+
+#edition {
+  position: fixed;
+  top: 8px;
+  left: 10px;
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+  font: 16px/1.2 "宋体", SimSun, "Songti SC", serif;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: rgba(26, 30, 56, .72);
+  color: #fff;
+  text-shadow: 0 1px 2px #14162c80;
+}
+#edition:empty { display: none }

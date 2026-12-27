@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f8f4">
-  <title>Link Link · 水果连连看</title>
+  <title>Link Link · 基础版</title>
   <link rel="icon" href="./assets/fruits/cherry.svg">
-  <link rel="stylesheet" href="./style.css?v=portraits3">
+  <link rel="stylesheet" href="./style.css?v=edition2">
   <link rel="stylesheet" href="./basic.css">
   <script type="module">
-    if (new URLSearchParams(location.search).get('mock') === '1') {
+    const params = new URLSearchParams(location.search);
+    if (params.get('mock') === '1' || params.get('story') === '1') {
       location.replace('./story.html' + location.search);
     } else {
       import('./basic.js').catch(error => {
@@ -21,6 +22,7 @@
   </script>
 </head>
 <body>
+  <span id="edition">基础版</span>
   <main>
     <section id="login" class="card" hidden>
       <div class="fan" aria-hidden="true">
@@ -42,7 +44,8 @@
         </div>
         <button class="primary" type="submit">开始游戏 <svg class="icon arrow" aria-hidden="true"><use href="./assets/icons/ui.svg#arrow"/></svg></button>
       </form>
-      <a class="demoLink" href="?mock=1">剧情模式 · 本地演示</a>
+      <a class="demoLink" href="./story.html">后端+Mock剧情版</a>
+      <a class="demoLink" href="?mock=1">Mock剧情版</a>
       <button type="button" class="ranking"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
     </section>
 

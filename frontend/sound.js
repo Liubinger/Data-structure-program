@@ -281,7 +281,7 @@ export function onPair(matched,combo,leader) {
 
 let pairReaction;
 // 只比较已经确认的两帧，刷新、暂停及重复同步不重播结算或被动音效。
-export function onState(previous,state) {
+export function onState(previous,state,leader) {
   const reaction = pairReaction;
   pairReaction = null;
   if (previous?.game_id!==state.game_id) {
@@ -290,13 +290,13 @@ export function onState(previous,state) {
     second=cooldown=undefined;
     if(state.status==='playing' && !state.revision) {
       play('game_start',.6);
-      voice(state.tactics?.ids[0],'start',true);
+      voice(state.tactics?.ids[0] ?? leader,'start',true);
     }
     return;
   }
   if(previous.status==='playing' && state.status!=='playing') {
     accent(state.status==='won'?'victory':'defeat');
-    voice(state.tactics?.ids[0],state.status==='won'?'win':'lose',true);
+    voice(state.tactics?.ids[0] ?? leader,state.status==='won'?'win':'lose',true);
     return;
   }
   const a=previous.tactics,b=state.tactics;
@@ -323,12 +323,12 @@ export function onState(previous,state) {
   else if (a.energy<30 && b.energy>=30) play('skill_ready',.42);
   else if (a.passive<b.passive) play('skill_passive',.21,2500);
 }
-export function onClock(seconds,tactics) {
+export function onClock(seconds,tactics,leader) {
   if (seconds===second) return;
   second=seconds;
   if (seconds===15) {
     play('time_warning',.7);
-    voice(tactics?.ids[0],'low_time',true);
+    voice(tactics?.ids[0] ?? leader,'low_time',true);
   }
   else if (seconds>0 && seconds<=10) play('time_tick',.32);
   if(!tactics) return;

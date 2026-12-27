@@ -368,7 +368,7 @@ history.onclose = schedule;
 export const story = {
   sync(state) {
     if (chapters[state.chapter]) progress.index = state.chapter;
-    profile.team = [...state.tactics.ids];
+    if (demo && state.tactics) profile.team = [...state.tactics.ids];
   },
   go(index) { if(chapters[index]) progress.index=index; },
   get index() { return progress.index; },
@@ -419,7 +419,7 @@ export const story = {
       $('#stageGoal').textContent=challenge.label;
       if(challenge.kind==='boss')$('#stage').textContent='首领战 · '+chapter().title;
     }
-    $('.deploy span').textContent=challenge?.interval?'选中保留原位 · 每 5 连击延后重排 3 秒':'手动连消可加速充能';
+    $('.deploy span').textContent= !demo ? '限时内清空棋盘即可通关' : challenge?.interval?'选中保留原位 · 每 5 连击延后重排 3 秒':'手动连消可加速充能';
     if(!developer) $('#debugOpen').hidden=true;
     await preparing;
     $('main').hidden=false;

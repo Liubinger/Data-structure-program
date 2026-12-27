@@ -1,10 +1,26 @@
+import { demo } from './mode.js';
 import { lite, burst } from './presentation.js';
 import { accent, voice } from './sound.js';
 import { roster, roles, byId, bondStory, upgrade, links } from './characters.js';
 import { save, unlocked, profile, love, confirmTeam, team } from './skills.js';
 
-import { cost, meter, reason } from './skill-rules.js';
+import { cost, meter, reason, practiceAllowed } from './skill-rules.js';
 const $ = selector => document.querySelector(selector);
+function describeSkill(skill) {
+  if (demo || !skill.energyCost) return skill.description;
+  if (!practiceAllowed(skill)) return '待后端接入 · '+skill.description;
+  return skill.description.split('，冻结')[0];
+}
+function bonuses(ids) {
+  return links(ids).filter(c=>demo || !['luck','flash'].includes(c.id)).map(c=>{
+    const text = !demo && c.id==='beat' ? '连击窗口 +1.5 秒' : c.description;
+    return c.name+' · '+text;
+  }).join(' / ');
+}
+function stepSummary(run) {
+  const steps=run.steps<0?'超出 '+(-run.steps)+' 步':'余 '+run.steps+' 步';
+  return '步数目标 · '+steps;
+}
 function element(tag, text) {
   const el = document.createElement(tag);
   if (text != null) el.textContent = text;
@@ -31,6 +47,7 @@ function prepare(number, title, level, bond) {
   $('#prep').hidden = false;
   $('#stage').textContent = number + '　/　' + title;
   $('#stageGoal').textContent = level === 'easy' ? '简单　·　18 对 · 26 步 · 180 秒' : '普通　·　32 对 · 44 步 · 240 秒';
+  if (!demo) $('#stageGoal').textContent = level === 'easy' ? '简单 · 18 对 · 180 秒' : '普通 · 32 对 · 240 秒';
   $('#owned').textContent = '已收集　' + roster.filter(unlocked).length + ' / ' + roster.length;
 
   function render() {
@@ -39,7 +56,7 @@ function prepare(number, title, level, bond) {
       const button = card(c, slot === i, () => { slot = i; focus = id; render(); });
       const skill = [c.activeSkill,c.passiveSkill,c.assistSkill][i];
       button.append(element('small','0' + (i+1) + '　' + roles[i]), photo(c,true),
-        element('b',c.name),element('span',skill.skillName));
+        element('b',c.name),element('span',!demo && i===0 && !practiceAllowed(skill) ? '主动待接入' : skill.skillName));
       return button;
     }));
     $('#roster').replaceChildren(...roster.map(c => {
@@ -54,8 +71,8 @@ function prepare(number, title, level, bond) {
         roles[draft.indexOf(c.id)] || '好感 ' + love(c.id)));
       return button;
     }));
-    $('.members>p').textContent = '选择位置和头像后，在详情中确认换位。' +
-      (links(draft).map(c=>c.name+' · '+c.description).join('　/　') || '本队暂无组合加成');
+    $('.members>p').textContent = (!demo ? '步数为挑战目标，超出后仍可继续。' : '选择位置和头像后，在详情中确认换位。') +
+      (bonuses(draft) || '本队暂无组合加成');
     const c = byId[focus], aff = love(focus), index = draft.indexOf(focus);
     const panel = $('#details');
     const heading = element('div');
@@ -66,7 +83,7 @@ function prepare(number, title, level, bond) {
     for (const [label,s] of [['主动',c.activeSkill],['终极',c.ultimateSkill],['辅助',c.passiveSkill],['支援',c.assistSkill]]) {
       const row = element('article');
       const spend = s.energyCost ? '　' + (s.energyCost - (aff >= upgrade ? 5 : 0)) + (label === '主动' ? ' 能量' : ' 终极值') : '';
-      row.append(element('small',label),element('b',s.skillName),element('small',spend),element('p',s.description+(s.duration?' · '+s.duration+'秒':'')+(s.cooldown?' · 冷却'+s.cooldown+'秒 · 每局'+s.effect.limit+'次':'')));
+      row.append(element('small',label),element('b',s.skillName),element('small',spend),element('p',describeSkill(s)+(s.duration?' · '+s.duration+'秒':'')+(s.cooldown?' · 冷却'+s.cooldown+'秒 · 每局'+s.effect.limit+'次':'')));
       panel.append(row);
     }
     const story = element('button',aff < bondStory ? '好感 3 解锁「' + c.dialogue[0] + '」' : '阅读「' + c.dialogue[0] + '」 ▸');
@@ -121,7 +138,7 @@ function controls(blocked) {
     const gauge = element('progress');
     gauge.max = active ? 100 : 60;
     gauge.value = run[meter(skill)];
-    button.title = skill.description;
+    button.title = describeSkill(skill);
     button.replaceChildren(element('b',(active ? '✧ ' : '✦ ') + skill.skillName),
       element('small',(active ? '能量 ' : '终极 ') + gauge.value + '/' + gauge.max),gauge,element('small'));
   }
@@ -133,7 +150,7 @@ function controls(blocked) {
       (i ? ' ' + (1-run.assist) + '/1' : ' ×' + run.passive)));
     return row;
   }));
-  $('#synergy').textContent = links(run.ids).map(c=>c.name+' · '+c.description).join(' / ');
+  $('#synergy').textContent = [!demo && stepSummary(run),bonuses(run.ids)].filter(Boolean).join(' / ');
   refresh(blocked);
 }
 
@@ -240,7 +257,7 @@ function results() {
   const gainsLine = element('p',gains.length ? '好感 ' : '本局好感未变化');
   gainsLine.append(...gains);
   $('#rewards').replaceChildren(
-    element('b','主动 ' + r.activeCount + '　终极 ' + r.ultimateCount + '　辅助 ' + r.passive + '　支援 ' + r.assist),
+    element('b',(r.practice ? stepSummary(r)+' · ' : '')+'主动 ' + r.activeCount + '　终极 ' + r.ultimateCount + '　辅助 ' + r.passive + '　支援 ' + r.assist),
     gainsLine,
     ...r.rewards.map(text => {
       const actor = roster.find(c=>text==='新伙伴 · '+c.name);
@@ -261,7 +278,7 @@ function animate(skill) {
   dialog.querySelector('img').src = leader.skillImage || leader.illustration;
   dialog.querySelector('small').textContent = leader.name + (skill.skillType === 'active' ? '　/　主动' : '　/　终极');
   dialog.querySelector('h2').textContent = skill.skillName;
-  dialog.querySelector('p').textContent = skill.description;
+  dialog.querySelector('p').textContent = describeSkill(skill);
   dialog.showModal();
   burst(dialog);
   return new Promise(resolve => {

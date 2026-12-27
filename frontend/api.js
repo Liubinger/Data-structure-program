@@ -1,6 +1,7 @@
 // 默认同源 API。静态演示使用 ?mock=1，两个模式不共享会话。
 import { demo, developer } from './mode.js';
-const key = developer ? 'link.devSession' : demo ? 'link.demoSession' : 'link.session';
+const key = developer ? 'link.devSession' : demo ? 'link.demoSession' :
+  globalThis.location?.pathname?.endsWith('/story.html') ? 'link.storySession' : 'link.session';
 export const session = () => JSON.parse(sessionStorage.getItem(key));
 
 export class ApiError extends Error {

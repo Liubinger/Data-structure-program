@@ -1,3 +1,4 @@
+import { practiceCast, practiceMatch } from './mock-tactics.js';
 import { meters, celebrate, showRating } from './encore.js';
 import { slide, pat, lite } from './presentation.js';
 import { play, onClock, onState, onPair, stopVoice, voice } from './sound.js';
@@ -7,7 +8,7 @@ import { recordRoute, resetRoute } from './lab.js';
 import { api, session } from './api.js';
 import { story } from './story.js';
 import { party } from './party.js';
-import { award, profile, love, battle, setup, settle, team } from './skills.js';
+import { award, save, profile, love, battle, setup, settle, team } from './skills.js';
 
 import { reason } from './skill-rules.js';
 const $ = selector => document.querySelector(selector);
@@ -151,7 +152,7 @@ function display(state, receivedAt = Date.now()) {
     variant=state.challenge;
     scene(state.chapter);
   }
-  onState(game,state);
+  onState(game,state,team()[0].id);
   game = state;
   battle(state);
   difficulty = state.difficulty;
@@ -247,14 +248,16 @@ async function start(level,auto=false) {
   scene(story.index);
   if(!auto)await story.before(level,demo?{...variant,...describe(level,variant)}:null);
   scene(story.index);
-  const partyData={...setup(),challenge:variant};
-  display((await api.create(level, partyData, story.index)).state);
+  const result = demo
+    ? await api.create(level, {...setup(),challenge:variant}, story.index)
+    : await api.create(level);
+  display(result.state);
 }
 
 async function restore() {
   if (!session()) return loginScreen();
   const { state } = await api.active();
-  if (state && !state.tactics) {
+  if (demo && state && !state.tactics) {
     loginScreen();
     toast('旧版对局已停止支持，请重新进入剧情。');
     return;
@@ -360,8 +363,12 @@ function select(point, button) {
   }
   run(async () => {
     const result = await api.match(game, selected.point, point);
-    const t = result.state.tactics;
-    onPair(result.matched,t?.combo,t?.ids[0]);
+    const t = demo ? result.state.tactics : profile.run;
+    if (!demo && typeof result.matched==='boolean') {
+      practiceMatch(t,game.board.length,result.matched);
+      save();
+    }
+    onPair(result.matched,t?.combo,team()[0].id);
     story.match(result.matched,t?.combo,t?.chain);
     const receivedAt = Date.now();
     if (result.matched) {
@@ -378,11 +385,21 @@ function select(point, button) {
 }
 
 async function castSkill(skill) {
-  if (!game?.tactics || paused || game.status !== 'playing' || reason(skill,game.tactics)) return;
+  if (paused || game?.status !== 'playing' || reason(skill,profile.run)) return;
   clearSelection();
   const target = await party.target(skill,game.board.length);
   if (target === null) return display(game, deadline-game.remaining_seconds*1000);
   const animation = party.animate(skill);
+  if (!demo) {
+    await animation;
+    if (Date.now() >= deadline) return syncBoard();
+    const error = practiceCast(profile.run,skill.skillType,target);
+    if (!error) {
+      if(skill.skillType==='ultimate') award('ultimate');
+      save();
+    }
+    return toast(error || profile.run.note);
+  }
   let result, received;
   try {
     result = await api.tactics(game,skill.skillType,target);
@@ -584,9 +601,10 @@ function updateClock() {
   if(seconds && game.nextShuffle && Date.now()>=game.nextShuffle && !busy && !paused) {
     return run(syncBoard);
   }
-  if (!paused && !game.cheats?.time) onClock(seconds,game.tactics);
+  if (!paused && !game.cheats?.time) onClock(seconds,game.tactics,team()[0].id);
   story.clock(seconds, game.challenge?.seconds||durations[difficulty], time(seconds));
   $('#time').classList.toggle('urgent', seconds <= 15);
+  if (!demo) party.refresh(busy || paused || !seconds);
   if (game.tactics) {
     if(game.cheats?.time)$('#watch').textContent='∞';
     party.refresh(busy || paused);
@@ -607,6 +625,16 @@ document.addEventListener('visibilitychange', () => {
     run(syncBoard);
   }
 });
+const edition = demo ? 'Mock剧情版' : '后端+Mock剧情版';
+$('#edition').textContent = edition;
+document.title = '放学后的来信 · ' + edition;
+if (demo) {
+  $('#switchStory').href = './story.html';
+  $('#switchStory').textContent = '后端+Mock剧情版';
+} else {
+  $('#tempo').textContent = '限时清空棋盘 · 成绩计入同难度排行榜';
+  $('#rhythmBar').hidden = true;
+}
 $('#devSwitch').hidden = !demo;
 if (developer) {
   $('#devSwitch').href = '?mock=1';

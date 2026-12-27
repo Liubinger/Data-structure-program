@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0frontend" || goto missing
 if not exist "story.html" goto missing
 node -e "process.exit(Number(process.versions.node.split('.')[0]) >= 18 ? 0 : 1)" >nul 2>&1
 if not errorlevel 1 (
@@ -21,6 +21,6 @@ echo Cannot start. Please install Node.js 18+ or Python 3.10+.
 pause
 exit /b 1
 :missing
-echo Extract the entire ZIP first. Keep this file inside the frontend folder.
+echo Keep this launcher next to the frontend folder in the repository root.
 pause
 exit /b 1

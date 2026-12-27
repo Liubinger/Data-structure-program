@@ -10,7 +10,7 @@ globalThis.sessionStorage=storage();
 globalThis.localStorage=storage();
 globalThis.location={search:'?mock=1',origin:'http://localhost'};
 
-test('剧情只使用 Mock，覆盖开局、技能、冲突与独立排行',async t=>{
+test('剧情演示只使用 Mock，覆盖开局、技能、冲突与独立排行',async t=>{
   const original=globalThis.fetch;
   let requests=0;
   globalThis.fetch=()=>{ requests++; throw Error('unexpected HTTP'); };

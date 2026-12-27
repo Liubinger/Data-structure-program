@@ -1,13 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <script>
-    const query = new URLSearchParams(location.search);
-    if (query.get('mock') !== '1') {
-      query.set('mock','1');
-      location.replace('?' + query);
-    }
-  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f8f4">
@@ -15,7 +8,7 @@
   <link rel="icon" href="./assets/cast/anon.png">
   <link rel="preload" href="./assets/fonts/marker.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/round.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=polish23">
+  <link rel="stylesheet" href="./style.css?v=edition2">
   <link rel="stylesheet" href="./story.css?v=polish23">
   <link rel="stylesheet" href="./party.css?v=polish23">
   <link rel="stylesheet" href="./sound.css?v=polish23">
@@ -25,6 +18,7 @@
   <link rel="stylesheet" href="./encore.css?v=polish23">
 </head>
 <body class="story">
+  <span id="edition"></span>
   <div class="campus novel" aria-hidden="true"><i></i><div id="breeze"></div></div>
   <main>
     <section id="home" hidden>
@@ -39,10 +33,9 @@
         <button class="mailOpen">放学信箱</button><button id="guide">新手指引</button>
         <button id="voices">语音鉴赏</button><button class="soundButton">游戏设置</button>
       </nav>
-      <div class="toolsHome"><a href="./">基础版</a><button id="full">全屏</button><button id="manage">本机存档</button><a id="devLink" href="?mock=1&amp;dev=1">开发者模式</a></div>
+      <div class="toolsHome"><a href="./">基础版</a><a id="switchStory" href="?mock=1">Mock剧情版</a><button id="full">全屏</button><button id="manage">本机存档</button><a id="devLink" href="?mock=1&amp;dev=1">开发者模式</a></div>
       </div>
       <button id="host" aria-label="与看板角色互动"><img alt=""><span></span></button>
-      <small class="version">LINK LINK　/　v2.1</small>
     </section>
     <section id="login" class="card" hidden>
       <button type="button" aria-label="声音设置" class="soundButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
@@ -314,7 +307,7 @@
       const boot = document.getElementById('boot');
       const retry = boot.querySelector('button');
       const url = new URL(location.href);
-      const version = 'isolated1-' + (url.searchParams.get('reload') || '0');
+      const version = 'edition1-' + (url.searchParams.get('reload') || '0');
       const modules = ["basic.js", "album.js", "api.js", "app.js", "challenge.js", "chapters.js", "characters.js", "encore.js", "lab.js", "lobby.js", "mock-board.js", "mock-tactics.js", "mock.js", "mode.js", "obstacles.js", "party.js", "presentation.js", "routes.js", "skill-rules.js", "skills.js", "sound.js", "story.js"];
       const map = document.createElement('script');
       map.type = 'importmap';
@@ -327,7 +320,7 @@
         location.replace(url);
       };
       const slow = setTimeout(() => { boot.hidden = false; retry.hidden = false; }, 4000);
-      if (query.get('mock') === '1') import('./app.js').then(() => {
+      import('./app.js').then(() => {
         clearTimeout(slow);
         boot.remove();
       }).catch(error => {
