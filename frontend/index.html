@@ -6,16 +6,27 @@
   <meta name="theme-color" content="#f5f8f4">
   <title>Link Link · 基础版</title>
   <link rel="icon" href="./assets/fruits/cherry.svg">
-  <link rel="stylesheet" href="./style.css?v=edition2">
-  <link rel="stylesheet" href="./basic.css">
+  <link rel="stylesheet" href="./style.css?v=sync1">
+  <link rel="stylesheet" href="./basic.css?v=sync1">
+  <script type="importmap">
+    {"imports":{"./mode.js":"./mode.js?v=sync1","./connection.js":"./connection.js?v=sync1","./basic.js":"./basic.js?v=sync1","./api.js":"./api.js?v=sync1","./http-contract.js":"./http-contract.js?v=sync1"}}
+  </script>
   <script type="module">
     const params = new URLSearchParams(location.search);
-    if (params.get('mock') === '1' || params.get('story') === '1') {
+    if (location.protocol === 'file:') {
+      const card = document.querySelector('#recovery');
+      card.querySelector('h2').textContent = '请从本地服务启动游戏';
+      card.querySelector('p').textContent = '试玩请回到仓库根目录，双击「启动剧情演示.cmd」。联网对局请打开后端提供的网址。';
+      for (const button of card.querySelectorAll('button')) button.hidden = true;
+      card.hidden = false;
+    } else if (params.get('mock') === '1' || params.get('story') === '1') {
       location.replace('./story.html' + location.search);
     } else {
       import('./basic.js').catch(error => {
         console.error(error);
         document.querySelector('#recovery').hidden = false;
+        document.querySelector('#recoveryMessage').textContent = '页面资源加载失败，请检查服务地址后重试。';
+        document.querySelector('#recovery .changePlayer').hidden = true;
         document.querySelector('#retry').onclick = () => location.reload();
       });
     }
@@ -43,9 +54,12 @@
           <button type="button" data-level="normal" aria-pressed="false">普通 <small>8×8</small></button>
         </div>
         <button class="primary" type="submit">开始游戏 <svg class="icon arrow" aria-hidden="true"><use href="./assets/icons/ui.svg#arrow"/></svg></button>
+        <p id="loginError" role="alert"></p>
       </form>
-      <a class="demoLink" href="./story.html">后端+Mock剧情版</a>
-      <a class="demoLink" href="?mock=1">Mock剧情版</a>
+      <nav class="editions" aria-label="切换版本">
+        <a class="demoLink" href="./story.html">后端+Mock剧情版<small>联网对局</small></a>
+        <a class="demoLink" href="?mock=1">Mock剧情版<small>无需后端</small></a>
+      </nav>
       <button type="button" class="ranking"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
     </section>
 
@@ -102,10 +116,14 @@
       </div>
       <button class="primary" id="again"><svg class="icon restart" aria-hidden="true"><use href="./assets/icons/ui.svg#restart"/></svg>重新开始</button>
       <button type="button" class="ranking"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
+      <button class="changePlayer">更换昵称</button>
     </section>
     <section id="recovery" class="card" hidden>
       <h2>暂时无法同步游戏</h2>
+      <p id="recoveryMessage" role="alert"></p>
       <button id="retry" class="primary">重新连接</button>
+      <button id="newGame" class="primary" hidden>开始新局</button>
+      <button class="changePlayer">退出登录</button>
     </section>
   </main>
   <dialog id="ranks" aria-labelledby="title">

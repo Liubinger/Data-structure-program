@@ -406,3 +406,11 @@ tbody tr:nth-child(-n+3) td:first-child { color: #cc8423; font-weight: 800 }
   text-shadow: 0 1px 2px #14162c80;
 }
 #edition:empty { display: none }
+
+#loginError:not(:empty), #recoveryMessage { font-size: 14px; margin-top: 14px; line-height: 1.6 }
+#loginError:not(:empty) { color: #98414a }
+#newGame { margin: 20px 0 8px }
+.changePlayer { padding: 10px 14px; color: var(--ink); font-size: 14px }
+#loginError:empty + .offlineDemo { display: none }
+.offlineDemo { display: block; margin-top: 12px; color: var(--accent); font-size: 14px }
+body.story { background-color: #787fa6 }

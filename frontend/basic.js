@@ -1,4 +1,5 @@
-import { api, session } from './api.js';
+import { connection } from './connection.js';
+import { api, session, tilePalette } from './api.js';
 
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
@@ -47,6 +48,7 @@ function loginScreen() {
   menu(false);
   board.replaceChildren();
   $('#name').textContent = '';
+  $('#loginError').textContent = '';
   $('#nickname').value = '';
   choose($('#login'), difficulty);
   show('login');
@@ -59,7 +61,7 @@ function time(seconds) {
 
 function controls() {
   $('main').setAttribute('aria-busy', busy);
-  for (const button of all('main button, main input')) button.disabled = busy;
+  for (const button of all('main button, main input, main select')) button.disabled = busy;
   if (game?.status !== 'playing') return;
 
   board.inert = busy || paused;
@@ -81,6 +83,7 @@ function clearSelection() {
 
 function renderBoard() {
   const n = game.board.length;
+  const imageIndex = tilePalette(game);
   const cells = document.createDocumentFragment();
   board.style.setProperty('--size', n);
   $('#playfield').dataset.level = game.difficulty;
@@ -89,7 +92,7 @@ function renderBoard() {
       cells.append(document.createElement('span'));
       return;
     }
-    const [file, label] = fruits[id];
+    const [file, label] = fruits[imageIndex(id)];
 
     const button = document.createElement('button');
     button.className = 'tile ' + file;
@@ -152,9 +155,7 @@ async function start(level) {
 
 async function restore() {
   if (!session()) return loginScreen();
-  const { state } = await api.active();
-  if (state) display(state);
-  else await start(difficulty);
+  await sync.resume();
 }
 
 function expired() {
@@ -164,27 +165,7 @@ function expired() {
   toast('会话已过期，请重新输入昵称');
 }
 
-async function recover(error) {
-  if (error.status === 401) return expired();
-
-  toast(error.message);
-  if (!session()) return;
-  try {
-    if ((error.status === 404 && game?.status === 'playing') || error.code === 'ACTIVE_GAME_EXISTS') {
-      game = null;
-      await restore();
-    } else if (game?.status === 'playing') {
-      // 写入可能已生效，尤其是版本冲突或网络中断后。只读取，不重放。
-      display((await api.get(game.game_id)).state);
-    } else {
-      show('recovery');
-    }
-  } catch (syncError) {
-    if (syncError.status === 401) return expired();
-    toast(syncError.message);
-    show('recovery');
-  }
-}
+const sync = connection({ show, display, expired, toast, getGame: () => game });
 
 // 锁覆盖请求、旧棋盘动画和错误恢复，防止下一次操作带上旧 revision。
 async function run(operation) {
@@ -195,7 +176,7 @@ async function run(operation) {
   try {
     await operation();
   } catch (error) {
-    await recover(error);
+    await sync.recover(error);
   } finally {
     busy = false;
     controls();
@@ -256,9 +237,10 @@ function select(point, button) {
 
 $('#entry').onsubmit = event => {
   event.preventDefault();
+  $('#loginError').textContent = '';
   const nickname = $('#nickname').value.trim();
   if (!nickname || [...nickname].length > 20 || /\p{Cc}/u.test(nickname)) {
-    toast('昵称需为 1–20 个可显示字符');
+    $('#loginError').textContent = '昵称需为 1–20 个可显示字符';
     return;
   }
   run(async () => {
@@ -306,6 +288,16 @@ function ask(question, action) {
 $('#restart').onclick = () => ask('重新开始本局？', () => start(difficulty));
 $('#again').onclick = () => run(() => start(difficulty));
 $('#retry').onclick = () => run(restore);
+$('#newGame').onclick = () => run(() => {
+  game = null;
+  return start(difficulty);
+});
+for (const button of all('.changePlayer')) {
+  button.onclick = () => run(async () => {
+    await api.logout();
+    loginScreen();
+  });
+}
 
 function menu(open) {
   $('#logout').hidden = !open;
@@ -342,7 +334,6 @@ async function ranking(level) {
       }
     }
   } catch (error) {
-    if (error.status === 401) return expired();
     if (request === rankingRequest) $('#empty').textContent = error.message;
   }
 }

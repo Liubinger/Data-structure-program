@@ -13,6 +13,7 @@ const server = http.createServer((req,res)=>{
     const ext = path.extname(file).slice(1);
     if(!file.startsWith(root+path.sep) || !Object.hasOwn(types,ext) || !fs.statSync(file).isFile()) return fail();
     res.setHeader('Content-Type',types[ext]);
+    if (['html','js','css','json'].includes(ext)) res.setHeader('Cache-Control','no-cache');
     fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
   } catch {fail();}
 });
@@ -27,7 +28,7 @@ server.on('error',e=>{
 server.on('listening',()=>{
   const url='http://127.0.0.1:'+server.address().port+'/?mock=1';
   console.log('Link Link - keep this window open. Press Ctrl+C to stop.\n'+url);
-  if(process.platform !== 'win32') return;
+  if(process.platform !== 'win32' || process.env.LINK_LINK_NO_OPEN === '1') return;
   execFile('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true},err=>{
     if(err) console.log('Open the address above in your browser.');
   });

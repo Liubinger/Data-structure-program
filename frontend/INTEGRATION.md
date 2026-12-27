@@ -1,6 +1,6 @@
 # 连连看前端对接说明（B 后端、C 引擎）
 
-适用于 `feat/frontend-layout` 的三入口版本。团队分工和公共契约以仓库根目录 README.md 和 AGENTS.md 第 4～6 节为准。
+适用于 `feat/frontend-layout` 的三入口版本。团队分工和公共契约以仓库根目录 [README.md](../README.md) 和 [AGENTS.md](../AGENTS.md) 第 4～6 节为准。
 
 | 入口 | 对局和排行 | 前端表现 |
 | --- | --- | --- |
@@ -8,15 +8,30 @@
 | [后端+Mock剧情版](story.html) /story.html 或 /?story=1 | 基础 HTTP，与水果版共用同难度榜 | 角色棋盘、配音、编队、章节、本地好感与本机技能 |
 | Mock剧情版 /?mock=1 | 本地 Mock、独立模拟榜 | 完整技能、限步、定时重排和特殊挑战 |
 
-两个正式入口分开保存登录凭证。后端+Mock剧情版确认编队并结束开场后才发 POST /api/games，仅传 difficulty。刷新通过 GET /api/games/active 恢复标准 GameState，无需 tactics。选角影响剧情表现、本机进度与技能效果。配对、路径、计时、计分、胜负都由基础服务决定。后端不可用时不会自动切换到模拟局。
+两个联网入口分开保存登录凭证。后端+Mock剧情版确认编队并结束开场后才发 POST /api/games，仅传 difficulty。刷新通过 GET /api/games/active 恢复标准 GameState，无需 tactics。选角影响剧情表现、本机进度与技能效果。配对、路径、计时、计分、胜负都由基础服务决定。后端不可用时不会自动切换到模拟局。
 
 <a id="handoff"></a>
 
-### 本次改动与联调入口
+### 最短联调路线
 
-- Windows 启动器已从 frontend 移到仓库根目录。只保留一个 CMD，直接使用本分支 frontend 中的文件。左上角的宋体水印标明当前版本。
-- 新增后端+Mock剧情版。两个联网入口复用相同的基础契约。仅在剧情界面提供本机技能反馈，取消单独计分。16 项主动和终极技能中，6 项可在本机生效，10 项标明待接入。
-- 未修改后端、引擎或公共契约。以下第一阶段可以先独立验收，第二阶段需要团队确认后再开发。
+1. **C（sjiegg）** 先按 [4.1 的签名和 4.2 的固定盘](#engine) 导出八个纯函数。给 B 一组能复现的棋盘、起终点和预期路径，标明引擎提交号。没有 HTTP 服务也能完成这步。
+2. **B（Liubinger）** 先接 [10 个基础 HTTP 接口](#http)。把 `/api` 路由放在根目录静态挂载之前，把 `/games/active` 放在 `/games/{game_id}` 之前。先验证 `GET /api/ranking?difficulty=easy` 返回 JSON，再查网页。请提供运行命令、端口和测试数据库准备方式。
+3. **A 和 B** 在 B 的本机测试服务运行时，从仓库根目录用 Node.js 24 执行下方命令。脚本会创建两个同名测试会话，并在结束时尝试注销。结果解释和排错见 [5.1](#check-api)。
+
+```sh
+node frontend/check-api.mjs http://127.0.0.1:8000
+```
+
+4. **A 和 D** 用同一服务先打开 `/` 再打开 `/story.html`，分别登录、配对、刷新和退出。对照[交叉验收清单](#acceptance)记录前端、后端、引擎三个提交号及结果。
+
+**目前不需要新增剧情接口。** 两个联网入口都只发基础请求。建局仅传 `{"difficulty":"easy"}` 或 `{"difficulty":"normal"}`，返回 201 和 `{"state": ...}`。无后端时双击仓库根目录的 [启动剧情演示.cmd](../启动剧情演示.cmd) 可独立试玩，端口通常为 8765。请勿把静态预览地址交给联调脚本。
+
+### 本次前端变化
+
+- 刷新先查活动局，必要时按本标签页已知的 ID 读回终局。无局时由玩家主动开新局，写入失败后不自动重发。
+- 两个联网界面共用 [请求封装](api.js)、[字段检查](http-contract.js) 和 [同步恢复](connection.js)。不要求 `tactics`，额外字段不参与基础局。浏览器只读取服务器分数，图案编号即使不连续也能稳定显示。
+- 版本水印、错误信息和启动提示已更新。静态预览缺少 API 时会提示切到 Mock剧情版，切换由玩家选择。
+- 清理了未引用的旧头像和语音，已使用素材及授权待核实项见 [素材交接清单](ASSETS.md)。后端、引擎和公共契约未改动。
 
 | 阶段 | B · HTTP 和数据 | C · Python 引擎 |
 | --- | --- | --- |
@@ -42,14 +57,14 @@
 
 八人辅助和支援在触发条件满足时均可用。双星、合奏、替身只影响本机数值。定格加分和群星和声须由 B 计算并返回 state.score，预测增强与奇遇概率暂不启用。待接入的按钮禁用且不扣能量。技能状态只按收到的 match 结果更新，不自行判路。刷新同标签页可恢复本机记录。若请求超时但服务端已执行，前端按服务器快照恢复棋盘，不猜测丢失的技能收益。
 
-### B、C 待办与联调顺序（提案，需团队确认）
+### 第二阶段才需要的联调工作（提案，需团队确认）
 
 1. **B 先扩展战术局快照**。按第 3 节区分基础局和 mode=story，保存编队、限步、能量、冷却、护盾、保护区和计时。创建、续局、配对、提示、重排都返回同一版本的状态。保留未传 mode 的基础请求。补齐独立剧情榜、进度与选项去重。
 2. **C 补引擎能力**。按第 4 节实现推荐与多步预测、行列循环、区域洗牌、随机换位、定时重排、冰晶与特殊关。输入棋盘、目标、保护区和随机种子。返回新棋盘、路径或拒绝原因。换位保持各图案数量且至少有一对可消，失败保留原盘。
 3. **B 接 C 并统一裁决**。新增 POST /api/games/{id}/skill 与 /pulse，按服务端时间校验能量、次数、冷却、胜负、加时和定时事件。技能、配对与重排共用 revision，冲突返回 409。服务端计算正式奖励及分数，禁止采信浏览器自报分数。
 4. **A 最后切换**。团队确认后再发战术请求，映射 next_shuffle_ms 等字段，以完整快照替代本机技能状态，避免重复记账。验收需覆盖刷新、同版本双提交、超时与保护竞态、无解回滚和奖励去重。当前页面没有向后台发送这些提案字段。
 
-**素材说明**　Mock剧情版仅供非营利学习交流，角色图片、模型及语音相关权利归各自权利人。用途说明不代表已获授权，公开分发范围仍待核实。基础版运行时不加载角色图和配音。
+**素材说明**　两个剧情入口仅供非营利学习交流，角色图片、模型及语音相关权利归各自权利人。用途说明不代表已获授权，公开分发范围仍待核实。基础版运行时不加载角色图和配音。
 
 | 谁看 | 先做什么 | 完成后交给谁 |
 | --- | --- | --- |
@@ -58,36 +73,36 @@
 | A · 23-567 | [第 1 节](#start) 复现页面与请求，按 [字段表](#mapping) 补齐获批后的映射 | 给 B 失败请求的路径、请求体、前后版本号和脱敏响应 |
 | D · tgyygph | 对照 [待确认事项](#decisions) 主持接口讨论，再按 [第 5 节](#test) 核查证据 | 在 Issue 记录决定，审查契约和实现是否同步 |
 
-**范围**　第 2 节和 4.1 为基础接口。第 3 节、4.3～4.6、第 6 节仅记录Mock剧情版与未来提案，不是本次正式联调要求。新增契约需团队另行确认。
+**范围**　第 2 节和 4.1 为基础接口。第 3 节、4.3～4.6、第 6 节仅记录 Mock剧情版与未来提案，不是本次正式联调要求。新增契约需团队另行确认。
 
 <a id="start"></a>
 
 ## 1. 先跑起来
 
-**Windows 快速试玩**　在仓库根目录双击 [启动剧情演示.cmd](../启动剧情演示.cmd)。安装 Node.js 18+ 或 Python 3.10+ 任意一种即可。启动器优先使用 Node.js，自动打开Mock剧情版。无需启动后端。
+**Windows 快速试玩**　在仓库根目录双击 [启动剧情演示.cmd](../启动剧情演示.cmd)。安装 Node.js 18+ 或 Python 3.10+ 任意一种即可。启动器优先使用 Node.js，自动打开 Mock剧情版。无需启动后端。
 
 保持命令窗口打开，关闭即停止。未自动打开时复制窗口中的网址。默认使用 `http://127.0.0.1:8765/?mock=1`，若端口已占用则以实际输出为准。换端口后浏览器存档会隔离。其他系统可在 frontend 目录运行 `node preview.cjs` 或 `python3 preview.py`。详见 [先看这里](先看这里.txt)。
 
 ### 手动启动静态服务和测试
 
-在仓库根目录打开两个终端。终端一留给静态服务，终端二执行测试。以下命令可用 Node.js 24 运行前端测试。
+在仓库根目录打开两个终端。第一个执行静态预览，第二个用 Node.js 24 跑前端测试。如需阻止自动打开浏览器，先设置环境变量 `LINK_LINK_NO_OPEN=1`。
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1 --directory frontend
+node frontend/preview.cjs
 ```
 
 ```sh
 node --test frontend/*.test.mjs
 ```
 
-- 静态演示打开 [Mock剧情版](http://127.0.0.1:8000/?mock=1)。首次登录后选三人、确认、跳过对话即可开局。默认主角色爱音，通关一次解锁乐奈、塔菲，两次解锁丰川祥子、爱音玩偶。
-- 正式联调由 B 在同源提供前端和 /api 服务，打开 [基础版](http://127.0.0.1:8000/) 或 [后端+Mock剧情版](http://127.0.0.1:8000/story.html)。单独运行静态服务时只有Mock剧情版 可以独立开局。
-- 正式创建仅提交 `{"difficulty":"easy"}` 或 `{"difficulty":"normal"}`。基础榜只查询 difficulty，剧情榜和进度隔离在演示环境。
+- 静态演示打开 [Mock剧情版](http://127.0.0.1:8765/?mock=1)。首次登录后选三人、确认、跳过对话即可开局。默认主角色爱音，通关一次解锁乐奈、塔菲，两次解锁丰川祥子、爱音玩偶。
+- 正式联调由 B 在同源提供前端和 /api 服务，打开 [基础版](http://127.0.0.1:8000/) 或 [后端+Mock剧情版](http://127.0.0.1:8000/story.html)。单独运行静态服务时只有 Mock剧情版 可以独立开局。
+- 正式创建仅提交 `{"difficulty":"easy"}` 或 `{"difficulty":"normal"}`。基础榜只查询 difficulty，后端+Mock剧情版与基础版共用同难度榜。只有 Mock剧情版 另设本地模拟榜。
 - [mock-board.js](mock-board.js) 用于演示棋盘。[mock-tactics.js](mock-tactics.js) 的充能、辅助和技能状态逻辑也用于后端+Mock剧情版，联网配对结果始终取自服务器。Mock剧情版 使用随机棋局，不可作为正式路径判定或排行榜的真值来源。
 
 ### 从页面到引擎，按一次配对追踪
 
-1. A 在 [app.js](app.js) 里选中第一格，再点同一格只取消。点第二格后锁住操作，发送两个坐标和当前版本。浏览器不发棋盘、路径、分数或倒计时。
+1. A 在 [basic.js](basic.js) 或 [app.js](app.js) 里选中第一格，再点同一格只取消。点第二格后锁住操作，发送两个坐标和当前版本。浏览器不发棋盘、路径、分数或倒计时。
 2. B 核对临时会话、对局和版本，将坐标对象转成元组。C 先在原盘求路径，再返回移除后的独立棋盘。B 负责把路径转回 JSON 并提交新状态。
 3. A 收到 `matched=true`，先在旧盘画 `path`，播放消除，再整盘替换成响应的 `state`。若 `reshuffled=true`，不要在新盘反推旧路径。若配对失败也要读取 `state`，剧情局可能已扣步或触发支援。
 4. 出现异常时，在浏览器「网络 → Fetch/XHR」按 `/api/` 过滤。确认网址没有 `mock=1`。检查响应状态、JSON 外层和 `revision`，截屏前遮住 Authorization、Token 和个人信息。
@@ -95,12 +110,12 @@ node --test frontend/*.test.mjs
 | 页面操作 | 真实请求顺序（均带 `/api` 前缀） | 联调观察点 |
 | --- | --- | --- |
 | 登录开局 | `POST /login` → `POST /games` | 基础版直接开局，后端+Mock剧情版在开场后建局。两者均只提交 difficulty |
-| 刷新 | 有凭证时 `GET /games/active` | 按原局 ID 和最新棋盘、分数、道具、时间恢复，不重复创建已有活动局 |
+| 刷新 | 有凭证时 `GET /games/active`，为空且有已知 ID 时再 `GET /games/{id}` | 恢复活动局或显示终局。查不到有效对局时显示「开始新局」，不自动 POST |
 | 暂停、继续 | 暂停仅遮挡，继续用 `GET /games/{id}` 对时 | 恢复时可能已超时，不增加时长 |
 | 重新开始 | 仍在进行时先 `POST /games/{id}/abandon`，新一轮准备完再创建 | 已结束的局不重复放弃；放弃不入榜 |
 | 排名、退出 | `GET /ranking?difficulty=easy`、`POST /logout` | 榜单公开；退出后旧凭证无效，已通关成绩保留 |
 
-固定使用同一浏览器来源，例如全程用 `127.0.0.1:8000`。切换成 `localhost:8000` 会换一份浏览器存储。正式会话、演示会话、开发会话的键分别是 `link.session`、`link.demoSession`、`link.devSession`。两人测试越权时分别登录获取两个 Token，同名也要隔离。
+固定使用同一浏览器来源，例如全程用 `127.0.0.1:8000`。切换成 `localhost:8000` 会换一份浏览器存储。四组 sessionStorage 会话键分别为基础版 `link.session`、后端+Mock剧情版 `link.storySession`、Mock剧情版 `link.demoSession`、开发者模式 `link.devSession`。联网会话缓存上次确认的局 ID 与图案顺序。棋盘、分数、时间和版本均以重新查询的响应为准。两人测试越权时分别登录获取两个 Token，同名也要隔离。
 
 ### 定时重排与挑战模式（Mock 已实现，正式接口待确认）
 
@@ -117,7 +132,7 @@ node --test frontend/*.test.mjs
 
 ### 开发者模式
 
-在 Mock 登录页点击「开发者模式」，或直接访问 [本机开发者入口](http://127.0.0.1:8000/?mock=1&dev=1)。进入编队页即可任选六章、使用全部八人。暂停后点「跳关 / 重新编队」并确认会结束当前局，结算后也可以重新选关。编队页的「返回普通模式」会切回正常 Mock 会话。
+在 Mock 登录页点击「开发者模式」，或直接访问 [本机开发者入口](http://127.0.0.1:8765/?mock=1&dev=1)。进入编队页即可任选六章、使用全部八人。暂停后点「跳关 / 重新编队」并确认会结束当前局，结算后也可以重新选关。编队页的「返回普通模式」会切回正常 Mock 会话。
 
 单独传 dev=1 对正式入口无效。开发局只使用独立的标签页会话，不写本机长期存档和排行榜。角色解锁不修改好感、强化要求和三人不重复规则。
 
@@ -127,14 +142,14 @@ node --test frontend/*.test.mjs
 
 ### 扩展联调与本机存档
 
-- 带 mock=1 的Mock剧情版整局使用 Mock。后端+Mock剧情版仅在本机模拟技能效果。正式入口不调用 skill、pulse 或进度接口。
-- contract.test.mjs 使用独立回环 HTTP 服务，仅返回基础 GameState。story-api.test.mjs 检查Mock剧情版不调用网络 Fetch。story-live.test.mjs 检查后端+Mock剧情版的请求和会话隔离。三者均未连接 B 的数据库和 C 的引擎。
+- 带 mock=1 的 Mock剧情版整局使用 Mock。后端+Mock剧情版仅在本机模拟技能效果。正式入口不调用 skill、pulse 或进度接口。
+- contract.test.mjs 使用独立回环 HTTP 服务，仅返回基础 GameState。story-api.test.mjs 检查 Mock剧情版不调用网络 Fetch。story-live.test.mjs 检查后端+Mock剧情版的请求和会话隔离。三者均未连接 B 的数据库和 C 的引擎。
 - 本机三个槽位按浏览器来源和演示／正式环境区分。同设备共享，昵称不用于找回，避免在多个标签页同时写一个槽位。只保存编队、好感、通关统计、成就和剧情选择。不需要存档时选择「仅本次游玩」。会话凭证和未结束棋局不进入本机长期存档。
 - 剧情模拟榜只请求 mode=story。Mock 榜仅当前标签页有效，保留旧成绩但不展示。新增「雨声来信」「天台星光」为本地合成器配乐，新章节无对应语音时只显示文字。
 
 <a id="http"></a>
 
-## 2. B 先实现的正式 HTTP 契约
+## 2. B 先实现的基础 HTTP 契约
 
 统一前缀 `/api`，表中 `/games/{id}` 的 id 是 game_id。除登录和排行榜外均使用 `Authorization: Bearer <token>`。POST 有请求体时使用 JSON。创建成功 201，其余成功 200。
 
@@ -151,7 +166,7 @@ node --test frontend/*.test.mjs
 | POST /games/{id}/abandon | revision | state.status 为 lost，不入榜 |
 | GET /ranking?difficulty=easy | 也支持 normal | difficulty、items，每项含 rank、nickname、score、elapsed_seconds |
 
-完整 state 必含 game_id、difficulty、board、score、remaining_seconds、hints_left、shuffles_left、status、revision。状态为 playing / won / lost。坐标从 0 开始，HTTP 用 `{"row":0,"col":1}`，B 转为 C 的 (row, col)。0 是空位。路径包含两端及拐点，最多两拐，可经过外围一格，外围不写进 board。经典局合法配对加 100 分，无法匹配返回 200、matched=false、path=null、reshuffled=false，分数、棋盘和 revision 均不变，超时结算例外。
+完整 state 必含 game_id、difficulty、board、score、remaining_seconds、hints_left、shuffles_left、status、revision。状态为 playing / won / lost。坐标从 0 开始，HTTP 用 `{"row":0,"col":1}`，B 转为 C 的 (row, col)。0 是空位。路径包含两端及拐点，最多两拐，可经过外围一格，外围不写进 board。基础局合法配对加 100 分，无法匹配返回 200、matched=false、path=null、reshuffled=false，分数、棋盘和 revision 均不变，超时结算例外。
 
 B 在同一事务中核对会话、归属、超时、状态、revision，调用 C，再落库和结算。一次成功写入只加一次 revision。A 每次只发一个修改请求，冲突后 GET 同步，不自动重发。暂停仅遮挡棋盘，服务端倒计时继续。排行榜仅计通关，每会话每难度保留最佳，按分数降序、用时升序、取得时间升序、记录 ID 升序。
 
@@ -162,7 +177,7 @@ B 在同一事务中核对会话、归属、超时、状态、revision，调用 
 | 项目 | 处理方式 | 可以直接核查的结果 |
 | --- | --- | --- |
 | 登录 | 昵称去首尾空白，拒绝空串、控制字符和超过 20 字符。每次新建临时会话，24 小时有效，仅存 Token 摘要 | 同名两次登录的 Token 不同；退出后旧 Token 请求返回 401 |
-| 创建 | 按会话检查是否有未结束局，先处理到期局。简单调用 `generate_board(6,6,6)`，普通调用 `generate_board(8,8,8)` | 首局版本 0，0 分，提示 3、手动重排 2；重复开局返回 409 |
+| 创建 | 按会话检查是否有未结束局，先处理到期局。简单调用 `generate_board(6,6,6)`，普通调用 `generate_board(8,8,8)` | 首局记录返回的 revision（示例为 0），0 分，提示 3、手动重排 2；重复开局返回 409 |
 | 查询 | `/active` 放在动态 `/{game_id}` 路由之前。倒计时按服务端截止时刻计算，建议正数向上取整，最小为 0 | 没有活动局返回 `{"state":null}`；已知 ID 可查本会话终局。单纯秒数变化不加版本 |
 | 提示 | 检查剩余次数，调用 `get_hint`，转换两端坐标。不要把路径中间的拐点作为第二个格子 | 成功才扣一次，棋盘和分数不变，版本 +1 |
 | 手动重排 | 检查次数，调用 `shuffle_board`，校验新盘。死局自动重排复用算法，单独处理扣次 | 手动成功才扣一次；自动不扣，附属于本次配对，只提交一次 |
@@ -170,6 +185,8 @@ B 在同一事务中核对会话、归属、超时、状态、revision，调用 
 | 排名 | 每个临时会话、每个难度只取最佳通关成绩；剧情扩展获批后再按模式隔离。先筛选再排序，最多 50 项 | 同名不同会话可各有一条；`rank` 从 1 开始，`elapsed_seconds` 为服务端非负整数，无成绩返回空数组 |
 
 建议 B 分开保存会话有效期、对局起止时间和榜单取得时间。对局需要能还原棋盘、道具、版本和结算状态；剧情扩展还需能还原编队与技能计时。榜单只公开排名、昵称、分数、耗时，不返回凭证或内部会话 ID。具体表结构由 B 决定。
+
+<a id="match-example"></a>
 
 ### 2.2 一次配对要么全部提交，要么全部撤销
 
@@ -210,6 +227,8 @@ B 在同一事务中核对会话、归属、超时、状态、revision，调用 
 | 已配对且自动修复成功 | 200，`matched=true`、原路径、`reshuffled=true` 和重排后的新盘 | 合计 +1 |
 | 最后一对且仍在时限内 | 200，`status=won`，全零盘。即便刚好用完最后一步也先判胜 | 合计 +1 |
 
+<a id="errors"></a>
+
 ### 2.3 失败后 A、B 分别怎么处理
 
 | 现象 | B 返回或排查 | A 当前动作 |
@@ -221,21 +240,21 @@ B 在同一事务中核对会话、归属、超时、状态、revision，调用 
 | 旧版本、已结束、道具耗尽 | 409 `REVISION_CONFLICT`、`GAME_FINISHED`、`NO_HINTS`、`NO_SHUFFLES` | 进行中读详情，按新版本更新界面，不自动重放操作 |
 | 服务端异常 | 500 `INTERNAL_ERROR`，保留脱敏日志，响应不含堆栈 | 显示通用错误，局内尝试读回状态，恢复也失败则进入恢复页 |
 | 请求超过 10 秒或断网 | 可能已经写入，先查事务结果 | 本地错误 `NETWORK`；局内只读回状态 |
-| 响应为 HTML 或空正文 | 核对静态服务是否拦截 /api | 本地 BAD_RESPONSE，检查响应类型 |
+| 响应为 HTML 或空正文 | 核对静态服务是否拦截 /api | 静态预览或路由缺失提示 NO_API，其他无法解析的响应提示 BAD_RESPONSE |
 
 <a id="story"></a>
 
-## 3. B 新增接口提案
+## 3. B 新增接口提案（等待 Issue 确认）
 
-建议沿用临时会话，经典局请求不变。战术局增加 **两个局内 POST**，创建、查询和动作响应扩展 state。需要服务端校验解锁及强化时，另加进度读取和剧情选项提交。无需单独提交分数、能量、胜负、好感增量或技能参数配置。
+建议沿用临时会话，基础局请求不变。战术局增加 **两个局内 POST**，创建、查询和动作响应扩展 state。需要服务端校验解锁及强化时，另加进度读取和剧情选项提交。无需单独提交分数、能量、胜负、好感增量或技能参数配置。
 
 | 优先级 | 方法与路径（仍有 /api 前缀） | 请求与响应 |
 | --- | --- | --- |
-| 必需，扩展 | POST /games | 见下例。省略 mode 仍为经典局。服务端校验三名不同且已解锁的角色，按顺序固定主角、辅助、支援，冻结本局强化与组合 |
+| 必需，扩展 | POST /games | 见下例。省略 mode 仍为基础局。服务端校验三名不同且已解锁的角色，按顺序固定主角、辅助、支援，冻结本局强化与组合 |
 | 必需，新增 | POST /games/{id}/skill | revision、type 为 active 或 ultimate、target。按服务端主角确定技能，返回完整 state |
 | 必需，新增 | POST /games/{id}/pulse | revision、type 为 pulse。仅推进到期的塔菲领域事件，返回完整 state。未到期或无剩余次数拒绝，不能由客户端指定收益 |
 | 必需，扩展 | GET /games/active、GET /games/{id} 和所有局内写操作 | 战术局 state 附 mode、chapter、tactics。match、hint 保留原外层字段。恢复时直接使用当前快照 |
-| 进度，新增 | GET /story/progress | 返回 wins、team、affection、choices、progress_revision。当前用 sessionStorage，建议成功开局时顺带保存队伍 |
+| 进度，新增 | GET /story/progress | 返回 wins、team、affection、choices、progress_revision。当前本机按会话及所选槽位保存，建议成功开局时顺带保存队伍 |
 | 进度，新增 | POST /games/{id}/choice | 仅已通关的本会话剧情局。请求 choice_index、progress_revision。返回 progress 和本次 rewards。同局唯一，不重复发奖 |
 | 排名，扩展 | GET /ranking?difficulty=easy&mode=story | 仅返回剧情成绩。响应保留原字段 |
 
@@ -406,6 +425,14 @@ B 从 `backend.engine` 导入，C 在 `backend/engine/__init__.py` 导出。类�
 
 ### 4.2 固定棋盘用例
 
+C 提交后，B 在仓库根目录用 Python 3.10 先检查导入和外围路径，再启动 HTTP 服务。
+
+```sh
+python -c "from backend.engine import find_path; print(find_path([[1,2,1],[3,2,3],[0,0,0]], (0,0), (0,2)))"
+```
+
+C04 应返回 `[(0, 0), (-1, 0), (-1, 2), (0, 2)]`。导入失败先核对当前目录与 `backend/engine/__init__.py` 的导出。返回 `None` 时检查是否允许经过外围一格。B 将负行号保留在路径内，客户端会把连线画在棋盘边距里。
+
 以下小盘只供引擎单测，不用于正式创建接口。坐标均为 `(行,列)`。同转弯数有多解时校验合法性与转弯数，不锁死某一条路径。
 
 | 编号 | 棋盘 | 输入 | 预期 |
@@ -506,82 +533,59 @@ def story_score(current_score: int, *, doubled: bool, free_bonus: bool) -> int: 
 
 ## 5. 一起验收
 
-**本次前端复测**　在仓库根目录执行 `node --test frontend/*.test.mjs`，40 项通过。Windows 根目录启动器返回 HTTP 200。Edge 已检查 390 和 1366 像素宽度下的版本水印。后端+Mock剧情版使用测试响应走通登录、编队、提示、配对、技能、重排、续局、结算和章节选项。真实 FastAPI、SQLite 和 Python 引擎联调仍待完成。
+**已验证的范围**　Node.js 24 执行 `node --test frontend/*.test.mjs`，51 项通过。Edge 在 320、390、768、844、1280、1366 像素宽度检查了三个入口。联网页面用手写的基础响应验证开局、配对、提示、重排、刷新与过期恢复。Mock剧情版使用本地模拟逻辑。浏览器测试与回环测试都未使用 B 的 FastAPI、SQLite 和 C 的 Python 引擎。
 
-### 5.1 B 启动本机测试服务后，先跑一局
+| 前端复测项 | 本次结果 |
+| --- | --- |
+| 干净副本 | 只导出 Git 索引内容。根目录一个 CMD，语音索引 520 条与文件一一对应，角色图片 16 个 |
+| 启动与端口 | Windows CMD 用 Node.js 24 启动，另用 Python 3.12 启动备用预览。8765 已占用时第二个服务自动改端口。两者都能配对和刷新续局 |
+| 两个联网界面使用同一套手写响应 | 简单局各完成 18 次配对，第 4 次写入后丢弃响应，第 8 次后刷新。各收到 18 次配对请求，结算均为 1800 分。刷新终局没有重建对局 |
+| 后端+Mock剧情版 | 使用本机技能时没有新增写请求，通关选项后刷新未重复增加好感和通关次数，下一章能进入编队 |
+| 错误处理 | 401 回到登录，404 无活动局时由玩家新开，409 和 500 后只读同步。将联调脚本误连两个静态服务时均返回失败 |
 
-以下脚本用 Node.js 24 自带的 Fetch 连接 B 的测试服务。保持 story = false。只有未来扩展获批且服务端实现后才可单独测试 story = true。脚本创建测试局、提示、检查版本冲突、配对、放弃并退出。
+[基础版桌面棋盘截图](evidence/basic-board.png) · [基础版手机布局截图](evidence/basic-normal.png)（Edge 使用测试响应，昵称为虚构数据）
 
-```powershell
-@'
-import assert from 'node:assert/strict';
-const story = false;
-const base = 'http://127.0.0.1:8000/api';
-let token;
-async function call(method, path, body, expected = 200, auth = true) {
-  const headers = {};
-  if (auth) headers.Authorization = 'Bearer ' + token;
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
-  const res = await fetch(base + path, {
-    method, headers, body: JSON.stringify(body), signal: AbortSignal.timeout(10000)
-  });
-  assert.equal(res.status, expected, method + ' ' + path + ' HTTP ' + res.status);
-  return res.json();
-}
-token = (await call('POST', '/login', {nickname:'BC-check'}, 200, false)).token;
-assert.ok(token);
-try {
-  const ids = ['anon','tomori','taki'];
-  const body = {difficulty:'easy'};
-  if (story) Object.assign(body, {mode:'story', chapter:0, party:{ids}});
-  const {state:s} = await call('POST', '/games', body, 201);
-  assert.equal(s.board.length, 6);
-  assert.ok(s.board.every(row => row.length === 6));
-  assert.equal(s.revision, 0);
-  if (story) assert.deepEqual(s.tactics.ids, ids);
-  const path = '/games/' + encodeURIComponent(s.game_id);
-  const active = await call('GET', '/games/active');
-  assert.equal(active.state.game_id, s.game_id);
-  const hint = await call('POST', path + '/hint', {revision:s.revision});
-  assert.equal(hint.state.hints_left, 2);
-  assert.equal(hint.state.revision, 1);
-  const stale = await call('POST', path + '/shuffle', {revision:s.revision}, 409);
-  assert.equal(stale.error.code, 'REVISION_CONFLICT');
-  const [p1,p2] = hint.pair;
-  const hit = await call('POST', path + '/match', {revision:hint.state.revision,p1,p2});
-  assert.equal(hit.matched, true);
-  assert.ok(hit.path.length >= 2 && hit.path.length <= 4);
-  assert.equal(hit.state.score, 100);
-  assert.equal(hit.state.revision, 2);
-  assert.equal(hit.state.shuffles_left, 2);
-  for (const p of [p1,p2]) assert.equal(hit.state.board[p.row][p.col], 0);
-  const end = await call('POST', path + '/abandon', {revision:hit.state.revision});
-  assert.equal(end.state.status, 'lost');
-  assert.equal((await call('GET', '/games/active')).state, null);
-} finally {
-  await call('POST', '/logout');
-}
-await call('GET', '/games/active', undefined, 401);
-console.log(story ? 'PASS story' : 'PASS basic');
-'@ | node --input-type=module
+<a id="check-api"></a>
+
+### 5.1 B 启动测试服务后执行
+
+使用 Node.js 24，从仓库根目录运行 [check-api.mjs](check-api.mjs)，无需安装 npm 依赖。默认端口为 8000。只允许本机根地址，不能带 `/api`、查询参数或凭证，单次请求超时 10 秒，不跟随重定向。使用隔离的测试数据库，脚本会留下临时会话和已放弃的对局记录。
+
+```sh
+node frontend/check-api.mjs
 ```
 
-基础联调预期为 `PASS basic`。若出现 405 或 HTML，请核对端口和静态路由。
+后端若监听其他端口，可改为 `node frontend/check-api.mjs http://127.0.0.1:9000`。成功时末行是 `PASS · 基础 HTTP 两种难度均通过`，退出码为 0。失败时显示 `FAIL` 和所处环节，退出码为 1。脚本不读取浏览器凭证，不调用 Mock，不打印响应正文。中途失败也会尝试退出已取得凭证的会话。
+
+| 检查顺序 | 通过标准 | 失败时先排查 |
+| --- | --- | --- |
+| 1. 登录、建局 | 随机同名登录两次，Token 不同。分别跑 easy 和 normal，检查棋盘尺寸、种类、初始道具及时间范围。重复开局 409 | B 检查会话唯一性和活动局查询，C 检查初始棋盘 |
+| 2. 会话隔离、参数校验 | 乙读取甲的详情、给甲发提示均为 404。负行号配对为 400，读回确认状态未改变 | B 按会话和局 ID 一起查，统一处理参数错误，避免直接透传 422 |
+| 3. 提示与并发保护 | 提示扣一次、版本 +1。旧版本重排返回 409，重新读取确认没扣重排次数 | B 在同一事务检查版本、扣次并更新。脚本按顺序发请求，真正的并发另测 B02 |
+| 4. 配对 | 异类配对返回 200 和 `matched=false`。照提示配对后读到原盘路径、+100 分、两个端点变空、版本 +1 | C 检查原盘路径和移除结果，B 检查坐标转换与计分次数 |
+| 5. 重排、结束、查榜 | 重排保留空位及图案计数。放弃后活动局为空，终局仍可查，继续提示返回 409，未上榜 | C 检查重排，B 检查终态、版本及公开榜单排序 |
+| 6. 退出 | 两个凭证注销后再查活动局均返回 401 | B 检查撤销操作是否已提交 |
+
+- **没有响应或收到 HTML**　确认端口属于 B 的服务，先验证 `/api/ranking?difficulty=easy`，检查静态路由顺序。仅启动预览脚本不能完成这一步。
+- **响应字段不符**　对照 [2.2 完整样例](#match-example) 和 [错误处理表](#errors)。核对 `state` 外层、`snake_case` 字段、整数类型、端点与拐点。不要给基础局补战术字段来规避校验。
+- **需要人工补测**　脚本主动放弃测试局，不会制造通关成绩。仍需检查真实并发、超时、死局回滚、成功入榜、同分排序与去重。若中断后存在测试记录，由 B 按测试库的清理流程处理。
+
+<a id="acceptance"></a>
 
 ### 5.2 交叉验收清单
 
-| 编号 | 执行人和操作 | 通过标准 |
+| 编号 | 当前基础联调 | 通过标准 |
 | --- | --- | --- |
-| B01 | B 用同名会话甲、乙，乙读取和修改甲的局 | 两次都是 404，甲的状态未改变。甲退出后用旧 Token 访问为 401 |
-| B02 | B 对同一版本并发发两次合法配对，再测可释放的技能与配对并发 | 每组只提交一笔，另一笔 409；查库后版本只 +1，不能既扣能量又消除 |
-| B03 | B 在最后一对前模拟响应丢失，重复提交并刷新 | 一条最佳成绩，一次通关奖励，重读终局无新增奖励 |
-| B04 | B 在简单、普通、不同模式各准备同名玩家、平分同耗时成绩和失败记录 | 按模式和难度隔离，失败不入榜，排序四个键与第 2 节一致，最多 50 条 |
-| BC01 | C 跑 C01～C07，B 让自动重排在测试中抛出异常 | 409 `SHUFFLE_FAILED`，旧盘、分数、道具、能量、步数、版本保持 |
-| BC02 | B 固定时钟，C 提供可移位和不可移位的盘，按第 4 节逐个更换八名主角 | 数值、角色限次、冷却与预测正确。失败不收费，计数不变，换位前后图案总量相同 |
-| BC03 | B 模拟定时重排过期多个周期、塔菲跨两个周期、玩偶耗尽最后一步 | 普通重排只同步一次，塔菲补两次机会，救援只生效一次，清盘优先 |
-| AB01 | A 不带 Mock 参数，登录、配对、刷新、暂停到超时 | 网络面板可见真实 HTTP；恢复同一局，超时不能继续，昵称按纯文本显示 |
-| AB02 | A 断网后恢复、重进结算、重复提交同一选项，再换设备或会话 | 不重放写入，不重复加好感，不按昵称读取其他会话存档 |
-| D01 | D 用干净环境按 B 的启动说明复测 | 保留分支、提交、运行命令、用例号、结果和未通过项；另行核对角色图与配音的公开分发授权 |
+| B01 | B 用同名会话甲、乙，乙读取和修改甲的局 | 两次都是 404，甲局未改变。甲退出后用旧 Token 为 401 |
+| B02 | B 对同一版本并发提交两次合法配对 | 一笔写入，另一笔 409。查库确认只加一次分、一次版本 |
+| B03 | B 在最后一对后模拟响应丢失，重复提交并刷新 | 原局已结束，按 ID 读回同一终局，只有一条最佳成绩 |
+| B04 | B 准备两种难度、同名玩家、平分同耗时成绩和失败记录 | 同难度的两个联网入口共榜，按第 2 节四个键排序，只有通关记录，最多 50 条 |
+| BC01 | C 跑 C01～C07，B 让自动重排在测试中抛出异常 | 409 `SHUFFLE_FAILED`，棋盘、分数、道具和版本均回滚 |
+| AB01 | A 在两个联网入口分别登录、配对、刷新、暂停到超时 | 网络面板有真实请求。恢复同一局，超时不能继续，昵称按纯文本显示 |
+| AB02 | A 配对后断网再恢复，分别模拟无活动局、404 与 401 | 不重放写入、不重复开局。旧局已结束时回到结算，凭证失效才要求重新登录 |
+| D01 | D 用干净环境按 B 的启动说明复测 | 记录提交号、运行命令、用例号与结果。另行核对角色图和配音使用范围 |
+
+**剧情接口获批后另测**　B 与 C 再测技能和配对并发、八人技能与换位保护、多个定时周期、塔菲领域和玩偶救援。A 与 B 复测选项重试、奖励去重、存档归属与剧情榜隔离。以上不影响当前基础接口验收。
 
 报错时可复制这段记录。不要粘贴整个请求头、Cookie、Token 或真实数据库。
 

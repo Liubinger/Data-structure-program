@@ -1,15 +1,47 @@
-// 默认同源 API。静态演示使用 ?mock=1，两个模式不共享会话。
-import { demo, developer } from './mode.js';
+// 三个入口和开发者模式各自保存会话。所有联网对局都遵守基础 HTTP 契约。
+import { ApiError, readBasic } from './http-contract.js';
+export { ApiError };
+import { demo, developer, readSessionRecord } from './mode.js';
 const key = developer ? 'link.devSession' : demo ? 'link.demoSession' :
   globalThis.location?.pathname?.endsWith('/story.html') ? 'link.storySession' : 'link.session';
-export const session = () => JSON.parse(sessionStorage.getItem(key));
-
-export class ApiError extends Error {
-  constructor(status, code, message) {
-    super(message);
-    this.status = status;
-    this.code = code;
+export function session() {
+  const value = readSessionRecord(key);
+  if (typeof value?.token === 'string' && value.token.trim() &&
+      typeof value.nickname === 'string' && value.nickname.trim()) {
+    if (typeof value.lastGame !== 'string') delete value.lastGame;
+    return value;
   }
+  sessionStorage.removeItem(key);
+  return null;
+}
+
+// 只保存续局所需的 ID 和图案顺序。刷新后即便某类图案已清空，其余图案也不换脸。
+function remember(state, abandoned) {
+  const user = session();
+  if (!user) return;
+  if (abandoned) {
+    delete user.lastGame;
+    delete user.types;
+  } else {
+    if (user.lastGame !== state.game_id) {
+      user.lastGame = state.game_id;
+      user.types = [...new Set(state.board.flat().filter(Boolean))].sort((a,b)=>a-b);
+    } else return;
+  }
+  sessionStorage.setItem(key, JSON.stringify(user));
+}
+
+export function tilePalette(state) {
+  if (demo) return id => id;
+  const user = session();
+  const ids = user?.lastGame === state.game_id && Array.isArray(user.types) ? user.types : [];
+  const present = [...new Set(state.board.flat().filter(Boolean))];
+  const valid = ids.length <= state.board.length && new Set(ids).size === ids.length &&
+    ids.every(id=>Number.isSafeInteger(id) && id>0) && present.every(id=>ids.includes(id));
+  const types = valid ? ids : present.sort((a,b)=>a-b);
+  // 常规 1..N 直接映射；非连续的大编号也要一一对应，不能用取余造成重图。
+  if (types.every(id => id <= state.board.length)) return id => id;
+  return id => types.indexOf(id) + 1;
 }
 
 async function request(path, { post = false, body, auth = true, party, pin } = {}) {
@@ -41,14 +73,21 @@ async function request(path, { post = false, body, auth = true, party, pin } = {
     throw new ApiError(0, 'NETWORK', '网络连接失败，请检查连接后重试');
   }
 
-  if (response.status === 401) sessionStorage.removeItem(key);
+  if (auth && response.status === 401) sessionStorage.removeItem(key);
   const data = await response.json().catch(() => null);
+  const missingApi = [404,405,501].includes(response.status) && !data?.error?.code;
+  if (!demo && (missingApi || (!data && response.headers.get('content-type')?.includes('text/html')))) {
+    throw new ApiError(response.status,'NO_API','当前地址没有提供 /api 服务。请使用后端地址，或选择 Mock剧情版。');
+  }
   if (!response.ok) {
     const message = response.status >= 500 ? '服务器暂时不可用，请稍后重试' : data?.error?.message;
-    throw new ApiError(response.status, data?.error?.code, message || '请求失败，请稍后重试');
+    throw new ApiError(response.status, data?.error?.code, (typeof message === 'string' && message) || '请求失败，请稍后重试');
   }
   if (!data) throw new ApiError(502, 'BAD_RESPONSE', '无法读取游戏数据');
-  return data;
+  if (demo) return data;
+  const result = readBasic(path, data, body);
+  if (result.state) remember(result.state, path.endsWith('/abandon') && post);
+  return result;
 }
 
 const gamePath = id => '/games/' + encodeURIComponent(id);
@@ -78,6 +117,18 @@ export const api = {
   },
   tactics: demo ? (game, type, target) => modify(game, type === 'pulse' ? 'pulse' : 'skill', { type, target }) : null,
   debug: developer ? (game,command)=>modify(game,'debug',{command}) : null,
+  // /active 不含终局。刷新时用本标签页上次确认的 ID 找回结算，不代玩家开局。
+  async resume() {
+    const {state} = await api.active();
+    const id = session()?.lastGame;
+    if (state || !id || demo) return state;
+    try {
+      return (await api.get(id)).state;
+    } catch (error) {
+      if (error.status !== 404 || error.code === 'NO_API') throw error;
+      return null;
+    }
+  },
   active: () => request('/games/active'),
   get: (id,pin) => request(gamePath(id),{pin}),
   match: (game, p1, p2) => modify(game, 'match', { p1, p2 }),

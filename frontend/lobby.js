@@ -46,7 +46,7 @@ export function lobby(){
   syncSlots(sessionStorage.getItem(choiceKey));
   scene(0);
 }
-function begin(index){
+export function begin(index){
   selectedChapter=index;
   $('home').hidden=true;
   $('login').hidden=false;

@@ -150,3 +150,138 @@ test('游戏入口覆盖所有本地模块，禁止依赖单独锁定旧版脚�
     assert.doesNotMatch(readFileSync(new URL(file,dir),'utf8'),/\.js\?v=/,file);
   }
 });
+
+test('联网局刷新后找回终局或空状态，不自动重开、不重发写请求',async t=>{
+  const {api,session}=await import('./api.js');
+  const state={game_id:'g-1',difficulty:'easy',board:Array.from({length:6},()=>[1,2,3,4,5,6]),
+    score:0,remaining_seconds:180,hints_left:3,shuffles_left:2,status:'playing',revision:0};
+  sessionStorage.setItem('link.session',JSON.stringify({nickname:'测试',token:'fixture'}));
+  t.after(()=>sessionStorage.removeItem('link.session'));
+  const calls=[];
+  const replies=[
+    Response.json({state},{status:201}),
+    Response.json({state:null}),
+    Response.json({state:{...state,status:'lost',remaining_seconds:0,revision:1}}),
+    Response.json({state:null}),
+    Response.json({error:{code:'GAME_NOT_FOUND'}},{status:404}),
+    Response.json({error:{code:'UNAUTHORIZED'}},{status:401})
+  ];
+  t.mock.method(globalThis,'fetch',async (url,options)=>{
+    calls.push([url,options.method]);
+    return replies.shift();
+  });
+  await api.create('easy');
+  assert.equal(session().lastGame,'g-1');
+  const {api:reloaded}=await import('./api.js?restoreFinished');
+  assert.equal((await reloaded.resume()).status,'lost');
+  assert.equal(await reloaded.resume(),null);
+  await assert.rejects(reloaded.active(),{status:401});
+  assert.equal(session(),null);
+  assert.deepEqual(calls.map(([url])=>url),['/api/games','/api/games/active','/api/games/g-1',
+    '/api/games/active','/api/games/g-1','/api/games/active']);
+  assert.equal(calls.filter(([,method])=>method==='POST').length,1);
+});
+
+test('基本响应只读取标准字段，保留非连续图案 ID，不修改原盘', async t=>{
+  const { api,tilePalette }=await import('./api.js');
+  sessionStorage.setItem('link.session',JSON.stringify({nickname:'测试',token:'fixture'}));
+  t.after(()=>sessionStorage.removeItem('link.session'));
+  const initial={game_id:'g2',difficulty:'easy',board:Array.from({length:6},()=>[1,9,17,22,45,99]),
+    score:0,remaining_seconds:180,hints_left:3,shuffles_left:2,status:'playing',revision:0,
+    cheats:{time:true},tactics:{steps:0},challenge:{kind:'training'}};
+  t.mock.method(globalThis,'fetch',async ()=>Response.json({state:initial}));
+  const {state}=await api.active();
+  assert.deepEqual(state.board,initial.board);
+  assert.deepEqual(state.board[0].map(tilePalette(state)),[1,2,3,4,5,6]);
+  for (const key of ['tactics','challenge','cheats']) assert.equal(key in state,false);
+  initial.board.forEach(row=>row[0]=0);
+  const {state:next}=await api.active();
+  assert.deepEqual(next.board[0].slice(1).map(tilePalette(next)),[2,3,4,5,6]);
+});
+
+test('损坏会话、静态预览误接与未认证的榜单错误可恢复', async t=>{
+  const { api,session }=await import('./api.js');
+  sessionStorage.setItem('link.session','{');
+  assert.equal(session(),null);
+  const replies=[
+    new Response('<html>404</html>',{status:404}),
+    Response.json({nickname:'玩家'}),
+    Response.json({error:{code:'UNAUTHORIZED'}},{status:401}),
+    Response.json({}),
+  ];
+  t.mock.method(globalThis,'fetch',async ()=>replies.shift());
+  await assert.rejects(api.login('玩家'),{code:'NO_API'});
+  await assert.rejects(api.login('玩家'),{code:'BAD_RESPONSE'});
+  assert.equal(session(),null);
+  sessionStorage.setItem('link.session',JSON.stringify({nickname:'玩家',token:'fixture'}));
+  t.after(()=>sessionStorage.removeItem('link.session'));
+  await assert.rejects(api.ranking('easy'),{status:401});
+  assert.equal(session().nickname,'玩家');
+  await assert.rejects(api.active(),{code:'BAD_RESPONSE'});
+});
+
+test('基础契约允许外围拐点，拒绝缺失状态、越界端点和错误类型', async()=>{
+  const {readBasic}=await import('./http-contract.js');
+  const state={game_id:'g3',difficulty:'easy',board:Array.from({length:6},()=>[1,2,3,4,5,6]),
+    score:100,remaining_seconds:165,hints_left:3,shuffles_left:2,status:'playing',revision:1};
+  const body={p1:{row:0,col:0},p2:{row:0,col:5},revision:0};
+  const path=[body.p1,{row:-1,col:0},{row:-1,col:5},body.p2];
+  const read=patch=>readBasic('/games/g3/match',{state,path,matched:true,reshuffled:false,...patch},body);
+  assert.deepEqual(read({}).path,path);
+  for(const patch of [{path:null},{path:path.slice(0,3)},{path:[body.p1,{row:-2,col:0},body.p2]},
+    {state:null},{state:{...state,revision:0}},{state:{...state,remaining_seconds:999}},{state:{...state,revision:'1'}},{state:{...state,board:[[0,0]]}},
+    {state:{...state,game_id:'other'}},{matched:'true'},{reshuffled:null}]) {
+    assert.throws(()=>read(patch),{code:'BAD_RESPONSE'});
+  }
+  for (const second of [body.p1,{row:6,col:0}]) {
+    assert.throws(()=>readBasic('/games/g3/hint',{state,pair:[body.p1,second]},body),{code:'BAD_RESPONSE'});
+  }
+});
+
+test('当前编队或演示缓存损坏时仍可登录，不清除完整的长期槽位',async t=>{
+  const local='link.party.live.album.1.2';
+  const data={team:['taki','anon','tomori'],affection:{anon:7},wins:1};
+  localStorage.setItem(local,JSON.stringify(data));
+  t.after(()=>{
+    localStorage.removeItem(local);
+    sessionStorage.removeItem('link.mock');
+    sessionStorage.removeItem('link.party.live');
+  });
+  sessionStorage.setItem('link.party.live','{');
+  sessionStorage.setItem('link.mock','bad');
+  const skills=await import('./skills.js?corrupt');
+  assert.deepEqual(skills.team().map(c=>c.id),['anon','tomori','taki']);
+  assert.deepEqual(skills.readSlot('2'),data);
+  const reply=await mockFetch('/api/login',{method:'POST',body:JSON.stringify({nickname:'测试'})});
+  assert.equal(reply.status,200);
+  assert.equal((await reply.json()).nickname,'测试');
+});
+
+test('八人头像、立绘、表情和可切换服装均可从前端目录读取', async ()=>{
+  const {cast}=await import('./chapters.js');
+  const {statSync}=await import('node:fs');
+  const pictures=new Set(['./assets/cast/anon-alt-full.png','./assets/cast/tomori-alt-full.png']);
+  for (const c of Object.values(cast)) {
+    for (const path of [c.avatar,c.portrait,...Object.values(c.expressions)]) {
+      assert.ok(path.startsWith('./assets/cast/'));
+      pictures.add(path.split(/[?#]/)[0]);
+    }
+  }
+  for (const path of pictures) assert.ok(statSync(new URL(path,import.meta.url)).size>0,path);
+});
+
+test('同版本成功、跳版本或失败扣版本的写响应均不能覆盖当前盘',async ()=>{
+  const {readBasic}=await import('./http-contract.js');
+  const state={game_id:'revision',difficulty:'easy',board:Array.from({length:6},()=>[1,2,3,4,5,6]),
+    score:0,remaining_seconds:130,hints_left:2,shuffles_left:2,status:'playing',revision:3};
+  const body={p1:{row:0,col:0},p2:{row:0,col:1},revision:3};
+  const miss={matched:false,path:null,reshuffled:false,state};
+  const url='/games/revision/';
+  assert.equal(readBasic(url+'match',miss,body).state.revision,3);
+  const next={...state,revision:4,shuffles_left:1};
+  assert.equal(readBasic(url+'shuffle',{state:next},body).state.revision,4);
+  for (const [action,response] of [
+    ['match',{...miss,state:next}],['shuffle',{state}],['shuffle',{state:{...next,revision:5}}],
+    ['abandon',{state:next}]
+  ]) assert.throws(()=>readBasic(url+action,response,body),{code:'BAD_RESPONSE'});
+});

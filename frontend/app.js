@@ -5,7 +5,8 @@ import { play, onClock, onState, onPair, stopVoice, voice } from './sound.js';
 import { demo, developer } from './mode.js';
 import { showSlots } from './album.js';
 import { recordRoute, resetRoute } from './lab.js';
-import { api, session } from './api.js';
+import { connection } from './connection.js';
+import { api, session, tilePalette } from './api.js';
 import { story } from './story.js';
 import { party } from './party.js';
 import { award, save, profile, love, battle, setup, settle, team } from './skills.js';
@@ -13,7 +14,7 @@ import { award, save, profile, love, battle, setup, settle, team } from './skill
 import { reason } from './skill-rules.js';
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
-import { lobby, debug, scene, selectedChapter, options, describe } from './lobby.js';
+import { lobby, begin, debug, scene, selectedChapter, options, describe } from './lobby.js';
 import { kinds, protectedCell } from './challenge.js';
 const durations = { easy: 180, normal: 240, hard:225 };
 let variant={kind:'story'};
@@ -74,6 +75,7 @@ function loginScreen() {
   menu(false);
   board.replaceChildren();
   $('#name').textContent = '';
+  $('#loginError').textContent = '';
   $('#nickname').value = developer ? '开发者' : '';
   $('#slot').disabled = false;
   choose($('#login'), difficulty);
@@ -88,8 +90,7 @@ function time(seconds) {
 
 function controls() {
   $('main').setAttribute('aria-busy', busy);
-  $('#slot').disabled = busy;
-  for (const button of all('main button, main input')) button.disabled = busy;
+  for (const button of all('main button:not(.iced), main input, main select')) button.disabled = busy;
   if (game?.status !== 'playing') return;
   party.controls(busy || paused);
   board.inert = busy || paused;
@@ -111,6 +112,7 @@ function clearSelection() {
 
 function renderBoard() {
   const n = game.board.length;
+  const imageIndex = tilePalette(game);
   const cells = document.createDocumentFragment();
   board.style.setProperty('--size', n);
   $('#playfield').dataset.level = game.difficulty;
@@ -119,7 +121,7 @@ function renderBoard() {
       cells.append(document.createElement('span'));
       return;
     }
-    const tile = story.art(id);
+    const tile = story.art(imageIndex(id));
     const button = document.createElement('button');
     button.className = 'tile avatar';
     if(game.ice?.includes(r*n+c)){
@@ -256,8 +258,16 @@ async function start(level,auto=false) {
 
 async function restore() {
   if (!session()) return loginScreen();
+  if (!demo) {
+    if (story.level && !story.finished && !session().lastGame) {
+      const {state} = await api.active();
+      if (state) return display(state);
+      return start(story.level);
+    }
+    return sync.resume();
+  }
   const { state } = await api.active();
-  if (demo && state && !state.tactics) {
+  if (state && !state.tactics) {
     loginScreen();
     toast('旧版对局已停止支持，请重新进入剧情。');
     return;
@@ -282,30 +292,11 @@ function expired() {
   confirmBox.close('no');
   ranks.close();
   loginScreen();
+  if (!developer) begin(undefined);
   toast('会话已过期，请重新输入昵称');
 }
 
-async function recover(error) {
-  if (error.status === 401) return expired();
-  play('ui_error');
-  toast(error.message);
-  if (!session()) return;
-  try {
-    if ((error.status === 404 && game?.status === 'playing') || error.code === 'ACTIVE_GAME_EXISTS') {
-      game = null;
-      await restore();
-    } else if (game?.status === 'playing') {
-      // 写入可能已生效，尤其是版本冲突或网络中断后。只读取，不重放。
-      display((await api.get(game.game_id)).state);
-    } else {
-      show('recovery');
-    }
-  } catch (syncError) {
-    if (syncError.status === 401) return expired();
-    toast(syncError.message);
-    show('recovery');
-  }
-}
+const sync = connection({ show, display, expired, toast, getGame: () => game });
 
 // 锁覆盖请求、旧棋盘动画和错误恢复，防止下一次操作带上旧 revision。
 async function run(operation) {
@@ -316,7 +307,8 @@ async function run(operation) {
   try {
     await operation();
   } catch (error) {
-    await recover(error);
+    play('ui_error');
+    await sync.recover(error);
   } finally {
     busy = false;
     controls();
@@ -350,7 +342,7 @@ async function animateMatch(path) {
 }
 
 function select(point, button) {
-  if (busy || paused) return;
+  if (busy || paused || button.disabled) return;
   button.classList.remove('foggy');
   notice.hidden = true;
   if (button === selected?.button) { play('tile_cancel',.55); return clearSelection(); }
@@ -417,9 +409,10 @@ $('#ultimateSkill').onclick = () => run(() => castSkill(team()[0].ultimateSkill)
 
 $('#entry').onsubmit = event => {
   event.preventDefault();
+  $('#loginError').textContent = '';
   const nickname = $('#nickname').value.trim();
   if (!nickname || [...nickname].length > 20 || /\p{Cc}/u.test(nickname)) {
-    toast('昵称需为 1–20 个可显示字符');
+    $('#loginError').textContent = '昵称需为 1–20 个可显示字符';
     return;
   }
   run(async () => {
@@ -510,6 +503,16 @@ $('#nextChapter').onclick = () => run(() => {
   return start(difficulty);
 });
 $('#retry').onclick = () => run(restore);
+$('#newGame').onclick = () => run(() => {
+  game = null;
+  return start(difficulty);
+});
+for (const button of all('.changePlayer')) {
+  button.onclick = () => run(async () => {
+    await api.logout();
+    loginScreen();
+  });
+}
 
 function menu(open) {
   $('#logout').hidden = !open;
@@ -546,7 +549,6 @@ async function ranking(level) {
       }
     }
   } catch (error) {
-    if (error.status === 401) return expired();
     if (request === rankingRequest) $('#empty').textContent = error.message;
   }
 }
@@ -604,11 +606,11 @@ function updateClock() {
   if (!paused && !game.cheats?.time) onClock(seconds,game.tactics,team()[0].id);
   story.clock(seconds, game.challenge?.seconds||durations[difficulty], time(seconds));
   $('#time').classList.toggle('urgent', seconds <= 15);
+  if (!seconds && $('#aim').open) $('#aim').close('cancel');
   if (!demo) party.refresh(busy || paused || !seconds);
   if (game.tactics) {
     if(game.cheats?.time)$('#watch').textContent='∞';
     party.refresh(busy || paused);
-    if (!seconds && $('#aim').open) $('#aim').close('cancel');
     if (seconds && !busy && !paused && game.tactics.pulses && Date.now()>=game.tactics.nextPulse) {
       return run(async () => {
         const {state} = await api.tactics(game,'pulse');
@@ -635,6 +637,7 @@ if (demo) {
   $('#tempo').textContent = '限时清空棋盘 · 成绩计入同难度排行榜';
   $('#rhythmBar').hidden = true;
 }
+$('.offlineDemo').hidden = demo;
 $('#devSwitch').hidden = !demo;
 if (developer) {
   $('#devSwitch').href = '?mock=1';

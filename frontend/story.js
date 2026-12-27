@@ -1,9 +1,10 @@
+import { tilePalette } from './api.js';
 import { lite } from './presentation.js';
 import { routes, finales, finaleFor } from './routes.js';
 import { play, voice, stopVoice, speaking } from './sound.js';
 import { cast, chapters, tiles, greetings, exchanges } from './chapters.js';
 import { party } from './party.js';
-import { developer, demo } from './mode.js';
+import { developer, demo, readSessionRecord } from './mode.js';
 import { profile, save as store, loadSlot, award, trackPair, love, answer as rewardChoice, team, resetParty } from './skills.js';
 
 const $ = selector => document.querySelector(selector);
@@ -12,7 +13,9 @@ const history = $('#history');
 const storageKey = developer ? 'link.devStory' : demo
   ? 'link.demoStory' : 'link.story';
 const empty = () => ({ index: 0, choices: [], history: [], finished: null });
-let progress = JSON.parse(sessionStorage.getItem(storageKey)) || empty();
+let progress = readSessionRecord(storageKey);
+if (!Number.isInteger(progress?.index) || !chapters[progress.index] ||
+    !Array.isArray(progress.choices) || !Array.isArray(progress.history)) progress = empty();
 let phase = 'idle';
 let lines = [];
 let cursor = 0;
@@ -282,7 +285,8 @@ function boardState(state) {
     $('#chain').hidden=true;
     streak = lastMatch = 0;
     warned = false;
-    types = progress.boardId === gameId ? progress.types : [...new Set(values)].sort((a, b) => a - b);
+    types = progress.boardId === gameId && Array.isArray(progress.types)
+      ? progress.types : [...new Set(values)].sort((a, b) => a - b);
     progress.boardId = gameId;
     progress.types = types;
     $('#episode').textContent = episode();
@@ -300,10 +304,12 @@ function boardState(state) {
   $('#leftPairs').textContent = values.length / 2 + ' 对';
   const targets = $('#targets');
   targets.replaceChildren();
+  const imageIndex = tilePalette(state);
   for (const type of types) {
     const item = document.createElement('span');
     const image = new Image();
-    const tile = art(type);
+    const tile = art(imageIndex(type));
+    if (!tile) continue;
     image.src = tile.src;
     image.alt = tile.name;
     const count = values.filter(id => id === type).length / 2;

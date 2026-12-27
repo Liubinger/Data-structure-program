@@ -26,4 +26,21 @@
 .avocado, .pear, .kiwi { background: #e7f2db }
 .watermelon { background: #f9e9e4 }
 .blueberry { background: #e4ecfa }
-.demoLink { display:block; margin:16px auto 4px; color:#52679b; text-underline-offset:4px }
+.editions {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+.demoLink {
+  padding: 10px 2px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 13px;
+  color: #515583;
+  background: #f3f2fb;
+}
+.demoLink small { display: block; font-weight: 400; margin-top: 3px; color: #696f90 }
+.demoLink:hover { box-shadow: inset 0 0 0 1px #acaad4 }
+@media (max-width: 360px) { .demoLink { font-size: 12px } }

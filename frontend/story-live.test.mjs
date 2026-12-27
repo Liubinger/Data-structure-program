@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-test('剧情正式版只发送基础契约，续局无需战术状态，退出保留水果会话', async t => {
+test('后端+Mock剧情版只发送基础契约，续局无需战术状态，退出保留水果会话', async t => {
   globalThis.location = { pathname:'/story.html', search:'' };
-  const store = new Map([['link.session','{"token":"fruit"}']]);
+  const store = new Map([['link.session','{"token":"fruit","nickname":"水果"}']]);
   globalThis.sessionStorage = {
     getItem:k=>store.get(k) ?? null, setItem:(k,v)=>store.set(k,v), removeItem:k=>store.delete(k)
   };
@@ -14,7 +14,10 @@ test('剧情正式版只发送基础契约，续局无需战术状态，退出�
   t.mock.method(globalThis,'fetch',async (url,opts)=>{
     calls.push([url,opts.method,opts.body && JSON.parse(opts.body),opts.headers.Authorization]);
     if(url==='/api/login') return Response.json({nickname:'玩家',token:'story'});
-    if(url.startsWith('/api/ranking')) return Response.json({items:[]});
+    if(url.startsWith('/api/ranking')) return Response.json({difficulty:'easy',items:[]});
+    if(url==='/api/logout') return Response.json({success:true});
+    if(url.endsWith('/hint')) return Response.json({pair:[{row:0,col:0},{row:1,col:0}],
+      state:{...state,hints_left:1,revision:4}});
     return Response.json({state},{status:url==='/api/games'?201:200});
   });
   const {api,session} = await import('./api.js');

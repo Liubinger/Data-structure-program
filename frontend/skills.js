@@ -1,12 +1,12 @@
 import { initBattle } from './mock-tactics.js';
 import { currentId, oldIds, byId, roster, bondStory, upgrade } from './characters.js';
 
-import { developer, environment, demo } from './mode.js';
+import { developer, environment, demo, readSessionRecord } from './mode.js';
 
 const key = 'link.party.' + environment;
 export const unlocked = c => !!c && (developer || c.wins <= profile.wins);
 const fresh = () => ({ team: ['anon','tomori','taki'], affection: {}, wins: 0 });
-export let profile = JSON.parse(sessionStorage.getItem(key)) || fresh();
+export let profile = readProfile(readSessionRecord(key), developer) || fresh();
 // 存档按设备槽位隔离。不持久化身份、棋盘、局内收益或倒计时。
 export const badges = {
   first:'第一封信 · 首次通关', combo:'合拍 · 四连击', ultimate:'全力以赴 · 释放终极技',
@@ -14,14 +14,18 @@ export const badges = {
   twins:'双份爱音', band:'放学后的排练', laugh:'笑声收集家', debug:'第三次提示'
 };
 const slotKey = slot => key + '.album.1.' + slot;
-export function readSlot(slot) {
+function readProfile(value, allowLocked = false) {
   try {
-    const data = migrate(JSON.parse(localStorage.getItem(slotKey(slot))));
+    const data = migrate(value);
     if (data && Number.isSafeInteger(data.wins) && data.wins >= 0 && data.affection &&
         Array.isArray(data.team) && data.team.length === 3 && new Set(data.team).size === 3 &&
-        data.team.every(id => byId[id]?.wins <= data.wins)) return data;
+        data.team.every(id => Object.hasOwn(byId,id) && (allowLocked || byId[id].wins <= data.wins))) return data;
   } catch {}
   return null;
+}
+export function readSlot(slot) {
+  try { return readProfile(JSON.parse(localStorage.getItem(slotKey(slot)))); }
+  catch { return null; }
 }
 export function save() {
   sessionStorage.setItem(key, JSON.stringify(profile));
@@ -75,7 +79,6 @@ function migrate(data) {
   }
   return data;
 }
-migrate(profile);
 sessionStorage.setItem(key, JSON.stringify(profile));
 export function resetParty() {
   profile = fresh();

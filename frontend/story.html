@@ -8,7 +8,7 @@
   <link rel="icon" href="./assets/cast/anon.png">
   <link rel="preload" href="./assets/fonts/marker.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/round.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=edition2">
+  <link rel="stylesheet" href="./style.css?v=sync1">
   <link rel="stylesheet" href="./story.css?v=polish23">
   <link rel="stylesheet" href="./party.css?v=polish23">
   <link rel="stylesheet" href="./sound.css?v=polish23">
@@ -76,6 +76,8 @@
         <small id="devNotice" hidden>开发者模式 · 八人全解锁 · 不存档、不上榜</small>
         <select id="slot" aria-label="本机剧情存档"></select>
         <button class="primary" type="submit">开始游戏 <svg class="icon arrow" aria-hidden="true"><use href="./assets/icons/ui.svg#arrow"/></svg></button>
+        <p id="loginError" role="alert"></p>
+        <a class="offlineDemo" href="./story.html?mock=1">无需后端，打开 Mock剧情版 ›</a>
       </form>
       <a id="devSwitch" class="extraLink" href="?mock=1&amp;dev=1" hidden>开发者模式</a>
       <button class="labOpen extraLink">算法演示</button>
@@ -172,7 +174,10 @@
     </section>
     <section id="recovery" class="card" hidden>
       <h2>暂时无法同步游戏</h2>
+      <p id="recoveryMessage" role="alert"></p>
       <button id="retry" class="primary">重新连接</button>
+      <button id="newGame" class="primary" hidden>开始新局</button>
+      <button class="changePlayer">退出登录</button>
     </section>
   </main>
   <section id="prep" hidden aria-label="角色编队">
@@ -306,9 +311,15 @@
     (() => {
       const boot = document.getElementById('boot');
       const retry = boot.querySelector('button');
+      if (location.protocol === 'file:') {
+        boot.querySelector('p').textContent = '请回到仓库根目录，双击「启动剧情演示.cmd」。直接打开 HTML 无法加载游戏模块。';
+        boot.hidden = false;
+        retry.hidden = true;
+        return;
+      }
       const url = new URL(location.href);
-      const version = 'edition1-' + (url.searchParams.get('reload') || '0');
-      const modules = ["basic.js", "album.js", "api.js", "app.js", "challenge.js", "chapters.js", "characters.js", "encore.js", "lab.js", "lobby.js", "mock-board.js", "mock-tactics.js", "mock.js", "mode.js", "obstacles.js", "party.js", "presentation.js", "routes.js", "skill-rules.js", "skills.js", "sound.js", "story.js"];
+      const version = 'sync1-' + (url.searchParams.get('reload') || '0');
+      const modules = ["basic.js", "album.js", "api.js", "connection.js", "http-contract.js", "app.js", "challenge.js", "chapters.js", "characters.js", "encore.js", "lab.js", "lobby.js", "mock-board.js", "mock-tactics.js", "mock.js", "mode.js", "obstacles.js", "party.js", "presentation.js", "routes.js", "skill-rules.js", "skills.js", "sound.js", "story.js"];
       const map = document.createElement('script');
       map.type = 'importmap';
       map.textContent = JSON.stringify({ imports: Object.fromEntries(
