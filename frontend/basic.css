@@ -1,0 +1,29 @@
+.fan { display: flex; justify-content: center; padding: 4px 0 23px }
+.fan img {
+  width: 83px;
+  height: 83px;
+  padding: 13px;
+  border: 4px solid white;
+  border-radius: 24px;
+  box-shadow: 0 5px 12px #2746260d;
+  background: #fff4d4;
+  transform: rotate(-14deg) translateY(7px);
+}
+.fan img:nth-child(2) {
+  background: #fbe8e4;
+  z-index: 1;
+  margin: 0 -9px;
+  transform: translateY(-4px) scale(1.09);
+}
+.fan img:last-child { background: #eee9fa; transform: rotate(14deg) translateY(7px) }
+.card h1 { font-size: 48px; letter-spacing: -2.6px }
+.caption { font-size: 14px; letter-spacing: 5px; margin: 7px 0 30px 5px }
+.apple, .watermelon, .tomato { background: #fae8e4 }
+.lemon, .banana, .pineapple { background: #fff4d7 }
+.strawberry, .peach, .cherry { background: #f8e6eb }
+.grape, .blueberry { background: #ede8fa }
+.orange, .mango { background: #faebd9 }
+.avocado, .pear, .kiwi { background: #e7f2db }
+.watermelon { background: #f9e9e4 }
+.blueberry { background: #e4ecfa }
+.demoLink { display:block; margin:16px auto 4px; color:#52679b; text-underline-offset:4px }

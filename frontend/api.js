@@ -47,18 +47,6 @@ async function request(path, { post = false, body, auth = true, party, pin } = {
     throw new ApiError(response.status, data?.error?.code, message || '请求失败，请稍后重试');
   }
   if (!data) throw new ApiError(502, 'BAD_RESPONSE', '无法读取游戏数据');
-  const t = data.state?.tactics;
-  if (!demo && t) {
-    const now = data.server_now_ms ?? data.state.server_now_ms;
-    const offset = now ? Date.now() - now : 0;
-    const local = time => time ? time + offset : 0;
-    for (const name of ['last','echo','chorus','turbo','field']) t[name] = local(t[name]);
-    for (const name in t.cool) t.cool[name] = local(t.cool[name]);
-    t.freeUntil = t.free && t.free_until == null ? Number.MAX_SAFE_INTEGER : local(t.free_until);
-    t.nextPulse = local(t.next_pulse);
-    t.activeCount = t.active_count;
-    t.ultimateCount = t.ultimate_count;
-  }
   return data;
 }
 
@@ -79,6 +67,7 @@ export const api = {
     sessionStorage.removeItem(key);
   },
   async create(difficulty, party, chapter = 0) {
+    if (!demo) return request('/games', { post:true, body:{ difficulty } });
     if (!Array.isArray(party?.ids) || party.ids.length!==3 || new Set(party.ids).size!==3)
       throw new ApiError(400,'NO_TEAM','请先选择三名不同角色');
     const body = { difficulty, mode:'story', chapter, party:{ ids:party.ids } };
@@ -86,7 +75,7 @@ export const api = {
     if (!data.state?.tactics) throw new ApiError(502,'NO_TACTICS','服务器未返回战术状态');
     return data;
   },
-  tactics: (game, type, target) => modify(game, type === 'pulse' ? 'pulse' : 'skill', { type, target }),
+  tactics: demo ? (game, type, target) => modify(game, type === 'pulse' ? 'pulse' : 'skill', { type, target }) : null,
   debug: developer ? (game,command)=>modify(game,'debug',{command}) : null,
   active: () => request('/games/active'),
   get: (id,pin) => request(gamePath(id),{pin}),
@@ -94,5 +83,5 @@ export const api = {
   hint: game => modify(game, 'hint'),
   shuffle: game => modify(game, 'shuffle'),
   abandon: game => modify(game, 'abandon'),
-  ranking: level => request('/ranking?difficulty=' + encodeURIComponent(level) + '&mode=story', { auth: false })
+  ranking: level => request('/ranking?difficulty=' + encodeURIComponent(level) + (demo ? '&mode=story' : ''), { auth: false })
 };

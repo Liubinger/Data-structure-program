@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script>
+    const query = new URLSearchParams(location.search);
+    if (query.get('mock') !== '1') {
+      query.set('mock','1');
+      location.replace('?' + query);
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f4">
+  <title>放学后的来信 · Link Link</title>
+  <link rel="icon" href="./assets/cast/anon.png">
+  <link rel="preload" href="./assets/fonts/marker.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/round.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=polish23">
+  <link rel="stylesheet" href="./story.css?v=polish23">
+  <link rel="stylesheet" href="./party.css?v=polish23">
+  <link rel="stylesheet" href="./sound.css?v=polish23">
+  <link rel="stylesheet" href="./extras.css?v=polish23">
+  <link rel="stylesheet" href="./season.css?v=polish23">
+  <link rel="stylesheet" href="./polish.css?v=polish23">
+  <link rel="stylesheet" href="./encore.css?v=polish23">
+</head>
+<body class="story">
+  <div class="campus novel" aria-hidden="true"><i></i><div id="breeze"></div></div>
+  <main>
+    <section id="home" hidden>
+      <div class="mast"><small>LINK LINK　 /　 AFTER SCHOOL</small>
+      <h1>放学后的来信<svg viewBox="0 0 70 62" aria-hidden="true"><g transform="rotate(-14 30 32)" stroke="#b58552" stroke-width="2.8" stroke-linejoin="round"><rect x="6" y="18" width="48" height="33" rx="6" fill="#fff7db"/><path d="M7 21L30 38 53 21M8 49L23 33M52 49L37 33" fill="none"/></g><path fill="#806da0" d="M51 8L66 3v18q-9 9-11 0 0-5 8-5V9l-9 3v14q-9 9-11 0 0-5 8-5Z"/></svg></h1><p>放課後の手紙　✧　LETTER COLLECTION</p>
+      <nav>
+        <button id="begin">开始游戏 <span>NEW GAME　›</span></button>
+        <button id="continueGame">继续游戏 <span>CONTINUE　›</span></button>
+        <button id="chapters">章节选择</button><button class="albumOpen">角色房间</button>
+        <button class="albumOpen" data-tab="1">剧情回忆</button><button class="albumOpen" data-tab="2">成就手册</button>
+        <button class="ranking">排行榜</button><button class="labOpen">算法演示</button>
+        <button class="mailOpen">放学信箱</button><button id="guide">新手指引</button>
+        <button id="voices">语音鉴赏</button><button class="soundButton">游戏设置</button>
+      </nav>
+      <div class="toolsHome"><a href="./">基础版</a><button id="full">全屏</button><button id="manage">本机存档</button><a id="devLink" href="?mock=1&amp;dev=1">开发者模式</a></div>
+      </div>
+      <button id="host" aria-label="与看板角色互动"><img alt=""><span></span></button>
+      <small class="version">LINK LINK　/　v2.1</small>
+    </section>
+    <section id="login" class="card" hidden>
+      <button type="button" aria-label="声音设置" class="soundButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
+      <div class="album novel">
+        <div class="cover-title"><small>AFTER SCHOOL　 /　 LINK LINK</small><h1>放学后的来信</h1></div>
+        <div class="prints">
+          <img src="./assets/cast/tomori-full.png?v=portraits3" alt="高松灯">
+          <img src="./assets/cast/anon-full.png?v=portraits3" alt="千早爱音">
+        </div>
+      </div>
+      <button id="backHome" class="extraLink">‹ 主菜单</button>
+      <form id="entry">
+        <label for="nickname">玩家昵称</label>
+        <div class="field">
+          <svg class="icon user" aria-hidden="true"><use href="./assets/icons/ui.svg#user"/></svg>
+          <input id="nickname" placeholder="输入昵称，1–20 个字符" autocomplete="nickname" required>
+        </div>
+        <div class="levels" role="group" aria-label="难度">
+          <button type="button" data-level="easy" aria-pressed="true">简单 <small>6×6</small></button>
+          <button type="button" data-level="normal" aria-pressed="false">普通 <small>8×8</small></button>
+          <button type="button" data-level="hard" hidden>困难 <small>10×10</small></button>
+        </div>
+        <small id="tempo"></small>
+        <select id="variant" aria-label="玩法">
+          <option value="training">自由训练 · 不限时步</option><option value="ice">冰晶关 · 邻近解冻</option><option value="mist">迷雾关 · 短暂遮挡</option><option value="boss">章节首领 · 冰晶与迷雾</option>
+          <option selected value="story">剧情 · 随机开盘</option><option value="daily">每日挑战 · 8×8 · UTC 0 点更新</option>
+          <option value="endless">无尽挑战 · 逐轮加速</option><option value="solo">角色挑战 · 主角专场</option>
+          <option value="custom">自定义棋盘</option>
+        </select>
+        <small id="dailyInfo" hidden></small>
+        <select id="bossChapter" hidden aria-label="首领章节"></select>
+        <div id="custom" hidden>
+          <label>边长 <select id="dimension"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label>
+          <label>秒数 <input id="seconds" type="number" min="30" max="600" value="180"></label>
+          <label>重排间隔（秒） <input id="frequency" type="number" min="0" max="20" value="3"></label>
+          <small>0 关闭重排 · 至少选两人</small><div id="pool"></div>
+        </div>
+        <small id="devNotice" hidden>开发者模式 · 八人全解锁 · 不存档、不上榜</small>
+        <select id="slot" aria-label="本机剧情存档"></select>
+        <button class="primary" type="submit">开始游戏 <svg class="icon arrow" aria-hidden="true"><use href="./assets/icons/ui.svg#arrow"/></svg></button>
+      </form>
+      <a id="devSwitch" class="extraLink" href="?mock=1&amp;dev=1" hidden>开发者模式</a>
+      <button class="labOpen extraLink">算法演示</button>
+      <button type="button" class="ranking"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
+    </section>
+
+    <section id="game" hidden>
+      <header>
+        <div class="chapter novel"><small id="episode"></small><h2 id="episodeName"></h2></div>
+        <div class="total novel"><span>当前分数</span><strong id="current"></strong><span class="pairProgress"><span>已消除</span><strong id="target"></strong><progress id="cleared" aria-label="清空棋盘进度"></progress></span><span><span id="budget">剩余</span></span><b id="leftPairs"></b></div>
+        <button type="button" class="ranking" aria-label="排行榜"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
+        <button type="button" aria-label="声音设置" class="soundButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
+        <div class="player">
+          <button id="account" aria-expanded="false" aria-controls="logout" aria-label="玩家菜单">
+            <span id="name"></span><svg class="icon down" aria-hidden="true"><use href="./assets/icons/ui.svg#down"/></svg>
+          </button>
+          <button id="logout" hidden>退出登录</button>
+        </div>
+      </header>
+      <aside class="companion novel">
+        <button class="photo" id="talkPartner" aria-label="和主角色互动" title="点击互动"><img id="partnerPhoto" alt=""></button>
+        <div class="bubble">
+          <span id="chain" hidden></span><h3 id="partnerName"></h3><p id="reaction" aria-live="polite"></p><p id="spoken" aria-live="polite"></p>
+        </div>
+        <div id="powers">
+          <button id="activeSkill"></button><button id="ultimateSkill"></button>
+          <div id="boosts"></div>
+          <div id="effects" aria-live="polite"></div>
+          <div id="synergy"></div>
+        </div>
+      </aside>
+      <div class="options">
+        <div class="levels" role="group" aria-label="难度">
+          <button type="button" data-level="easy" aria-pressed="true">简单 <small>6×6</small></button>
+          <button type="button" data-level="normal" aria-pressed="false">普通 <small>8×8</small></button>
+          <button type="button" data-level="hard" hidden>困难 <small>10×10</small></button>
+        </div>
+        <span id="status" role="status"></span>
+      </div>
+      <div id="playfield">
+        <div id="rhythmBar"><span id="beatLabel"></span><progress id="beatMeter" max="1" value="0"></progress><progress id="shiftMeter" max="1" value="0" aria-label="距重排"></progress></div>
+        <span id="shiftTime" hidden></span>
+        <div id="board" aria-label="角色棋盘"></div>
+        <svg id="line" aria-hidden="true" preserveAspectRatio="none">
+          <polyline/><polyline/>
+        </svg>
+        <div id="cover" hidden>
+          <h2>已暂停</h2>
+          <p>棋盘已锁定，倒计时仍在继续</p>
+          <button class="labOpen extraLink">路径复盘 · 计时继续</button>
+          <button class="devJump extraLink" hidden>跳关 / 重新编队</button>
+          <button class="primary" id="resume">继续游戏</button>
+        </div>
+      </div>
+      <aside class="mission novel">
+        <div class="countdown"><span>剩余时间</span><strong id="watch"></strong></div>
+        <progress id="sand" value="1" max="1"></progress>
+        <div class="counter">待消除 <strong id="pairs"></strong> 对</div>
+        <div class="collection"><span>收集目标</span><div id="targets"></div></div>
+        <button class="logButton">对话回看</button>
+      </aside>
+      <footer>
+        <div class="stats">
+          <div><span><svg class="icon time" aria-hidden="true"><use href="./assets/icons/ui.svg#time"/></svg>TIME</span><strong id="time"></strong></div>
+          <div><span><svg class="icon score" aria-hidden="true"><use href="./assets/icons/ui.svg#score"/></svg>SCORE</span><strong id="score"></strong></div>
+        </div>
+        <div class="tools">
+          <button id="hint"><svg class="icon hint" aria-hidden="true"><use href="./assets/icons/ui.svg#hint"/></svg>提示<b id="hints"></b></button>
+          <button id="shuffle"><svg class="icon shuffle" aria-hidden="true"><use href="./assets/icons/ui.svg#shuffle"/></svg>重排<b id="shuffles"></b></button>
+          <button id="pause"><svg class="icon pause" aria-hidden="true"><use href="./assets/icons/ui.svg#pause"/></svg>暂停</button>
+          <button id="restart"><svg class="icon restart" aria-hidden="true"><use href="./assets/icons/ui.svg#restart"/></svg>重新开始</button>
+        </div>
+      </footer>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <button type="button" aria-label="声音设置" class="soundButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
+      <img id="outcome" alt="">
+      <h2 id="verdict"></h2>
+      <p id="summary"></p>
+      <div class="stats">
+        <div><span>最终分数</span><strong id="points"></strong></div>
+        <div><span>游戏用时</span><strong id="elapsed"></strong></div>
+      </div>
+      <button id="stopEndless" class="extraLink" hidden>停止自动挑战</button>
+      <div id="report"></div><p id="grade"></p><details id="rating" hidden><summary></summary><ul></ul></details><button class="mailOpen extraLink">放学信箱</button><button id="toHome" class="extraLink">返回主菜单</button>
+      <p id="epilogue" class="novel"></p>
+      <div class="extraActions"><button class="devJump extraLink" hidden>跳关 / 重新编队</button><button class="albumOpen novel extraLink">纪念册</button><button class="labOpen extraLink">路径复盘</button></div>
+      <div id="rewards" class="novel"></div>
+      <button id="challengeBoss" class="extraLink" hidden>挑战本章首领</button><button class="primary novel" id="nextChapter" hidden>下一章</button>
+      <button class="novel logButton">对话回看</button>
+      <button class="primary" id="again"><svg class="icon restart" aria-hidden="true"><use href="./assets/icons/ui.svg#restart"/></svg>重新开始</button>
+      <button type="button" class="ranking"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
+    </section>
+    <section id="recovery" class="card" hidden>
+      <h2>暂时无法同步游戏</h2>
+      <button id="retry" class="primary">重新连接</button>
+    </section>
+  </main>
+  <section id="prep" hidden aria-label="角色编队">
+    <div class="prepTitle"><div><small id="stage"></small><h2>出战编队</h2></div><span id="stageGoal"></span><button type="button" aria-label="声音设置" class="soundButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button></div>
+    <div id="devTools" hidden>
+      <label>开发者模式<select id="devChapter" aria-label="跳转章节"></select></label>
+      <span>全员解锁 · 不存档、不上榜</span>
+      <a href="?mock=1">返回普通模式</a>
+    </div>
+    <div id="formations"><select id="preset" aria-label="编队预设"><option>队伍一</option><option>队伍二</option><option>队伍三</option></select><button id="saveTeam">保存阵容</button><button id="useTeam">套用阵容</button><small id="presetInfo"></small></div>
+    <div class="members">
+      <div id="slots"></div>
+      <div class="collectionTitle"><button class="albumOpen extraLink">角色档案 · 回忆 · 成就 · 收藏 ›</button><span id="owned"></span></div>
+      <div id="roster"></div>
+      <p>先选位置，再点头像查看技能。已上阵的角色可互换位置。</p>
+    </div>
+    <aside id="details"></aside>
+    <div class="deploy"><span>手动连消可加速充能 · 通关后全队好感 +2</span><button id="deploy">确认编队并开始　→</button></div>
+  </section>
+  <dialog id="aim"><form method="dialog">
+    <h2></h2><p></p><div id="params"></div>
+    <button value="cancel">取消</button><button class="primary" value="ok">确认释放</button>
+  </form></dialog>
+  <dialog id="cutin" aria-label="技能释放"><img alt=""><div><small></small><h2></h2><p></p></div><button>跳过 ▸</button></dialog>
+  <section id="cinema" hidden aria-label="剧情对话">
+    <div class="sceneTitle"><small id="sceneNumber"></small><h2 id="sceneName"></h2></div>
+    <div class="duo">
+      <div class="photo"><img alt=""></div>
+      <div class="photo"><img alt=""></div>
+    </div>
+    <div class="script">
+      <div id="options" hidden></div>
+      <h2 id="speaker"></h2>
+      <button id="advance"><span id="speech"></span></button>
+      <nav aria-label="剧情控制">
+        <button type="button" aria-label="声音设置" class="soundButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="cross" d="m16 9 6 6m0-6-6 6"/></svg></button>
+        <button class="logButton">回看</button>
+        <button id="autoRead" aria-pressed="false">自动</button>
+        <button id="fastRead" aria-pressed="false">快进</button>
+        <button id="skip">跳过</button>
+      </nav>
+    </div>
+  </section>
+  <dialog id="history" aria-labelledby="historyTitle">
+    <h2 id="historyTitle">对话回看</h2>
+    <button class="close" aria-label="关闭回看">×</button>
+    <div id="transcript"></div>
+  </dialog>
+  <dialog id="ranks" aria-labelledby="title">
+    <button class="close" aria-label="关闭排行榜"><svg class="icon" aria-hidden="true"><use href="./assets/icons/ui.svg#close"/></svg></button>
+    <h2 id="title"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</h2>
+    <div class="levels" role="group" aria-label="难度">
+      <button type="button" data-level="easy" aria-pressed="true">简单 <small>6×6</small></button>
+      <button type="button" data-level="normal" aria-pressed="false">普通 <small>8×8</small></button>
+          <button type="button" data-level="hard" hidden>困难 <small>10×10</small></button>
+    </div>
+    <div class="list">
+      <table>
+        <thead><tr><th>排名</th><th>昵称</th><th>分数</th><th>用时</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty"></p>
+    </div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="question">
+    <h2 id="question"></h2>
+    <p>当前进度将丢失。</p>
+    <form method="dialog">
+      <button value="no">取消</button>
+      <button value="yes" class="primary">确定</button>
+    </form>
+  </dialog>
+  <dialog id="soundPanel" aria-labelledby="soundTitle">
+    <form method="dialog">
+      <button class="close" aria-label="关闭声音设置">×</button>
+      <h2 id="soundTitle">声音与画面</h2><button type="button" id="lite"></button>
+      <label>背景音乐<input name="music" type="range" min="0" max="100"><output></output></label>
+      <label>游戏音效<input name="effects" type="range" min="0" max="100"><output></output></label>
+      <label>角色语音<input name="voice" type="range" min="0" max="100"><output></output></label>
+      <button type="button" id="autoMusic">跟随场景切换配乐</button>
+      <details id="preferences"><summary>语音、生日与显示设置</summary>
+      <button type="button" id="subtitles">字幕</button><button type="button" id="perf">性能监测</button>
+      <label>语音角色<select id="mixer"></select></label>
+      <label>独立音量<input id="gain" type="range" min="0" max="100"><output></output></label>
+      <label>生日（月-日）<input id="birthday" placeholder="如 04-12" maxlength="5"></label>
+      <small id="dateStatus"></small><p>v2.1　新增首领、训练、放学信箱和连击奖励。刷新可恢复已提交的对局。</p></details>
+      <select id="track" aria-label="背景音乐"><option value="after-school">放学之后</option><option value="rain">雨声来信</option><option value="stars">天台星光</option></select>
+      <details id="voiceRoom">
+        <summary>角色语音室</summary>
+        <select id="voiceActor" aria-label="选择试听角色"></select>
+        <select id="genre" aria-label="语音分类"><option value="all">全部台词</option><option value="battle">战斗</option><option value="story">剧情</option><option value="social">互动</option></select>
+        <div id="voiceList"></div>
+        <small id="voiceInfo" role="status"></small>
+      </details>
+      <p></p><button type="button" id="mute">全部静音</button>
+      <button class="primary">完成</button>
+    </form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <dialog id="album" class="extra"><button class="close" aria-label="关闭">×</button>
+    <h2>放学后纪念册</h2><nav><button>角色档案</button><button>剧情回忆</button><button>成就</button><button>收藏</button></nav><article></article>
+  </dialog>
+  <dialog class="extra" id="shelf"><button class="close" aria-label="关闭">×</button><h2>章节选择</h2><article></article></dialog>
+  <dialog class="extra" id="files"><button class="close" aria-label="关闭">×</button><h2>本机存档</h2>
+    <select id="localSlot" aria-label="本机存档"></select><p>仅导入导出剧情和收藏记录。导入将替换所选槽位。</p>
+    <button id="backup">创建备份</button><button id="rollback">恢复备份</button><button id="exportSave">导出 JSON</button><label>导入 JSON <input type="file" id="importSave" accept=".json"></label><p id="fileInfo"></p></dialog>
+  <button id="debugOpen" hidden>DEV</button>
+  <dialog class="extra" id="debugPanel"><button class="close" aria-label="关闭">×</button><h2>开发者工具</h2>
+    <nav><button data-cmd="time">无限时间</button><button data-cmd="steps">无限步数</button><button data-cmd="energy">充满能量</button>
+    <button data-cmd="cool">无冷却</button><button data-cmd="win">通关</button><button data-cmd="lose">失败</button></nav>
+    <select id="debugRole" aria-label="调试角色"></select><input id="debugLove" type="number" min="0" max="999" aria-label="好感度"><button id="setLove">设置好感</button>
+    <button id="playRole">语音库</button><button data-fault="409">下次写入冲突</button><button data-fault="network">下次写入断网</button>
+    <p id="debugMsg"></p><pre></pre></dialog>
+  <div id="captionLine" hidden></div>
+  <dialog id="lab" class="extra"><button class="close" aria-label="关闭">×</button>
+    <h2>连线实验室</h2><button id="defense">一键答辩演示</button><nav><button>直线</button><button>一折</button><button>外围两折</button><button>最近配对</button><button>死局</button><button>排名排序</button><button>内部两折</button><button>广度优先</button></nav>
+    <small>0 为空格，· 为外围。默认按转折数优先搜索，广度优先页使用 FIFO，实战仅回放已成功的连线。</small>
+    <div id="lessonTools"><button id="symbols">切换头像</button><select id="rate" aria-label="演示速度"><option value="700">慢速</option><option value="270" selected>常速</option><option value="100">快速</option></select></div>
+    <div id="metric"></div><div id="matrix"></div><div id="pseudo"></div><pre id="sample"></pre><p id="trace"></p><footer><button>重置</button><button>上一步</button><button>下一步</button><button>播放</button></footer>
+  </dialog>
+  <dialog id="inbox" class="extra"><button class="close" aria-label="关闭">×</button><h2>放学信箱</h2><article></article></dialog>
+  <dialog id="walk" class="extra"><button class="close" aria-label="关闭">×</button><h2></h2><article></article><footer><button>上一页</button><button>下一页</button></footer></dialog>
+  <div id="monitor" hidden></div><div id="assetIssue" role="status" hidden></div>
+  <div id="boot" class="card" role="status" hidden>
+    <h2>放学后的来信</h2>
+    <p>正在加载游戏…</p>
+    <button type="button" class="primary" hidden>重新加载</button>
+  </div>
+  <script>
+    // 所有模块（含动态导入的 Mock）共用版本号。重试只更新资源 URL，不清除存档。
+    (() => {
+      const boot = document.getElementById('boot');
+      const retry = boot.querySelector('button');
+      const url = new URL(location.href);
+      const version = 'isolated1-' + (url.searchParams.get('reload') || '0');
+      const modules = ["basic.js", "album.js", "api.js", "app.js", "challenge.js", "chapters.js", "characters.js", "encore.js", "lab.js", "lobby.js", "mock-board.js", "mock-tactics.js", "mock.js", "mode.js", "obstacles.js", "party.js", "presentation.js", "routes.js", "skill-rules.js", "skills.js", "sound.js", "story.js"];
+      const map = document.createElement('script');
+      map.type = 'importmap';
+      map.textContent = JSON.stringify({ imports: Object.fromEntries(
+        modules.map(file => ['./' + file, './' + file + '?v=' + encodeURIComponent(version)])
+      ) });
+      document.head.append(map);
+      retry.onclick = () => {
+        url.searchParams.set('reload', Date.now());
+        location.replace(url);
+      };
+      const slow = setTimeout(() => { boot.hidden = false; retry.hidden = false; }, 4000);
+      if (query.get('mock') === '1') import('./app.js').then(() => {
+        clearTimeout(slow);
+        boot.remove();
+      }).catch(error => {
+        clearTimeout(slow);
+        console.error('游戏启动失败', error);
+        boot.querySelector('p').textContent = '游戏加载失败，请检查本地服务后重试。';
+        boot.hidden = false;
+        retry.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

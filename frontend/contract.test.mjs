@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { mockFetch } from './mock.js';
-import { predict } from './mock-board.js';
 
 function storage() {
   const values=new Map();
@@ -13,65 +12,43 @@ globalThis.sessionStorage=storage();
 globalThis.localStorage=storage();
 globalThis.location={search:''};
 
-test('HTTP · 剧情编队、冲突、技能、通关及排行',async t=>{
+test('基础 HTTP · 纯 GameState 开局、刷新续局、排行和错误恢复',async t=>{
   const calls=[];
+  const state={game_id:'g1',difficulty:'easy',board:Array.from({length:6},()=>[1,1,2,2,3,3]),
+    score:0,remaining_seconds:180,hints_left:3,shuffles_left:2,status:'playing',revision:0};
   const server=createServer(async(req,res)=>{
     let raw='';
     for await(const chunk of req) raw+=chunk;
-    if (req.url === '/api/games/unavailable') {
-      res.writeHead(500);
-      res.end('unavailable');
-      return;
+    calls.push([req.method,req.url,raw && JSON.parse(raw),req.headers.authorization]);
+    const reply=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json'});res.end(JSON.stringify(data));};
+    switch(req.url){
+      case '/api/login': return reply(200,{token:'test',nickname:'测试'});
+      case '/api/games': return reply(201,{state});
+      case '/api/games/active': return reply(200,{state:{...state,remaining_seconds:165}});
+      case '/api/ranking?difficulty=easy': return reply(200,{difficulty:'easy',items:[]});
+      case '/api/games/g1/hint': return reply(409,{error:{code:'REVISION_CONFLICT'}});
+      case '/api/games/unavailable': return reply(500,{error:{code:'INTERNAL_ERROR'}});
+      case '/api/logout': return reply(200,{success:true});
+      default: return reply(404,{error:{code:'GAME_NOT_FOUND'}});
     }
-    const body=JSON.parse(raw||'{}');
-    calls.push([req.url,body]);
-    const response=await mockFetch(req.url,{method:req.method,body:raw,party:body.party && {...body.party,chapter:body.chapter},
-      headers:{Authorization:req.headers.authorization}});
-    const data=await response.json();
-    const tactics=data.state?.tactics;
-    if(tactics) {
-      for(const name of ['activeCount','ultimateCount','freeUntil','nextPulse']) {
-        tactics[name.replace(/[A-Z]/g,c=>'_'+c.toLowerCase())]=tactics[name];
-        delete tactics[name];
-      }
-      data.server_now_ms=Date.now();
-    }
-    res.writeHead(response.status,{'content-type':'application/json'});
-    res.end(JSON.stringify(data));
   });
   const original=fetch;
   t.after(()=>{globalThis.fetch=original;server.close();});
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
   location.origin='http://127.0.0.1:'+server.address().port;
-  globalThis.fetch=(url,opts)=>original(new URL(url,location.origin),opts);
+  globalThis.fetch=(url,options)=>original(new URL(url,location.origin),options);
   const {api}=await import('./api.js');
-  await api.login('测试同学');
-  const ids=['anon','tomori','taki'];
-  await assert.rejects(api.create('easy'),{status:400});
-  const practice=(await api.create('easy',{ids})).state;
-  const hint=await api.hint(practice);
-  await assert.rejects(api.shuffle(practice),{status:409});
-  const match=await api.match(hint.state,...hint.pair);
-  assert.ok(match.matched);
-  await api.abandon(match.state);
-  let {state}=await api.create('easy',{ids,upgraded:true},2);
-  assert.deepEqual(calls.at(-1)[1],{difficulty:'easy',mode:'story',chapter:2,party:{ids}});
-  assert.equal((await api.active()).state.game_id,state.game_id);
-  assert.equal(state.chapter,2);
-  for(let i=0;i<18;i++) {
-    const [path]=predict(state.board,1);
-    state=(await api.match(state,path[0],path.at(-1))).state;
-    if(i===3) {
-      state=(await api.tactics(state,'active')).state;
-      assert.equal(state.tactics.activeCount,1);
-      assert.equal(state.tactics.free,1);
-    }
-  }
-  assert.equal(state.status,'won');
-  assert.equal((await api.ranking('easy')).items[0].nickname,'测试同学');
-  assert.equal((await api.ranking('normal')).items.length,0);
-  assert.equal(calls.at(-1)[0],'/api/ranking?difficulty=normal&mode=story');
+  await api.login('测试');
+  assert.deepEqual((await api.create('easy')).state,state);
+  assert.deepEqual(calls.at(-1),['POST','/api/games',{difficulty:'easy'},'Bearer test']);
+  const {api:reloaded}=await import('./api.js?reload');
+  assert.deepEqual((await reloaded.active()).state,{...state,remaining_seconds:165});
+  assert.deepEqual(calls.at(-1),['GET','/api/games/active','','Bearer test']);
+  assert.equal(api.tactics,null);
+  await assert.rejects(api.hint(state),{status:409,code:'REVISION_CONFLICT'});
+  assert.deepEqual((await api.ranking('easy')).items,[]);
+  assert.equal(calls.at(-1)[3],undefined);
   await assert.rejects(api.get('unknown'),{status:404});
   await assert.rejects(api.get('unavailable'),{status:500});
   await api.logout();
@@ -165,7 +142,7 @@ test('旧版无编队对局不恢复，旧成绩不会混入剧情排行',async(
 test('游戏入口覆盖所有本地模块，禁止依赖单独锁定旧版脚本',async()=>{
   const {readFileSync,readdirSync}=await import('node:fs');
   const dir=new URL('./',import.meta.url);
-  const html=readFileSync(new URL('index.html',dir),'utf8');
+  const html=readFileSync(new URL('story.html',dir),'utf8');
   const files=readdirSync(dir).filter(file=>file.endsWith('.js')).sort();
   const modules=JSON.parse(html.match(/const modules = (\[.*?\]);/)[1]);
   assert.deepEqual(modules.sort(),files);
