@@ -1,0 +1,25 @@
+后端只需导入 EngineGame，按以下方式调用：
+python
+from engine.game import EngineGame
+
+# 创建新局
+game = EngineGame(difficulty="normal", seed=None)
+
+# 处理前端点击
+ok, path, reason = game.try_link((r1, c1), (r2, c2))
+if ok:
+    # path 返回给前端绘制连线动画
+    state = game.get_state()
+
+# 提示
+hint_pair = game.use_hint()
+
+# 重排
+success = game.use_shuffle()
+
+# 胜负判定
+if game.is_win():
+    # 结算，写入排行榜
+elif game.is_deadlock():
+    # 提示玩家重排或结束
+get_state() 返回的 dict 可直接序列化为 JSON 返回前端。
