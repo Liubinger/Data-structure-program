@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>芒果</title>
+  <defs>
+    <radialGradient id="skin" cx="42%" cy="79%" r="78%"><stop offset="0" stop-color="#fff48b"/><stop offset="0.41" stop-color="#ffca2c"/><stop offset="0.8" stop-color="#ff9234"/><stop offset="1" stop-color="#d74439"/></radialGradient>
+    <radialGradient id="leaf" cx="54%" cy="0%" r="91%"><stop offset="0" stop-color="#e9f797"/><stop offset="0.5" stop-color="#a1cc43"/><stop offset="1" stop-color="#518f37"/></radialGradient>
+  </defs>
+  <path d="M29 38C32 13 59 12 75 31C98 62 72 96 23 86C13 84 10 78 18 72Q28 58 29 38Z" fill="url(#skin)"/>
+  <g transform="translate(51 20) rotate(-40) scale(1.15)">
+    <path d="M0 0Q-22 9-32-13Q-6-20 0 0" fill="url(#leaf)"/>
+    <path d="M0 0Q-22 9-32-13Q-18-4 0 0" fill="#487f39" opacity=".32"/>
+  </g>
+  <ellipse cx="66" cy="32" rx="6.27" ry="3.19" fill="#fff" transform="rotate(45 66 32)" opacity="0.48"/>
+  <ellipse cx="70.4" cy="38.6" rx="1.595" ry="1.595" fill="#fff" opacity="0.55"/>
+</svg>

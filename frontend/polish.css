@@ -1,0 +1,63 @@
+/* 层次从远景到人物，棋盘与交互层不参与曝光变化。 */
+.campus > i {position:absolute;inset:-9%;pointer-events:none;background:linear-gradient(111deg,transparent 15%,#fff7cd50 35%,transparent 52%),repeating-linear-gradient(111deg,transparent 0 10%,#383d7020 11% 12%,transparent 13% 19%);filter:blur(10px)}
+body[data-light=night]:has(#home:not([hidden])) .campus:before {filter:brightness(.62) saturate(.8) hue-rotate(20deg) blur(2px)}
+body[data-light=night] .campus i,body[data-scene=night] .campus i {opacity:.12}
+body[data-light=sunset] .campus i {background-color:#ffa97736}
+#board.warning {outline:2px solid #ffe59b;outline-offset:3px;box-shadow:0 0 17px #ffd57480}
+#shiftTime.soon {background:#ffe7ac;color:#473758}
+#board .tile.locked:not(.selected) {box-shadow:inset 0 0 0 2px #acf3ed}
+#report {color:inherit;font-weight:700;font-size:14px;margin-top:.6em}
+#album nav {flex-wrap:wrap}
+#album details {display:flow-root;padding:10px;border-top:1px solid #9398c655}
+#album summary {cursor:pointer}
+#album details img {float:left;width:25%;max-height:190px;object-fit:contain;margin:8px}
+#album button[aria-pressed=true],#lite[aria-pressed=true] {background:#565786;color:#fff1c9}
+#sample {white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font:12px/1.5 Consolas,monospace;background:#232844;color:#c6ccee;padding:8px;border-radius:8px;margin:5px 0}
+#sample code {display:block}
+#sample .hot {color:#ffe6ac;background:#ffffff18}
+#lite {padding:7px 16px;margin-bottom:6px;border:1px solid #9296b577;border-radius:9px}
+#cinema[data-kind=personal] .duo {display:flex;justify-content:center}
+#cutin[open] {width:100vw;max-width:100vw;min-height:100dvh;max-height:100dvh;padding:6vh 14vw;border:0;border-radius:0;background:radial-gradient(ellipse at 28% 50%,var(--flare,#9889cf),#3a3e68cc 48%,#191c3be8 95%)}
+#cutin[open] img {max-height:74dvh}
+#cutin[open] button {bottom:6%;right:7%;padding:12px}
+#cutin i {position:absolute;left:30%;top:50%;width:6px;height:6px;background:#fff9da;box-shadow:0 0 12px #fff2b3;pointer-events:none}
+#cutin[data-actor=anon]{--flare:#de94b3}
+#cutin[data-actor=tomori]{--flare:#7f9fc0}
+#cutin[data-actor=taki]{--flare:#9970a1}
+#cutin[data-actor=soyo]{--flare:#e1bd93}
+#cutin[data-actor=rana]{--flare:#82c5b8}
+#cutin[data-actor=taffy]{--flare:#ed98bb}
+#cutin[data-actor=sakiko]{--flare:#7a9ce1}
+#cutin[data-actor=anon_doll]{--flare:#bf87aa}
+@media(max-width:650px){
+ #cutin[open]{flex-direction:column;justify-content:center;text-align:center;padding:8vh 6vw}
+ #cutin[open] img{width:75%;max-height:42dvh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .campus i {animation:windowLight 14s ease-in-out infinite alternate}
+ @keyframes windowLight {to{translate:4% -2%;opacity:.48}}
+ .duo img {transition:translate .4s,rotate .4s}
+ .duo img[data-emotion=excited]{translate:0 -2%;rotate:1deg}
+ .duo img[data-emotion=thoughtful]{translate:0 2%;rotate:-2deg}
+}
+html[data-lite] *,html[data-lite] *::before,html[data-lite] *::after {animation:none!important;transition:none!important;backdrop-filter:none!important}
+html[data-lite] .campus i {display:none}
+
+#spoken,body:has(#game:not([hidden])) #captionLine {display:none}
+body:has(#captionLine:not([hidden])) #game .bubble #spoken {display:block}
+body:has(#captionLine:not([hidden])) #game .bubble #reaction {display:none}
+#cinema[data-kind=prologue] .duo {display:flex;justify-content:center}
+#album button:not(.close)[aria-pressed=true],#soundPanel #lite[aria-pressed=true] {background:#535681;color:#ffedbf}
+#result.card {padding:22px;width:min(100%,540px)}
+.story #result #outcome {width:78px;margin:0 auto 4px}
+#result #summary,#result .stats,#result #epilogue {margin:5px 0 8px}
+#result #grade {margin:4px 0}
+#result #rewards {margin:8px auto;padding:9px}
+#result .primary {margin:4px auto;padding:10px}
+#result .logButton {margin:3px auto}
+@media(min-width:760px){
+  #result.card {width:min(94vw,680px);padding:22px 36px}
+  #result .primary {width:46%;display:inline-block}
+  #result .logButton {display:inline-block;width:46%}
+  #result .ranking {display:inline-block;width:46%;margin:0}
+}

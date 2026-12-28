@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>蓝莓</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#b3c7fc"/><stop offset="0.41" stop-color="#7289d6"/><stop offset="0.8" stop-color="#445299"/><stop offset="1" stop-color="#32366e"/></radialGradient>
+    <radialGradient id="leaf" cx="54%" cy="0%" r="91%"><stop offset="0" stop-color="#e9f797"/><stop offset="0.5" stop-color="#a1cc43"/><stop offset="1" stop-color="#518f37"/></radialGradient>
+  </defs>
+  <g transform="translate(48 25) rotate(-1) scale(1.08)">
+    <path d="M0 0Q-22 9-32-13Q-6-20 0 0" fill="url(#leaf)"/>
+    <path d="M0 0Q-22 9-32-13Q-18-4 0 0" fill="#487f39" opacity=".32"/>
+  </g>
+  <ellipse cx="63" cy="42" rx="24" ry="23" fill="url(#skin)"/>
+  <path d="M-12 0L-6-4L-5-10L1-6L9-9L8-3L14 2L5 3L2 9L-3 4L-11 6L-7 1Z" fill="#393975" transform="translate(58 34) rotate(27) scale(.74)"/>
+  <ellipse cx="75" cy="31" rx="3.819" ry="1.943" fill="#fff" transform="rotate(46 75 31)" opacity="0.48"/>
+  <ellipse cx="77.68" cy="35.02" rx="0.9715" ry="0.9715" fill="#fff" opacity="0.55"/>
+  <ellipse cx="31" cy="56" rx="24" ry="23" fill="url(#skin)"/>
+  <path d="M-12 0L-6-4L-5-10L1-6L9-9L8-3L14 2L5 3L2 9L-3 4L-11 6L-7 1Z" fill="#393975" transform="translate(26 48) rotate(-15) scale(.74)"/>
+  <ellipse cx="43" cy="45" rx="3.819" ry="1.943" fill="#fff" transform="rotate(46 43 45)" opacity="0.48"/>
+  <ellipse cx="45.68" cy="49.02" rx="0.9715" ry="0.9715" fill="#fff" opacity="0.55"/>
+  <ellipse cx="62" cy="69" rx="24" ry="23" fill="url(#skin)"/>
+  <path d="M-12 0L-6-4L-5-10L1-6L9-9L8-3L14 2L5 3L2 9L-3 4L-11 6L-7 1Z" fill="#393975" transform="translate(57 61) rotate(10) scale(.74)"/>
+  <ellipse cx="74" cy="58" rx="3.819" ry="1.943" fill="#fff" transform="rotate(46 74 58)" opacity="0.48"/>
+  <ellipse cx="76.68" cy="62.02" rx="0.9715" ry="0.9715" fill="#fff" opacity="0.55"/>
+</svg>

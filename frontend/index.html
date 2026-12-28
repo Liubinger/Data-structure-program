@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f4">
+  <title>Link Link · 基础版</title>
+  <link rel="icon" href="./assets/fruits/cherry.svg">
+  <link rel="stylesheet" href="./style.css?v=sync1">
+  <link rel="stylesheet" href="./basic.css?v=sync1">
+  <script type="importmap">
+    {"imports":{"./mode.js":"./mode.js?v=sync1","./connection.js":"./connection.js?v=sync1","./basic.js":"./basic.js?v=sync1","./api.js":"./api.js?v=sync1","./http-contract.js":"./http-contract.js?v=sync1"}}
+  </script>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    if (location.protocol === 'file:') {
+      const card = document.querySelector('#recovery');
+      card.querySelector('h2').textContent = '请从本地服务启动游戏';
+      card.querySelector('p').textContent = '试玩请回到仓库根目录，双击「启动剧情演示.cmd」。联网对局请打开后端提供的网址。';
+      for (const button of card.querySelectorAll('button')) button.hidden = true;
+      card.hidden = false;
+    } else if (params.get('mock') === '1' || params.get('story') === '1') {
+      location.replace('./story.html' + location.search);
+    } else {
+      import('./basic.js').catch(error => {
+        console.error(error);
+        document.querySelector('#recovery').hidden = false;
+        document.querySelector('#recoveryMessage').textContent = '页面资源加载失败，请检查服务地址后重试。';
+        document.querySelector('#recovery .changePlayer').hidden = true;
+        document.querySelector('#retry').onclick = () => location.reload();
+      });
+    }
+  </script>
+</head>
+<body>
+  <span id="edition">基础版</span>
+  <main>
+    <section id="login" class="card" hidden>
+      <div class="fan" aria-hidden="true">
+        <img src="./assets/fruits/lemon.svg" alt="">
+        <img src="./assets/fruits/apple.svg" alt="">
+        <img src="./assets/fruits/grape.svg" alt="">
+      </div>
+      <h1>Link Link</h1>
+      <p class="caption">水果连连看</p>
+      <form id="entry">
+        <label for="nickname">玩家昵称</label>
+        <div class="field">
+          <svg class="icon user" aria-hidden="true"><use href="./assets/icons/ui.svg#user"/></svg>
+          <input id="nickname" placeholder="输入昵称，1–20 个字符" autocomplete="nickname" required>
+        </div>
+        <div class="levels" role="group" aria-label="难度">
+          <button type="button" data-level="easy" aria-pressed="true">简单 <small>6×6</small></button>
+          <button type="button" data-level="normal" aria-pressed="false">普通 <small>8×8</small></button>
+        </div>
+        <button class="primary" type="submit">开始游戏 <svg class="icon arrow" aria-hidden="true"><use href="./assets/icons/ui.svg#arrow"/></svg></button>
+        <p id="loginError" role="alert"></p>
+      </form>
+      <nav class="editions" aria-label="切换版本">
+        <a class="demoLink" href="./story.html">后端+Mock剧情版<small>联网对局</small></a>
+        <a class="demoLink" href="?mock=1">Mock剧情版<small>无需后端</small></a>
+      </nav>
+      <button type="button" class="ranking"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
+    </section>
+
+    <section id="game" hidden>
+      <header>
+        <h1><img src="./assets/fruits/cherry.svg" alt="">Link Link</h1>
+        <button type="button" class="ranking" aria-label="排行榜"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
+        <div class="player">
+          <button id="account" aria-expanded="false" aria-controls="logout" aria-label="玩家菜单">
+            <img src="./assets/fruits/peach.svg" alt=""><span id="name"></span><svg class="icon down" aria-hidden="true"><use href="./assets/icons/ui.svg#down"/></svg>
+          </button>
+          <button id="logout" hidden>退出登录</button>
+        </div>
+      </header>
+      <div class="options">
+        <div class="levels" role="group" aria-label="难度">
+          <button type="button" data-level="easy" aria-pressed="true">简单 <small>6×6</small></button>
+          <button type="button" data-level="normal" aria-pressed="false">普通 <small>8×8</small></button>
+        </div>
+        <span id="status" role="status"></span>
+      </div>
+      <div id="playfield">
+        <div id="board" aria-label="水果棋盘"></div>
+        <svg id="line" aria-hidden="true" preserveAspectRatio="none">
+          <polyline/><polyline/>
+        </svg>
+        <div id="cover" hidden>
+          <h2>已暂停</h2>
+          <p>棋盘已锁定，倒计时仍在继续</p>
+          <button class="primary" id="resume">继续游戏</button>
+        </div>
+      </div>
+      <footer>
+        <div class="stats">
+          <div><span><svg class="icon time" aria-hidden="true"><use href="./assets/icons/ui.svg#time"/></svg>TIME</span><strong id="time"></strong></div>
+          <div><span><svg class="icon score" aria-hidden="true"><use href="./assets/icons/ui.svg#score"/></svg>SCORE</span><strong id="score"></strong></div>
+        </div>
+        <div class="tools">
+          <button id="hint"><svg class="icon hint" aria-hidden="true"><use href="./assets/icons/ui.svg#hint"/></svg>提示<b id="hints"></b></button>
+          <button id="shuffle"><svg class="icon shuffle" aria-hidden="true"><use href="./assets/icons/ui.svg#shuffle"/></svg>重排<b id="shuffles"></b></button>
+          <button id="pause"><svg class="icon pause" aria-hidden="true"><use href="./assets/icons/ui.svg#pause"/></svg>暂停</button>
+          <button id="restart"><svg class="icon restart" aria-hidden="true"><use href="./assets/icons/ui.svg#restart"/></svg>重新开始</button>
+        </div>
+      </footer>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <img id="outcome" alt="">
+      <h2 id="verdict"></h2>
+      <p id="summary"></p>
+      <div class="stats">
+        <div><span>最终分数</span><strong id="points"></strong></div>
+        <div><span>游戏用时</span><strong id="elapsed"></strong></div>
+      </div>
+      <button class="primary" id="again"><svg class="icon restart" aria-hidden="true"><use href="./assets/icons/ui.svg#restart"/></svg>重新开始</button>
+      <button type="button" class="ranking"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</button>
+      <button class="changePlayer">更换昵称</button>
+    </section>
+    <section id="recovery" class="card" hidden>
+      <h2>暂时无法同步游戏</h2>
+      <p id="recoveryMessage" role="alert"></p>
+      <button id="retry" class="primary">重新连接</button>
+      <button id="newGame" class="primary" hidden>开始新局</button>
+      <button class="changePlayer">退出登录</button>
+    </section>
+  </main>
+  <dialog id="ranks" aria-labelledby="title">
+    <button class="close" aria-label="关闭排行榜"><svg class="icon" aria-hidden="true"><use href="./assets/icons/ui.svg#close"/></svg></button>
+    <h2 id="title"><svg class="icon trophy" aria-hidden="true"><use href="./assets/icons/ui.svg#trophy"/></svg>排行榜</h2>
+    <div class="levels" role="group" aria-label="难度">
+      <button type="button" data-level="easy" aria-pressed="true">简单 <small>6×6</small></button>
+      <button type="button" data-level="normal" aria-pressed="false">普通 <small>8×8</small></button>
+    </div>
+    <div class="list">
+      <table>
+        <thead><tr><th>排名</th><th>昵称</th><th>分数</th><th>用时</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty"></p>
+    </div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="question">
+    <h2 id="question"></h2>
+    <p>当前进度将丢失。</p>
+    <form method="dialog">
+      <button value="no">取消</button>
+      <button value="yes" class="primary">确定</button>
+    </form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
