@@ -1,0 +1,416 @@
+/* 本地字形子集和授权见 assets/fonts。未收录的昵称字符使用系统字体。 */
+@font-face {
+  font-family: "Letter Marker";
+  src: url("./assets/fonts/marker.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Letter Round";
+  src: url("./assets/fonts/round.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  color-scheme: light;
+  --ink: #26493f;
+  --soft: #71867d;
+  --accent: #278265;
+  --line: #e2ebe4;
+  --paper: #f6f9f5;
+  --shadow: 0 8px 32px #304e380a, 0 2px 5px #304e3806;
+  --ui-font: "Letter Round", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display-font: "Letter Marker", var(--ui-font);
+  font: 15px/1.45 var(--ui-font);
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+body { margin: 0 }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  min-height: 100svh;
+  padding: 19px 16px;
+}
+h1, h2, p { margin: 0 }
+h1 {
+  font: italic 900 36px/1.1 "Segoe UI Black", "Arial Black", sans-serif;
+  letter-spacing: -1.9px;
+  color: #245746;
+  white-space: nowrap;
+}
+h2 { font-size: 24px }
+p { color: var(--soft); overflow-wrap: anywhere }
+button, input { color: inherit; font: inherit }
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  font-weight: 600;
+  transition: background .18s, transform .18s, box-shadow .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid #47ac90; outline-offset: 3px }
+button:disabled { cursor: default }
+button:active:enabled { transform: scale(.96) }
+main[aria-busy="true"] { cursor: progress }
+main[aria-busy="true"]::after {
+  content: "正在同步…";
+  position: fixed;
+  top: 10px;
+  padding: 6px 16px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  animation: reveal .15s .55s forwards;
+}
+@keyframes reveal { to { opacity: 1 } }
+.icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.trophy, .score, .hint { color: #d69232 }
+.ranking { padding: 9px 13px; font-size: 14px }
+.primary {
+  width: 100%;
+  min-height: 50px;
+  color: white;
+  background: var(--accent);
+  box-shadow: 0 4px 10px #24846220;
+  font-size: 16px;
+}
+.primary:disabled { opacity: .65 }
+.levels {
+  display: flex;
+  padding: 4px;
+  background: #e9efea;
+  border-radius: 14px;
+  gap: 4px;
+}
+.levels button {
+  flex: 1;
+  padding: 7px 16px;
+  border-radius: 11px;
+  white-space: nowrap;
+  color: #647a70;
+  font-size: 14px;
+}
+.levels small { font-weight: 500; font-size: 13px; opacity: .85 }
+.levels [aria-pressed=true] {
+  background: white;
+  color: var(--accent);
+  box-shadow: 0 2px 6px #2c4c3920;
+}
+
+/* 登录与结算 */
+.card, dialog {
+  width: min(100%, 420px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  padding: 40px 42px 26px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  color: inherit;
+}
+label { display: block; text-align: left; margin-bottom: 8px; font-weight: 600; font-size: 14px }
+.field { position: relative }
+.user { position: absolute; top: 15px; left: 15px; color: var(--soft) }
+input {
+  border: 1px solid #d6e2db;
+  width: 100%;
+  padding: 0 12px 0 46px;
+  height: 50px;
+  border-radius: 13px;
+  font-size: 16px;
+}
+input::placeholder { color: #889b91; font-size: 14px }
+.card .levels { margin: 16px 0 22px }
+.card .levels button, dialog .levels button { padding-block: 10px }
+.card .ranking { margin-top: 14px }
+#outcome { width: 94px; margin-bottom: 12px }
+#summary { margin: 10px 0 24px }
+#result .stats { box-shadow: none; background: var(--paper); margin-bottom: 22px }
+#retry { margin: 24px 0 }
+
+/* 游戏 */
+#game {
+  width: min(100%, 646px, max(394px, 100svh - 272px));
+  min-width: 0;
+}
+header, .options, footer, .tools, .stats, .stats span, header h1 {
+  display: flex;
+  align-items: center;
+}
+header h1 { margin-right: auto; gap: 9px }
+header h1 img { width: 43px }
+header .ranking { margin-right: 10px }
+.player { position: relative; min-width: 0 }
+#account {
+  max-width: 100%;
+  background: white;
+  padding: 5px 13px 5px 6px;
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+#account img {
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #fff1ec;
+}
+#name { max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.down { width: 15px; color: var(--soft) }
+#logout {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: 100%;
+  width: 114px;
+  padding: 13px;
+  background: white;
+  box-shadow: 0 6px 20px #24352920;
+}
+.options { justify-content: space-between; margin: 25px 0 18px }
+#status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: #54816e;
+  margin-right: 5px;
+}
+#status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #49b184;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #e0f2e9;
+}
+#playfield {
+  position: relative;
+  --gap: clamp(5px, 1svh, 10px);
+  --radius: clamp(12px, 2.1svh, 21px);
+}
+#playfield[data-level=normal] { --gap: clamp(4px, .8svh, 8px); --radius: 15px }
+#board {
+  display: grid;
+  grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--size), minmax(0, 1fr));
+  aspect-ratio: 1;
+  gap: var(--gap);
+}
+.tile { border-radius: var(--radius); position: relative; user-select: none }
+.tile img { width: 64%; height: 64%; pointer-events: none; transition: transform .18s }
+.tile.hinted { box-shadow: inset 0 0 0 3px #efb641 }
+.tile.selected { box-shadow: inset 0 0 0 3px #43b08a; background: #dff4e9 }
+.tile.selected img { transform: scale(1.1) }
+.tile.matched { animation: vanish .35s ease-in forwards }
+@keyframes vanish {
+  40% { transform: scale(1.03) }
+  to { opacity: 0; transform: scale(.58) }
+}
+#line {
+  position: absolute;
+  top: calc(var(--gap) / -2);
+  left: calc(var(--gap) / -2);
+  width: calc(100% + var(--gap));
+  height: calc(100% + var(--gap));
+  pointer-events: none;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+polyline { vector-effect: non-scaling-stroke; stroke-width: 7px }
+polyline + polyline { stroke: #35aa80; stroke-width: 3.5px }
+#cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  backdrop-filter: blur(13px);
+  background: #ffffffbc;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+}
+#cover button { margin-top: 12px }
+
+footer { gap: 14px; margin-top: 20px }
+.stats, .tools button {
+  height: 82px;
+  border-radius: 19px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+.stats { flex: 1 }
+.stats > div { flex: 1; text-align: center }
+.stats > div + div { border-left: 1px solid var(--line) }
+.stats span {
+  justify-content: center;
+  gap: 5px;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.stats .icon { width: 16px; height: 16px }
+.time { color: var(--accent) }
+strong { display: block; margin-top: 4px; font: bold 26px/1.15 var(--ui-font) }
+.urgent { color: #ce5546 }
+.tools { flex: 1.16; gap: 9px }
+.tools button { flex: 1; position: relative; font-size: 13px; flex-direction: column; gap: 7px }
+.tools .icon { width: 23px; height: 23px }
+.tools b {
+  position: absolute;
+  top: -5px;
+  right: -2px;
+  width: 21px;
+  border-radius: 50%;
+  background: #dcefe4;
+  color: #216a51;
+  font: bold 12px/21px var(--ui-font);
+}
+.shuffle { color: #5383c2 }
+.pause { color: #4f9b82 }
+.tools .restart { color: #9677b9 }
+main[aria-busy=false] .tools button:disabled { opacity: .46 }
+
+/* 弹窗与窄屏 */
+dialog { max-width: calc(100% - 28px); padding: 30px; border-radius: 24px }
+dialog::backdrop { background: #1f3e3540; backdrop-filter: blur(5px) }
+#confirm p { margin: 15px 0 25px }
+#confirm form { display: flex; gap: 15px }
+#confirm button { flex: 1 }
+#confirm button:first-child { background: var(--paper) }
+#ranks { width: 480px }
+button.close { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px }
+#title { display: flex; align-items: center; justify-content: center; gap: 10px }
+#title svg { width: 30px; height: 30px }
+#ranks .levels { margin: 22px 0 14px }
+.list { max-height: 52svh; overflow: auto; scrollbar-width: thin }
+table { width: 100%; table-layout: fixed; border-spacing: 0; font-size: 14px }
+th, td { padding: 12px 0; overflow-wrap: anywhere }
+th { color: var(--soft); background: #fff; position: sticky; top: 0; font-weight: 500 }
+th:first-child { width: 16% }
+th:nth-child(2) { width: 40% }
+td { border-top: 1px solid var(--line) }
+tbody tr:nth-child(-n+3) td:first-child { color: #cc8423; font-weight: 800 }
+#empty:not(:empty) { padding: 24px 0 }
+#notice {
+  position: fixed;
+  bottom: 7svh;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #234639ed;
+  color: white;
+  border-radius: 20px;
+  padding: 10px 20px;
+  width: max-content;
+  max-width: 90vw;
+  text-align: center;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  button:not(.tile):enabled:hover { background-color: #e6f1e9 }
+  button.primary:not(.tile):enabled:hover { background: #206e56 }
+  .tile:enabled:hover { transform: translateY(-2px); box-shadow: 0 4px 8px #29442d10 }
+  .tile.selected:hover { box-shadow: inset 0 0 0 3px #43b08a }
+  .tile.hinted:not(.selected):hover { box-shadow: inset 0 0 0 3px #efb641 }
+}
+@media (max-width: 550px), (max-height: 800px) {
+  main { padding: 16px }
+  #game { width: min(100%, max(365px, 100svh - 240px), 542px) }
+  header h1 { font-size: 29px; gap: 5px }
+  header h1 img { width: 36px }
+  .options { margin: 18px 0 14px }
+  .levels button { padding-inline: 11px }
+  .stats, .tools button { height: 70px; border-radius: 15px }
+  footer { gap: 9px; margin-top: 16px }
+  .tools { gap: 6px; flex: 1.35 }
+  .tools button { font-size: 11px }
+  strong { font-size: 21px }
+  .stats span { letter-spacing: .4px; font-size: 11px }
+  header .ranking { padding-inline: 6px; margin-right: 5px; gap: 4px }
+  #account { gap: 4px; padding-right: 9px }
+}
+@media (max-width: 480px) {
+  #playfield { --gap: 5px; --radius: 11px }
+  #playfield[data-level=normal] { --gap: 4px; --radius: 9px }
+  .tile img { width: 73%; height: 73% }
+  .card { padding: 30px 22px 20px }
+  dialog { padding: 24px 16px }
+  #ranks .levels { margin-top: 16px }
+  #name { max-width: 5em }
+  header .ranking { font-size: 0; gap: 0; width: 39px; flex-shrink: 0 }
+  header .ranking svg { width: 24px; height: 24px }
+  #status { font-size: 13px }
+  .levels button { font-size: 13px; gap: 5px }
+  footer { flex-direction: column; align-items: stretch; gap: 14px }
+  .stats { flex: auto }
+  .tools { flex: auto; gap: 10px }
+  .tools button { font-size: 12px; gap: 4px }
+  .stats strong { font-size: 23px }
+  .stats span { font-size: 12px }
+}
+@media (min-width: 481px) and (max-height: 670px) {
+  main { padding-block: 10px }
+  #game { width: min(100%, max(368px, 100svh - 206px)) }
+  .options { margin: 9px 0 12px }
+  footer { margin-top: 13px }
+  .tools button, footer .stats { height: 62px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+  .tile.matched { animation: none }
+  main[aria-busy="true"]::after { animation-duration: 0s }
+}
+
+#edition {
+  position: fixed;
+  top: 8px;
+  left: 10px;
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+  font: 16px/1.2 "宋体", SimSun, "Songti SC", serif;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: rgba(26, 30, 56, .72);
+  color: #fff;
+  text-shadow: 0 1px 2px #14162c80;
+}
+#edition:empty { display: none }
+
+#loginError:not(:empty), #recoveryMessage { font-size: 14px; margin-top: 14px; line-height: 1.6 }
+#loginError:not(:empty) { color: #98414a }
+#newGame { margin: 20px 0 8px }
+.changePlayer { padding: 10px 14px; color: var(--ink); font-size: 14px }
+#loginError:empty + .offlineDemo { display: none }
+.offlineDemo { display: block; margin-top: 12px; color: var(--accent); font-size: 14px }
+body.story { background-color: #787fa6 }

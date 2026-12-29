@@ -1,0 +1,1182 @@
+{
+  "anon": {
+    "select": [
+      "anon/01 选中角色 · 选我吗？/voice.mp3",
+      "anon/11 选中角色 · 选我吗？（另一条素材）/voice.mp3"
+    ],
+    "start": [
+      "anon/02 开局 · 左边归我，右边就交给你啦！/voice.mp3",
+      "anon/14 开局 · 左边归我，右边就交给你啦！（另一条素材）/voice.mp3"
+    ],
+    "match": [
+      "anon/03 普通消除 · 找对了！/voice.mp3",
+      "anon/04 普通消除 · 找对了！（另一条素材）/voice.mp3",
+      "anon/15 普通消除 · 找对了！（另一条素材）/voice.mp3"
+    ],
+    "combo": [
+      "anon/05 连续消除 · 诶，你连下一对都看好了？/voice.mp3",
+      "anon/16 连续消除 · 诶，你连下一对都看好了？（另一条素材）/voice.mp3",
+      "anon/17 连续消除 · 诶，你连下一对都看好了？（另一条素材）/voice.mp3"
+    ],
+    "miss": [
+      "anon/06 配对失败 · 尴尬笑或破防/voice.mp3",
+      "anon/20 配对失败 · 尴尬笑或破防（另一条素材）/voice.mp3"
+    ],
+    "active": [
+      "anon/07 主动技能「闪亮登场」· 轮到我出场啦！/voice.mp3",
+      "anon/24 主动技能「闪亮登场」· 轮到我出场啦！（另一条素材）/voice.mp3"
+    ],
+    "ultimate": [
+      "anon/08 终极技能「双重聚光」· 大家都看着我哦！/voice.mp3",
+      "anon/25 终极技能「双重聚光」· 大家都看着我哦！（另一条素材）/voice.mp3"
+    ],
+    "win": [
+      "anon/09 通关 · 完美收工！这张我要留作纪念。/voice.mp3",
+      "anon/36 通关 · 完美收工！这张我要留作纪念。（另一条素材）/voice.mp3",
+      "anon/37 通关 · 完美收工！这张我要留作纪念。（另一条素材）/voice.mp3"
+    ],
+    "lose": [
+      "anon/10 失败 · 差一点就好啦。换我先找一对？/voice.mp3",
+      "anon/38 失败 · 差一点就好啦。换我先找一对？（另一条素材）/voice.mp3",
+      "anon/39 失败 · 差一点就好啦。换我先找一对？（另一条素材）/voice.mp3"
+    ],
+    "leader": [
+      "anon/12 成为主角色 · 自信应答/voice.mp3"
+    ],
+    "join": [
+      "anon/13 加入队伍 · 简短问候/voice.mp3"
+    ],
+    "combo_high": [
+      "anon/18 高连击 · 等一下，我还没来得及夸你呢！/voice.mp3",
+      "anon/19 高连击 · 等一下，我还没来得及夸你呢！（另一条素材）/voice.mp3"
+    ],
+    "hint": [
+      "anon/21 使用提示 · 提醒看这里/voice.mp3"
+    ],
+    "shuffle": [
+      "anon/22 使用重排 · 换个顺序试试/voice.mp3"
+    ],
+    "energy_full": [
+      "anon/23 能量充满 · 准备好了/voice.mp3"
+    ],
+    "passive": [
+      "anon/26 被动「合拍」· 短促回应/voice.mp3"
+    ],
+    "assist": [
+      "anon/27 支援「补光」· 帮队友一把/voice.mp3",
+      "anon/28 支援「补光」· 帮队友一把（另一条素材）/voice.mp3"
+    ],
+    "low_time": [
+      "anon/29 时间不足 · 快看时间！要不要用一次提示？/voice.mp3",
+      "anon/30 时间不足 · 快看时间！要不要用一次提示？（另一条素材）/voice.mp3"
+    ],
+    "low_steps": [
+      "anon/31 步数不足 · 提醒谨慎操作/voice.mp3",
+      "anon/32 步数不足 · 提醒谨慎操作（另一条素材）/voice.mp3"
+    ],
+    "idle": [
+      "anon/33 长时间未操作 · 询问、催促或自言自语/voice.mp3",
+      "anon/34 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3",
+      "anon/35 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3"
+    ],
+    "affection": [
+      "anon/40 好感度提升 · 感谢或害羞/voice.mp3",
+      "anon/41 好感度提升 · 感谢或害羞（另一条素材）/voice.mp3"
+    ],
+    "unlock": [
+      "anon/42 首次解锁 · 自我介绍/voice.mp3"
+    ],
+    "touch": [
+      "anon/43 点击立绘 · 招呼、疑问、惊讶等不同反应/voice.mp3",
+      "anon/44 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "anon/45 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "anon/46 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "anon/47 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3"
+    ],
+    "line:等一下，别关窗！刚才有个信封被风吹开了，里面的照片飞得到处都是。": [
+      "anon/51 《窗边的信封》开场 · 等一下，别关窗！刚才有个信封被风吹开了，里面的照片飞得到处都是。/voice.mp3"
+    ],
+    "line:那我们就照着照片找吧。两张一样的放在一起，谁也不会少拿一份。": [
+      "anon/52 《窗边的信封》开场 · 那我们就照着照片找吧。两张一样的放在一起，谁也不会少拿一份。/voice.mp3"
+    ],
+    "line:我也记得！你看，照片背后还空着呢。要不要写点什么？": [
+      "anon/53 《窗边的信封》结尾 · 我也记得！你看，照片背后还空着呢。要不要写点什么？/voice.mp3"
+    ],
+    "line:那我在旁边也画一颗。两颗连起来，是我们最小的星座！": [
+      "anon/54 《窗边的信封》选项回应 · 那我在旁边也画一颗。两颗连起来，是我们最小的星座！/voice.mp3"
+    ],
+    "line:照片洗了两遍，因为第一张里的你闭眼了。": [
+      "anon/55 好感剧情《另一张底片》 · 照片洗了两遍，因为第一张里的你闭眼了。/voice.mp3"
+    ],
+    "line:不过我悄悄留下来了。那天你笑得最开心的，就是这一张。": [
+      "anon/56 好感剧情《另一张底片》 · 不过我悄悄留下来了。那天你笑得最开心的，就是这一张。/voice.mp3"
+    ],
+    "line:祥子，这里的休止符，我总是数得太快。": [
+      "anon/101 剧情 · 祥子，这里的休止符，我总是数得太快。/voice.mp3"
+    ],
+    "line:等一下，合照里怎么有两个我？": [
+      "anon/102 剧情 · 等一下，合照里怎么有两个我？/voice.mp3"
+    ],
+    "line:第一场演出前我写的。那天手抖，连自己的名字都写错了。": [
+      "anon/103 剧情 · 第一场演出前我写的。那天手抖，连自己的名字都写错了。/voice.mp3"
+    ],
+    "line:因为你多敲了一下鼓。我还以为自己进早了！": [
+      "anon/104 剧情 · 因为你多敲了一下鼓。我还以为自己进早了！/voice.mp3"
+    ],
+    "line:今晚重录，要不要把它剪掉？": [
+      "anon/105 剧情 · 今晚重录，要不要把它剪掉？/voice.mp3"
+    ],
+    "line:那花絮的名字就叫「立希的小秘密」。": [
+      "anon/106 剧情 · 那花絮的名字就叫「立希的小秘密」。/voice.mp3"
+    ],
+    "line:门没锁！我还以为得爬窗呢。": [
+      "anon/107 剧情 · 门没锁！我还以为得爬窗呢。/voice.mp3"
+    ],
+    "line:谁在我包里塞了封信？还有一撮粉色的毛。": [
+      "anon/108 剧情 · 谁在我包里塞了封信？还有一撮粉色的毛。/voice.mp3"
+    ],
+    "line:给你留了靠窗的位子！今天的第一张合照，咱俩先拍吧。": [
+      "anon/109 剧情 · 给你留了靠窗的位子！今天的第一张合照，咱俩先拍吧。/voice.mp3"
+    ],
+    "line:那天的拨片找到了！它一直卡在夹层里。": [
+      "anon/110 剧情 · 那天的拨片找到了！它一直卡在夹层里。/voice.mp3"
+    ],
+    "line:给你保管吧。下次上台前，我就有理由来找你了。": [
+      "anon/111 剧情 · 给你保管吧。下次上台前，我就有理由来找你了。/voice.mp3"
+    ],
+    "line:快门还有三秒。你想好摆什么姿势了吗？": [
+      "anon/201 剧情 · 快门还有三秒。你想好摆什么姿势了吗？/voice.mp3"
+    ],
+    "line:这张我想贴在琴盒里，每次打开都能看到。": [
+      "anon/202 剧情 · 这张我想贴在琴盒里，每次打开都能看到。/voice.mp3"
+    ],
+    "line:刚才笑得太厉害了。再来一张，好不好？": [
+      "anon/203 剧情 · 刚才笑得太厉害了。再来一张，好不好？/voice.mp3"
+    ],
+    "line:有一张没舍得给你看。那张照片里，我一直在看你。": [
+      "anon/204 剧情 · 有一张没舍得给你看。那张照片里，我一直在看你。/voice.mp3"
+    ]
+  },
+  "tomori": {
+    "select": [
+      "tomori/01 选中角色 · 我……可以吗？/voice.mp3",
+      "tomori/11 选中角色 · 我……可以吗？（另一条素材）/voice.mp3"
+    ],
+    "start": [
+      "tomori/02 开局 · 我们……一起把它们找回来吧。/voice.mp3",
+      "tomori/14 开局 · 我们……一起把它们找回来吧。（另一条素材）/voice.mp3"
+    ],
+    "match": [
+      "tomori/03 普通消除 · 嗯，这两张原来挨在一起。/voice.mp3",
+      "tomori/04 普通消除 · 嗯，这两张原来挨在一起。（另一条素材）/voice.mp3",
+      "tomori/15 普通消除 · 嗯，这两张原来挨在一起。（另一条素材）/voice.mp3"
+    ],
+    "combo": [
+      "tomori/05 连续消除 · 连起来了，像星座一样。/voice.mp3",
+      "tomori/16 连续消除 · 连起来了，像星座一样。（另一条素材）/voice.mp3",
+      "tomori/17 连续消除 · 连起来了，像星座一样。（另一条素材）/voice.mp3"
+    ],
+    "miss": [
+      "tomori/06 配对失败 · 轻笑或惊讶/voice.mp3",
+      "tomori/20 配对失败 · 轻笑或惊讶（另一条素材）/voice.mp3"
+    ],
+    "active": [
+      "tomori/07 主动技能「共鸣」· 我想传达给你。/voice.mp3",
+      "tomori/24 主动技能「共鸣」· 我想传达给你。（另一条素材）/voice.mp3"
+    ],
+    "ultimate": [
+      "tomori/08 终极技能「群星和声」· 坚定而有力量的长句/voice.mp3",
+      "tomori/25 终极技能「群星和声」· 坚定而有力量的长句（另一条素材）/voice.mp3"
+    ],
+    "win": [
+      "tomori/09 通关 · 这次，一张也没弄丢。/voice.mp3",
+      "tomori/36 通关 · 这次，一张也没弄丢。（另一条素材）/voice.mp3",
+      "tomori/37 通关 · 这次，一张也没弄丢。（另一条素材）/voice.mp3"
+    ],
+    "lose": [
+      "tomori/10 失败 · 没关系，我会留下来陪你找的。/voice.mp3",
+      "tomori/38 失败 · 没关系，我会留下来陪你找的。（另一条素材）/voice.mp3",
+      "tomori/39 失败 · 没关系，我会留下来陪你找的。（另一条素材）/voice.mp3"
+    ],
+    "leader": [
+      "tomori/12 成为主角色 · 自信应答/voice.mp3"
+    ],
+    "join": [
+      "tomori/13 加入队伍 · 简短问候/voice.mp3"
+    ],
+    "combo_high": [
+      "tomori/18 高连击 · 一口气找到了这么多！/voice.mp3",
+      "tomori/19 高连击 · 一口气找到了这么多！（另一条素材）/voice.mp3"
+    ],
+    "hint": [
+      "tomori/21 使用提示 · 提醒看这里/voice.mp3"
+    ],
+    "shuffle": [
+      "tomori/22 使用重排 · 换个顺序试试/voice.mp3"
+    ],
+    "energy_full": [
+      "tomori/23 能量充满 · 准备好了/voice.mp3"
+    ],
+    "passive": [
+      "tomori/26 被动「拾星」· 短促回应/voice.mp3"
+    ],
+    "assist": [
+      "tomori/27 支援「回声」· 帮队友一把/voice.mp3",
+      "tomori/28 支援「回声」· 帮队友一把（另一条素材）/voice.mp3"
+    ],
+    "low_time": [
+      "tomori/29 时间不足 · 钟快响了。还有一点点。/voice.mp3",
+      "tomori/30 时间不足 · 钟快响了。还有一点点。（另一条素材）/voice.mp3"
+    ],
+    "low_steps": [
+      "tomori/31 步数不足 · 提醒谨慎操作/voice.mp3",
+      "tomori/32 步数不足 · 提醒谨慎操作（另一条素材）/voice.mp3"
+    ],
+    "idle": [
+      "tomori/33 长时间未操作 · 询问、催促或自言自语/voice.mp3",
+      "tomori/34 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3",
+      "tomori/35 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3"
+    ],
+    "affection": [
+      "tomori/40 好感度提升 · 感谢或害羞/voice.mp3",
+      "tomori/41 好感度提升 · 感谢或害羞（另一条素材）/voice.mp3"
+    ],
+    "unlock": [
+      "tomori/42 首次解锁 · 自我介绍/voice.mp3"
+    ],
+    "touch": [
+      "tomori/43 点击立绘 · 招呼、疑问、惊讶等不同反应/voice.mp3",
+      "tomori/44 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "tomori/45 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "tomori/46 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "tomori/47 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3"
+    ],
+    "line:是我带来的……每张都洗了两份。一份留给自己，另一份想送给照片里的人。": [
+      "tomori/51 《窗边的信封》开场 · 是我带来的……每张都洗了两份。一份留给自己，另一份想送给照片里的人。/voice.mp3"
+    ],
+    "line:这张拍糊了。可我记得，那天大家都笑得停不下来。": [
+      "tomori/52 《窗边的信封》结尾 · 这张拍糊了。可我记得，那天大家都笑得停不下来。/voice.mp3"
+    ],
+    "line:好。以后翻到这页，我就知道，原来那天是星期三。": [
+      "tomori/53 《窗边的信封》选项回应 · 好。以后翻到这页，我就知道，原来那天是星期三。/voice.mp3"
+    ],
+    "line:夹在歌词里的那片叶子，还记得吗？": [
+      "tomori/54 好感剧情《透明书签》 · 夹在歌词里的那片叶子，还记得吗？/voice.mp3"
+    ],
+    "line:我把它做成了书签。这样，下次就能从我们停下来的地方接着读了。": [
+      "tomori/55 好感剧情《透明书签》 · 我把它做成了书签。这样，下次就能从我们停下来的地方接着读了。/voice.mp3"
+    ],
+    "line:祥子……这页谱子，我还能留着吗？": [
+      "tomori/101 剧情 · 祥子……这页谱子，我还能留着吗？/voice.mp3"
+    ],
+    "line:等一下。放大一点……窗户上，有五个人的影子。": [
+      "tomori/102 剧情 · 等一下。放大一点……窗户上，有五个人的影子。/voice.mp3"
+    ],
+    "line:最后一页……可以留白吗？": [
+      "tomori/103 剧情 · 最后一页……可以留白吗？/voice.mp3"
+    ],
+    "line:嗯。明天的我们，和今天会有一点不一样。": [
+      "tomori/104 剧情 · 嗯。明天的我们，和今天会有一点不一样。/voice.mp3"
+    ],
+    "line:耳机里有一下很轻的鼓声。像敲门。": [
+      "tomori/105 剧情 · 耳机里有一下很轻的鼓声。像敲门。/voice.mp3"
+    ],
+    "line:花絮的最后，有大家一起笑的声音。": [
+      "tomori/106 剧情 · 花絮的最后，有大家一起笑的声音。/voice.mp3"
+    ],
+    "line:你来了。今天的第一句歌词，我想先念给你听。": [
+      "tomori/107 剧情 · 你来了。今天的第一句歌词，我想先念给你听。/voice.mp3"
+    ],
+    "line:以前写雨，我只写过淋湿的鞋。": [
+      "tomori/108 剧情 · 以前写雨，我只写过淋湿的鞋。/voice.mp3"
+    ],
+    "line:现在还想写，两个人走在一把伞下的声音。": [
+      "tomori/109 剧情 · 现在还想写，两个人走在一把伞下的声音。/voice.mp3"
+    ],
+    "line:第二天，没有人迟到。照片背面，是我们一起写下的日期。": [
+      "tomori/201 剧情 · 第二天，没有人迟到。照片背面，是我们一起写下的日期。/voice.mp3"
+    ],
+    "line:这首歌还差一个名字。你愿意帮我选吗？": [
+      "tomori/202 剧情 · 这首歌还差一个名字。你愿意帮我选吗？/voice.mp3"
+    ],
+    "line:那我把伞收起来的声音，也写进歌里。": [
+      "tomori/203 剧情 · 那我把伞收起来的声音，也写进歌里。/voice.mp3"
+    ],
+    "line:这条路，我想和你多走几次。": [
+      "tomori/204 剧情 · 这条路，我想和你多走几次。/voice.mp3"
+    ],
+    "line:标题下面我留了两个空格。我们一起签名吧。": [
+      "tomori/205 剧情 · 标题下面我留了两个空格。我们一起签名吧。/voice.mp3"
+    ]
+  },
+  "taki": {
+    "select": [
+      "taki/01 选中角色 · 干嘛？/voice.mp3",
+      "taki/11 选中角色 · 干嘛？（另一条素材）/voice.mp3"
+    ],
+    "start": [
+      "taki/02 开局 · 跟上节奏。准备好了？/voice.mp3",
+      "taki/14 开局 · 跟上节奏。准备好了？（另一条素材）/voice.mp3"
+    ],
+    "match": [
+      "taki/03 普通消除 · 对，就是这里。/voice.mp3",
+      "taki/04 普通消除 · 对，就是这里。（另一条素材）/voice.mp3",
+      "taki/15 普通消除 · 对，就是这里。（另一条素材）/voice.mp3"
+    ],
+    "combo": [
+      "taki/05 连续消除 · 节奏不错，继续。/voice.mp3",
+      "taki/16 连续消除 · 节奏不错，继续。（另一条素材）/voice.mp3",
+      "taki/17 连续消除 · 节奏不错，继续。（另一条素材）/voice.mp3"
+    ],
+    "miss": [
+      "taki/06 配对失败 · 咂嘴或叹气/voice.mp3",
+      "taki/20 配对失败 · 咂嘴或叹气（另一条素材）/voice.mp3"
+    ],
+    "active": [
+      "taki/07 主动技能「精准节奏」· 看这里！/voice.mp3",
+      "taki/24 主动技能「精准节奏」· 看这里！（另一条素材）/voice.mp3"
+    ],
+    "ultimate": [
+      "taki/08 终极技能「预演」· 跟上我的节奏！/voice.mp3",
+      "taki/25 终极技能「预演」· 跟上我的节奏！（另一条素材）/voice.mp3"
+    ],
+    "win": [
+      "taki/09 通关 · 最后一下，刚刚好。/voice.mp3",
+      "taki/36 通关 · 最后一下，刚刚好。（另一条素材）/voice.mp3",
+      "taki/37 通关 · 最后一下，刚刚好。（另一条素材）/voice.mp3"
+    ],
+    "lose": [
+      "taki/10 失败 · 刚才那一段，再来一次吧。/voice.mp3",
+      "taki/38 失败 · 刚才那一段，再来一次吧。（另一条素材）/voice.mp3",
+      "taki/39 失败 · 刚才那一段，再来一次吧。（另一条素材）/voice.mp3"
+    ],
+    "leader": [
+      "taki/12 成为主角色 · 自信应答/voice.mp3"
+    ],
+    "join": [
+      "taki/13 加入队伍 · 简短问候/voice.mp3"
+    ],
+    "combo_high": [
+      "taki/18 高连击 · 这么快？我都快跟不上了。/voice.mp3",
+      "taki/19 高连击 · 这么快？我都快跟不上了。（另一条素材）/voice.mp3"
+    ],
+    "hint": [
+      "taki/21 使用提示 · 提醒看这里/voice.mp3"
+    ],
+    "shuffle": [
+      "taki/22 使用重排 · 换个顺序试试/voice.mp3"
+    ],
+    "energy_full": [
+      "taki/23 能量充满 · 准备好了/voice.mp3"
+    ],
+    "passive": [
+      "taki/26 被动「切分音」· 短促回应/voice.mp3"
+    ],
+    "assist": [
+      "taki/27 支援「预备拍」· 帮队友一把/voice.mp3",
+      "taki/28 支援「预备拍」· 帮队友一把（另一条素材）/voice.mp3"
+    ],
+    "low_time": [
+      "taki/29 时间不足 · 没多少时间了，先找近的！/voice.mp3",
+      "taki/30 时间不足 · 没多少时间了，先找近的！（另一条素材）/voice.mp3"
+    ],
+    "low_steps": [
+      "taki/31 步数不足 · 提醒谨慎操作/voice.mp3",
+      "taki/32 步数不足 · 提醒谨慎操作（另一条素材）/voice.mp3"
+    ],
+    "idle": [
+      "taki/33 长时间未操作 · 询问、催促或自言自语/voice.mp3",
+      "taki/34 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3",
+      "taki/35 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3"
+    ],
+    "affection": [
+      "taki/40 好感度提升 · 感谢或害羞/voice.mp3",
+      "taki/41 好感度提升 · 感谢或害羞（另一条素材）/voice.mp3"
+    ],
+    "unlock": [
+      "taki/42 首次解锁 · 自我介绍/voice.mp3"
+    ],
+    "touch": [
+      "taki/43 点击立绘 · 招呼、疑问、惊讶等不同反应/voice.mp3",
+      "taki/44 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "taki/45 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "taki/46 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "taki/47 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3"
+    ],
+    "line:照片上的日期……那天不是我们第一次合练吗？": [
+      "taki/51 《迟到的合照》分支开场 · 照片上的日期……那天不是我们第一次合练吗？/voice.mp3"
+    ],
+    "line:背面这两颗星星，倒像乐谱上的反复记号。": [
+      "taki/52 《迟到的合照》分支开场 · 背面这两颗星星，倒像乐谱上的反复记号。/voice.mp3"
+    ],
+    "line:……那就再拍一次。这次把相机架在窗台上。先帮我把桌子上的照片收起来吧。": [
+      "taki/53 《迟到的合照》开场 · ……那就再拍一次。这次把相机架在窗台上。先帮我把桌子上的照片收起来吧。/voice.mp3"
+    ],
+    "line:上次也是十秒，结果只拍到了我的半个袖子。这次站哪儿？": [
+      "taki/54 《迟到的合照》结尾 · 上次也是十秒，结果只拍到了我的半个袖子。这次站哪儿？/voice.mp3"
+    ],
+    "line:近过头了啦……算了，至少大家都在。": [
+      "taki/55 《迟到的合照》选项回应 · 近过头了啦……算了，至少大家都在。/voice.mp3"
+    ],
+    "line:耳机给你。先别按下一首。": [
+      "taki/56 好感剧情《多录的四拍》 · 耳机给你。先别按下一首。/voice.mp3"
+    ],
+    "line:最后那四拍是给你留的。下次，换你来数开始。": [
+      "taki/57 好感剧情《多录的四拍》 · 最后那四拍是给你留的。下次，换你来数开始。/voice.mp3"
+    ],
+    "line:可是前奏一响，你就没抖了。": [
+      "taki/101 剧情 · 可是前奏一响，你就没抖了。/voice.mp3"
+    ],
+    "line:那一下是给你的。台下太吵了，怕你听不见。": [
+      "taki/102 剧情 · 那一下是给你的。台下太吵了，怕你听不见。/voice.mp3"
+    ],
+    "line:行。下次也听着这一下进。": [
+      "taki/103 剧情 · 行。下次也听着这一下进。/voice.mp3"
+    ],
+    "line:耳机分你一边。上次你说喜欢的那段，我重新录了。": [
+      "taki/104 剧情 · 耳机分你一边。上次你说喜欢的那段，我重新录了。/voice.mp3"
+    ],
+    "line:今天没带节拍器。你能替我数四下吗？": [
+      "taki/105 剧情 · 今天没带节拍器。你能替我数四下吗？/voice.mp3"
+    ],
+    "line:慢了半拍……算了，今天就按你的速度来。": [
+      "taki/106 剧情 · 慢了半拍……算了，今天就按你的速度来。/voice.mp3"
+    ],
+    "line:练习室还有十分钟。想听哪一段？": [
+      "taki/201 剧情 · 练习室还有十分钟。想听哪一段？/voice.mp3"
+    ],
+    "line:这次你来数拍。我听你的。": [
+      "taki/202 剧情 · 这次你来数拍。我听你的。/voice.mp3"
+    ],
+    "line:那就不看谱了。你可别跟丢啊。": [
+      "taki/203 剧情 · 那就不看谱了。你可别跟丢啊。/voice.mp3"
+    ],
+    "line:上次你随口哼的旋律，我偷偷给它配了鼓点。": [
+      "taki/204 剧情 · 上次你随口哼的旋律，我偷偷给它配了鼓点。/voice.mp3"
+    ]
+  },
+  "soyo": {
+    "select": [
+      "soyo/01 选中角色 · 是我吗？/voice.mp3",
+      "soyo/11 选中角色 · 是我吗？（另一条素材）/voice.mp3"
+    ],
+    "start": [
+      "soyo/02 开局 · 先从看得清的地方开始吧。/voice.mp3",
+      "soyo/14 开局 · 先从看得清的地方开始吧。（另一条素材）/voice.mp3"
+    ],
+    "match": [
+      "soyo/03 普通消除 · 正好是一对呢。/voice.mp3",
+      "soyo/04 普通消除 · 正好是一对呢。（另一条素材）/voice.mp3",
+      "soyo/15 普通消除 · 正好是一对呢。（另一条素材）/voice.mp3"
+    ],
+    "combo": [
+      "soyo/05 连续消除 · 手很稳嘛。/voice.mp3",
+      "soyo/16 连续消除 · 手很稳嘛。（另一条素材）/voice.mp3",
+      "soyo/17 连续消除 · 手很稳嘛。（另一条素材）/voice.mp3"
+    ],
+    "miss": [
+      "soyo/06 配对失败 · 意外或质问/voice.mp3",
+      "soyo/20 配对失败 · 意外或质问（另一条素材）/voice.mp3"
+    ],
+    "active": [
+      "soyo/07 主动技能「温柔调度」· 稍微调整一下吧。/voice.mp3",
+      "soyo/24 主动技能「温柔调度」· 稍微调整一下吧。（另一条素材）/voice.mp3"
+    ],
+    "ultimate": [
+      "soyo/08 终极技能「重编乐谱」· 再重新来一次吧。/voice.mp3",
+      "soyo/25 终极技能「重编乐谱」· 再重新来一次吧。（另一条素材）/voice.mp3"
+    ],
+    "win": [
+      "soyo/09 通关 · 真好，大家都在这里了。/voice.mp3",
+      "soyo/36 通关 · 真好，大家都在这里了。（另一条素材）/voice.mp3",
+      "soyo/37 通关 · 真好，大家都在这里了。（另一条素材）/voice.mp3"
+    ],
+    "lose": [
+      "soyo/10 失败 · 歇一会儿吧，茶还热着。/voice.mp3",
+      "soyo/38 失败 · 歇一会儿吧，茶还热着。（另一条素材）/voice.mp3",
+      "soyo/39 失败 · 歇一会儿吧，茶还热着。（另一条素材）/voice.mp3"
+    ],
+    "leader": [
+      "soyo/12 成为主角色 · 自信应答/voice.mp3"
+    ],
+    "join": [
+      "soyo/13 加入队伍 · 简短问候/voice.mp3"
+    ],
+    "combo_high": [
+      "soyo/18 高连击 · 看来不用我帮忙了呢。/voice.mp3",
+      "soyo/19 高连击 · 看来不用我帮忙了呢。（另一条素材）/voice.mp3"
+    ],
+    "hint": [
+      "soyo/21 使用提示 · 提醒看这里/voice.mp3"
+    ],
+    "shuffle": [
+      "soyo/22 使用重排 · 换个顺序试试/voice.mp3"
+    ],
+    "energy_full": [
+      "soyo/23 能量充满 · 准备好了/voice.mp3"
+    ],
+    "passive": [
+      "soyo/26 被动「茶歇」· 短促回应/voice.mp3"
+    ],
+    "assist": [
+      "soyo/27 支援「续杯」· 帮队友一把/voice.mp3",
+      "soyo/28 支援「续杯」· 帮队友一把（另一条素材）/voice.mp3"
+    ],
+    "low_time": [
+      "soyo/29 时间不足 · 再看一眼边角，别着急。/voice.mp3",
+      "soyo/30 时间不足 · 再看一眼边角，别着急。（另一条素材）/voice.mp3"
+    ],
+    "low_steps": [
+      "soyo/31 步数不足 · 提醒谨慎操作/voice.mp3",
+      "soyo/32 步数不足 · 提醒谨慎操作（另一条素材）/voice.mp3"
+    ],
+    "idle": [
+      "soyo/33 长时间未操作 · 询问、催促或自言自语/voice.mp3",
+      "soyo/34 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3",
+      "soyo/35 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3"
+    ],
+    "affection": [
+      "soyo/40 好感度提升 · 感谢或害羞/voice.mp3",
+      "soyo/41 好感度提升 · 感谢或害羞（另一条素材）/voice.mp3"
+    ],
+    "unlock": [
+      "soyo/42 首次解锁 · 自我介绍/voice.mp3"
+    ],
+    "touch": [
+      "soyo/43 点击立绘 · 招呼、疑问、惊讶等不同反应/voice.mp3",
+      "soyo/44 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "soyo/45 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "soyo/46 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "soyo/47 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3"
+    ],
+    "line:还有个问题。洗出来的照片里，好像没有拍照的人呢。": [
+      "soyo/51 《迟到的合照》开场 · 还有个问题。洗出来的照片里，好像没有拍照的人呢。/voice.mp3"
+    ],
+    "line:定时十秒。立希，你不用跑那么快的。": [
+      "soyo/52 《迟到的合照》结尾 · 定时十秒。立希，你不用跑那么快的。/voice.mp3"
+    ],
+    "line:好啊。我们一人站一边，这样谁也跑不掉了。": [
+      "soyo/53 《迟到的合照》选项回应 · 好啊。我们一人站一边，这样谁也跑不掉了。/voice.mp3"
+    ],
+    "line:今天没排练，你也来啦。": [
+      "soyo/54 好感剧情《第二只茶杯》 · 今天没排练，你也来啦。/voice.mp3"
+    ],
+    "line:嗯，水刚好烧开。你常坐的那把椅子，我一直没收。": [
+      "soyo/55 好感剧情《第二只茶杯》 · 嗯，水刚好烧开。你常坐的那把椅子，我一直没收。/voice.mp3"
+    ],
+    "line:最后这张照片全黑了。按快门的时候刚好关了灯。": [
+      "soyo/101 剧情 · 最后这张照片全黑了。按快门的时候刚好关了灯。/voice.mp3"
+    ],
+    "line:把它放在相册的最后一页吧。": [
+      "soyo/102 剧情 · 把它放在相册的最后一页吧。/voice.mp3"
+    ],
+    "line:那就夹一只空信封。等你回来拆。": [
+      "soyo/103 剧情 · 那就夹一只空信封。等你回来拆。/voice.mp3"
+    ],
+    "line:还是上次那杯茶？这次正好放凉到你喜欢的温度了。": [
+      "soyo/104 剧情 · 还是上次那杯茶？这次正好放凉到你喜欢的温度了。/voice.mp3"
+    ],
+    "line:你来的时候水刚好开。": [
+      "soyo/105 剧情 · 你来的时候水刚好开。/voice.mp3"
+    ],
+    "line:哪有什么碰巧。我记得你下课的时间呀。": [
+      "soyo/106 剧情 · 哪有什么碰巧。我记得你下课的时间呀。/voice.mp3"
+    ],
+    "line:我们把空信封留在琴凳上。明年这个时候，再回来打开它吧。": [
+      "soyo/201 剧情 · 我们把空信封留在琴凳上。明年这个时候，再回来打开它吧。/voice.mp3"
+    ],
+    "line:水还没开。你想坐在窗边，还是钢琴旁边？": [
+      "soyo/202 剧情 · 水还没开。你想坐在窗边，还是钢琴旁边？/voice.mp3"
+    ],
+    "line:这边能看见校门。以前我总是在这里等你。": [
+      "soyo/203 剧情 · 这边能看见校门。以前我总是在这里等你。/voice.mp3"
+    ],
+    "line:那我把茶端过去。你弹错了，我也会鼓掌的。": [
+      "soyo/204 剧情 · 那我把茶端过去。你弹错了，我也会鼓掌的。/voice.mp3"
+    ],
+    "line:我给你的那只杯子，在这里有了固定的位置。": [
+      "soyo/205 剧情 · 我给你的那只杯子，在这里有了固定的位置。/voice.mp3"
+    ]
+  },
+  "rana": {
+    "select": [
+      "rana/01 选中角色 · 嗯？/voice.mp3",
+      "rana/11 选中角色 · 嗯？（另一条素材）/voice.mp3"
+    ],
+    "start": [
+      "rana/02 开局 · 有趣。开始吧。/voice.mp3",
+      "rana/14 开局 · 有趣。开始吧。（另一条素材）/voice.mp3"
+    ],
+    "match": [
+      "rana/03 普通消除 · 找到了。/voice.mp3",
+      "rana/04 普通消除 · 找到了。（另一条素材）/voice.mp3",
+      "rana/15 普通消除 · 找到了。（另一条素材）/voice.mp3"
+    ],
+    "combo": [
+      "rana/05 连续消除 · 再来。/voice.mp3",
+      "rana/16 连续消除 · 再来。（另一条素材）/voice.mp3",
+      "rana/17 连续消除 · 再来。（另一条素材）/voice.mp3"
+    ],
+    "miss": [
+      "rana/06 配对失败 · 平静地说无聊/voice.mp3",
+      "rana/20 配对失败 · 平静地说无聊（另一条素材）/voice.mp3"
+    ],
+    "active": [
+      "rana/07 主动技能「即兴演奏」· 来玩吧。/voice.mp3",
+      "rana/24 主动技能「即兴演奏」· 来玩吧。（另一条素材）/voice.mp3"
+    ],
+    "ultimate": [
+      "rana/08 终极技能「自由返场」· 还要继续。/voice.mp3",
+      "rana/25 终极技能「自由返场」· 还要继续。（另一条素材）/voice.mp3"
+    ],
+    "win": [
+      "rana/09 通关 · 结束了。去吃抹茶芭菲吧。/voice.mp3",
+      "rana/36 通关 · 结束了。去吃抹茶芭菲吧。（另一条素材）/voice.mp3",
+      "rana/37 通关 · 结束了。去吃抹茶芭菲吧。（另一条素材）/voice.mp3"
+    ],
+    "lose": [
+      "rana/10 失败 · 再玩一次？/voice.mp3",
+      "rana/38 失败 · 再玩一次？（另一条素材）/voice.mp3",
+      "rana/39 失败 · 再玩一次？（另一条素材）/voice.mp3"
+    ],
+    "leader": [
+      "rana/12 成为主角色 · 自信应答/voice.mp3"
+    ],
+    "join": [
+      "rana/13 加入队伍 · 简短问候/voice.mp3"
+    ],
+    "combo_high": [
+      "rana/18 高连击 · 好快。喜欢。/voice.mp3",
+      "rana/19 高连击 · 好快。喜欢。（另一条素材）/voice.mp3"
+    ],
+    "hint": [
+      "rana/21 使用提示 · 提醒看这里/voice.mp3"
+    ],
+    "shuffle": [
+      "rana/22 使用重排 · 换个顺序试试/voice.mp3"
+    ],
+    "energy_full": [
+      "rana/23 能量充满 · 准备好了/voice.mp3"
+    ],
+    "passive": [
+      "rana/26 被动「拨弦」· 短促回应/voice.mp3"
+    ],
+    "assist": [
+      "rana/27 支援「安可」· 帮队友一把/voice.mp3",
+      "rana/28 支援「安可」· 帮队友一把（另一条素材）/voice.mp3"
+    ],
+    "low_time": [
+      "rana/29 时间不足 · 快打铃了。/voice.mp3",
+      "rana/30 时间不足 · 快打铃了。（另一条素材）/voice.mp3"
+    ],
+    "low_steps": [
+      "rana/31 步数不足 · 提醒谨慎操作/voice.mp3",
+      "rana/32 步数不足 · 提醒谨慎操作（另一条素材）/voice.mp3"
+    ],
+    "idle": [
+      "rana/33 长时间未操作 · 询问、催促或自言自语/voice.mp3",
+      "rana/34 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3",
+      "rana/35 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3"
+    ],
+    "affection": [
+      "rana/40 好感度提升 · 感谢或害羞/voice.mp3",
+      "rana/41 好感度提升 · 感谢或害羞（另一条素材）/voice.mp3"
+    ],
+    "unlock": [
+      "rana/42 首次解锁 · 自我介绍/voice.mp3"
+    ],
+    "touch": [
+      "rana/43 点击立绘 · 招呼、疑问、惊讶等不同反应/voice.mp3",
+      "rana/44 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "rana/45 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "rana/46 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "rana/47 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3"
+    ],
+    "line:中间的立希，笑了。": [
+      "rana/51 《寄给明天》分支开场 · 中间的立希，笑了。/voice.mp3"
+    ],
+    "line:这张好近。连睫毛都能数。": [
+      "rana/52 《寄给明天》分支开场 · 这张好近。连睫毛都能数。/voice.mp3"
+    ],
+    "line:明天也来这里的人。": [
+      "rana/53 《寄给明天》开场 · 明天也来这里的人。/voice.mp3"
+    ],
+    "line:还差一句话。写什么？": [
+      "rana/54 《寄给明天》结尾 · 还差一句话。写什么？/voice.mp3"
+    ],
+    "line:嗯。明天见。": [
+      "rana/55 《寄给明天》选项回应 · 嗯。明天见。/voice.mp3"
+    ],
+    "line:小猫只肯听半首歌。你呢？": [
+      "rana/56 好感剧情《屋顶的猫》 · 小猫只肯听半首歌。你呢？/voice.mp3"
+    ],
+    "line:那就坐近一点。后半首，只弹给你听。": [
+      "rana/57 好感剧情《屋顶的猫》 · 那就坐近一点。后半首，只弹给你听。/voice.mp3"
+    ],
+    "line:猫把座位让给你了。今天想听哪首？": [
+      "rana/101 剧情 · 猫把座位让给你了。今天想听哪首？/voice.mp3"
+    ],
+    "line:猫趴在你的椅子上睡着了。": [
+      "rana/102 剧情 · 猫趴在你的椅子上睡着了。/voice.mp3"
+    ],
+    "line:别叫醒它。我的这把椅子够宽。": [
+      "rana/103 剧情 · 别叫醒它。我的这把椅子够宽。/voice.mp3"
+    ],
+    "line:猫走了。那边还有一串脚印。": [
+      "rana/201 剧情 · 猫走了。那边还有一串脚印。/voice.mp3"
+    ],
+    "line:找到了。它给我们带了另一只猫。": [
+      "rana/202 剧情 · 找到了。它给我们带了另一只猫。/voice.mp3"
+    ],
+    "line:嗯。今天可以多弹一首。": [
+      "rana/203 剧情 · 嗯。今天可以多弹一首。/voice.mp3"
+    ],
+    "line:猫认得你的脚步声。我也认得。": [
+      "rana/204 剧情 · 猫认得你的脚步声。我也认得。/voice.mp3"
+    ]
+  },
+  "taffy": {
+    "select": [
+      "taffy/01 选中角色 · 塔菲自我介绍/voice.mp3",
+      "taffy/11 选中角色 · 塔菲自我介绍（另一条素材）/voice.mp3"
+    ],
+    "start": [
+      "taffy/02 开局 · 准备好了吗？塔菲要开始数啦。/voice.mp3",
+      "taffy/14 开局 · 准备好了吗？塔菲要开始数啦。（另一条素材）/voice.mp3"
+    ],
+    "match": [
+      "taffy/03 普通消除 · 这一对算你的。/voice.mp3",
+      "taffy/04 普通消除 · 这一对算你的。（另一条素材）/voice.mp3",
+      "taffy/15 普通消除 · 这一对算你的。（另一条素材）/voice.mp3"
+    ],
+    "combo": [
+      "taffy/05 连续消除 · 你是不是偷偷练过了？/voice.mp3",
+      "taffy/16 连续消除 · 你是不是偷偷练过了？（另一条素材）/voice.mp3",
+      "taffy/17 连续消除 · 你是不是偷偷练过了？（另一条素材）/voice.mp3"
+    ],
+    "miss": [
+      "taffy/06 配对失败 · 疑惑或急眼/voice.mp3",
+      "taffy/20 配对失败 · 疑惑或急眼（另一条素材）/voice.mp3"
+    ],
+    "active": [
+      "taffy/07 主动技能「唐笑领域」· 标志性短唐笑/original.mp3",
+      "taffy/24 主动技能「唐笑领域」· 标志性短唐笑（另一条素材）/original.mp3"
+    ],
+    "ultimate": [
+      "taffy/08 终极技能「唐笑狂欢」· 连续爆发的唐笑/original.mp3",
+      "taffy/25 终极技能「唐笑狂欢」· 连续爆发的唐笑（另一条素材）/original.mp3"
+    ],
+    "win": [
+      "taffy/09 通关 · 全找到了！说好要留一张给塔菲哦。/voice.mp3",
+      "taffy/36 通关 · 全找到了！说好要留一张给塔菲哦。（另一条素材）/voice.mp3",
+      "taffy/37 通关 · 全找到了！说好要留一张给塔菲哦。（另一条素材）/voice.mp3"
+    ],
+    "lose": [
+      "taffy/10 失败 · 这次不算，塔菲陪你再来。/voice.mp3",
+      "taffy/38 失败 · 这次不算，塔菲陪你再来。（另一条素材）/voice.mp3",
+      "taffy/39 失败 · 这次不算，塔菲陪你再来。（另一条素材）/voice.mp3"
+    ],
+    "leader": [
+      "taffy/12 成为主角色 · 自信应答/voice.mp3"
+    ],
+    "join": [
+      "taffy/13 加入队伍 · 简短问候/voice.mp3"
+    ],
+    "combo_high": [
+      "taffy/18 高连击 · 等等，塔菲数不过来了！/voice.mp3",
+      "taffy/19 高连击 · 等等，塔菲数不过来了！（另一条素材）/voice.mp3"
+    ],
+    "hint": [
+      "taffy/21 使用提示 · 提醒看这里/voice.mp3"
+    ],
+    "shuffle": [
+      "taffy/22 使用重排 · 换个顺序试试/voice.mp3"
+    ],
+    "energy_full": [
+      "taffy/23 能量充满 · 准备好了/voice.mp3"
+    ],
+    "passive": [
+      "taffy/26 被动「加速」· 短促回应/voice.mp3"
+    ],
+    "assist": [
+      "taffy/27 支援「降落伞」· 帮队友一把/voice.mp3",
+      "taffy/28 支援「降落伞」· 帮队友一把（另一条素材）/voice.mp3"
+    ],
+    "low_time": [
+      "taffy/29 时间不足 · 时间不多了，别忘记提示呀。/voice.mp3",
+      "taffy/30 时间不足 · 时间不多了，别忘记提示呀。（另一条素材）/voice.mp3"
+    ],
+    "low_steps": [
+      "taffy/31 步数不足 · 提醒谨慎操作/voice.mp3",
+      "taffy/32 步数不足 · 提醒谨慎操作（另一条素材）/voice.mp3"
+    ],
+    "idle": [
+      "taffy/33 长时间未操作 · 询问、催促或自言自语/voice.mp3",
+      "taffy/34 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3",
+      "taffy/35 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3"
+    ],
+    "affection": [
+      "taffy/40 好感度提升 · 感谢或害羞/voice.mp3",
+      "taffy/41 好感度提升 · 感谢或害羞（另一条素材）/voice.mp3"
+    ],
+    "unlock": [
+      "taffy/42 首次解锁 · 自我介绍/voice.mp3"
+    ],
+    "touch": [
+      "taffy/43 点击立绘 · 招呼、疑问、惊讶等不同反应/voice.mp3",
+      "taffy/44 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "taffy/45 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "taffy/46 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "taffy/47 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3"
+    ],
+    "laugh": [
+      "taffy/48 笑声 · 轻笑、开心笑或大笑/original.mp3",
+      "taffy/49 笑声 · 轻笑、开心笑或大笑（另一条素材）/original.mp3",
+      "taffy/50 笑声 · 轻笑、开心笑或大笑（另一条素材）/original.mp3"
+    ],
+    "tang_laugh": [
+      "taffy/51 短唐笑/original.mp3",
+      "taffy/52 中等唐笑/original.mp3",
+      "taffy/53 长唐笑/original.mp3",
+      "taffy/54 爆发式唐笑/original.mp3",
+      "taffy/55 连续魔性唐笑/original.mp3"
+    ],
+    "meow": [
+      "taffy/56 猫叫/original.mp3"
+    ],
+    "panic": [
+      "taffy/57 急眼/original.mp3"
+    ],
+    "mock": [
+      "taffy/58 嘲讽/original.mp3"
+    ],
+    "confused": [
+      "taffy/59 疑惑/original.mp3"
+    ],
+    "scream": [
+      "taffy/60 尖叫/original.mp3"
+    ],
+    "line:最后一封要寄给谁？收件人那一栏，怎么只写了「明天」？": [
+      "taffy/61 《寄给明天》开场 · 最后一封要寄给谁？收件人那一栏，怎么只写了「明天」？/voice.mp3"
+    ],
+    "line:那就再找一遍，凑齐这一套。明天打开信封的人，肯定会笑出来吧。": [
+      "taffy/62 《寄给明天》开场 · 那就再找一遍，凑齐这一套。明天打开信封的人，肯定会笑出来吧。/voice.mp3"
+    ],
+    "line:信封装得鼓鼓的。再塞一张，可能就要散开啦。": [
+      "taffy/63 《寄给明天》结尾 · 信封装得鼓鼓的。再塞一张，可能就要散开啦。/voice.mp3"
+    ],
+    "line:说定了！下次你也要站进镜头里哦。": [
+      "taffy/64 《寄给明天》选项回应 · 说定了！下次你也要站进镜头里哦。/voice.mp3"
+    ],
+    "line:你看，塔菲的飞机飞回来了！": [
+      "taffy/65 好感剧情《纸飞机航线》 · 你看，塔菲的飞机飞回来了！/voice.mp3"
+    ],
+    "line:原来你在背面写了回信呀。那就再飞一趟。": [
+      "taffy/66 好感剧情《纸飞机航线》 · 原来你在背面写了回信呀。那就再飞一趟。/voice.mp3"
+    ],
+    "line:接好！这架纸飞机，今天只飞到你手里。": [
+      "taffy/101 剧情 · 接好！这架纸飞机，今天只飞到你手里。/voice.mp3"
+    ],
+    "line:第一次飞回来的纸飞机，我还没拆。": [
+      "taffy/102 剧情 · 第一次飞回来的纸飞机，我还没拆。/voice.mp3"
+    ],
+    "line:因为一拆就飞不动啦。你读给我听吧。": [
+      "taffy/103 剧情 · 因为一拆就飞不动啦。你读给我听吧。/voice.mp3"
+    ],
+    "line:纸飞机飞到树上啦。怎么办？": [
+      "taffy/201 剧情 · 纸飞机飞到树上啦。怎么办？/voice.mp3"
+    ],
+    "line:这次换你扔，塔菲负责接住！": [
+      "taffy/202 剧情 · 这次换你扔，塔菲负责接住！/voice.mp3"
+    ],
+    "line:找回来的奖励，就定为一起吃布丁吧。": [
+      "taffy/203 剧情 · 找回来的奖励，就定为一起吃布丁吧。/voice.mp3"
+    ],
+    "line:其实第一架已经找到了。上面的愿望，塔菲也想实现。": [
+      "taffy/204 剧情 · 其实第一架已经找到了。上面的愿望，塔菲也想实现。/voice.mp3"
+    ]
+  },
+  "sakiko": {
+    "select": [
+      "sakiko/01 select · 请交给我吧。/voice.mp3",
+      "sakiko/02 select · 是在叫我吗？/voice.mp3"
+    ],
+    "start": [
+      "sakiko/03 start · 准备好了吗？那就从第一小节开始吧。/voice.mp3",
+      "sakiko/04 start · 今天由我来伴奏。/voice.mp3"
+    ],
+    "match": [
+      "sakiko/05 match · 正好一对。/voice.mp3",
+      "sakiko/06 match · 找到了。/voice.mp3",
+      "sakiko/07 match · 没错，就是这里。/voice.mp3"
+    ],
+    "combo": [
+      "sakiko/08 combo · 保持这个节奏。/voice.mp3",
+      "sakiko/09 combo · 接得真漂亮。/voice.mp3",
+      "sakiko/10 combo · 下一拍，跟上来。/voice.mp3"
+    ],
+    "miss": [
+      "sakiko/11 miss · 稍等，再看一眼。/voice.mp3",
+      "sakiko/12 miss · 这两张还连不上。/voice.mp3"
+    ],
+    "active": [
+      "sakiko/13 active · 旋律接续，请跟上我的节拍。/voice.mp3",
+      "sakiko/14 active · 这一段，由我来衔接。/voice.mp3"
+    ],
+    "ultimate": [
+      "sakiko/15 ultimate · 终曲，群星齐奏！/voice.mp3",
+      "sakiko/16 ultimate · 现在，让所有的声音汇聚在一起！/voice.mp3"
+    ],
+    "win": [
+      "sakiko/17 win · 最后一个音，落得恰到好处。/voice.mp3",
+      "sakiko/18 win · 辛苦了，今天的合奏很精彩。/voice.mp3",
+      "sakiko/19 win · 我们做到了。/voice.mp3"
+    ],
+    "lose": [
+      "sakiko/20 lose · 没关系，明天再一起练习吧。/voice.mp3",
+      "sakiko/21 lose · 休息一下，再从头开始。/voice.mp3",
+      "sakiko/22 lose · 这次就当是彩排吧。/voice.mp3"
+    ],
+    "leader": [
+      "sakiko/23 leader · 我会带好大家的。/voice.mp3"
+    ],
+    "join": [
+      "sakiko/24 join · 我来为你伴奏。/voice.mp3"
+    ],
+    "combo_high": [
+      "sakiko/25 combo_high · 真是令人惊喜！/voice.mp3",
+      "sakiko/26 combo_high · 一口气奏到最后吧！/voice.mp3"
+    ],
+    "hint": [
+      "sakiko/27 hint · 留意这两张照片。/voice.mp3"
+    ],
+    "shuffle": [
+      "sakiko/28 shuffle · 换个排列，再看一次。/voice.mp3"
+    ],
+    "energy_full": [
+      "sakiko/29 energy_full · 准备好了，随时可以开始。/voice.mp3"
+    ],
+    "passive": [
+      "sakiko/30 passive · 和声，跟上了。/voice.mp3"
+    ],
+    "assist": [
+      "sakiko/31 assist · 这里有我。/voice.mp3",
+      "sakiko/32 assist · 别急，我会接住这一拍。/voice.mp3"
+    ],
+    "low_time": [
+      "sakiko/33 low_time · 时间不多了，先看相邻的照片。/voice.mp3",
+      "sakiko/34 low_time · 请留意时间。/voice.mp3"
+    ],
+    "low_steps": [
+      "sakiko/35 low_steps · 剩下的机会不多了。/voice.mp3",
+      "sakiko/36 low_steps · 每一步都要仔细斟酌。/voice.mp3"
+    ],
+    "idle": [
+      "sakiko/37 idle · 要不要听一段钢琴曲？/voice.mp3",
+      "sakiko/38 idle · 想好下一步了吗？/voice.mp3",
+      "sakiko/39 idle · 需要我帮你翻谱吗？/voice.mp3"
+    ],
+    "affection": [
+      "sakiko/40 affection · 今天的练习，我很开心。/voice.mp3",
+      "sakiko/41 affection · 谢谢你一直陪着我。/voice.mp3"
+    ],
+    "unlock": [
+      "sakiko/42 unlock · 初次见面，我是丰川祥子。/voice.mp3"
+    ],
+    "touch": [
+      "sakiko/43 touch · 有什么事吗？/voice.mp3",
+      "sakiko/44 touch · 请稍等，我在看谱。/voice.mp3",
+      "sakiko/45 touch · 这首曲子，你也喜欢吗？/voice.mp3",
+      "sakiko/46 touch · 要一起去音乐教室吗？/voice.mp3",
+      "sakiko/47 touch · 想听哪一段呢？/voice.mp3"
+    ],
+    "line:信封上写的是明天。按这个地址，邮差每天都得再等一天。": [
+      "sakiko/48 line · 信封上写的是明天。按这个地址，邮差每天都得再等一天。/voice.mp3"
+    ],
+    "line:信背面有一行很浅的字。像是写在上一页，笔尖压下来的。": [
+      "sakiko/49 line · 信背面有一行很浅的字。像是写在上一页，笔尖压下来的。/voice.mp3"
+    ],
+    "line:钥匙一直在门上。是有人在等我们。": [
+      "sakiko/50 line · 钥匙一直在门上。是有人在等我们。/voice.mp3"
+    ],
+    "line:上次没弹完的那一段，今天想先弹给你听。": [
+      "sakiko/51 line · 上次没弹完的那一段，今天想先弹给你听。/voice.mp3"
+    ],
+    "line:钢琴上放着一张没写完的谱子。": [
+      "sakiko/52 line · 钢琴上放着一张没写完的谱子。/voice.mp3"
+    ],
+    "line:最后两小节，能请你和我一起写完吗？": [
+      "sakiko/53 line · 最后两小节，能请你和我一起写完吗？/voice.mp3"
+    ],
+    "line:谱子上有两个声部，一个人弹不了。": [
+      "sakiko/54 line · 谱子上有两个声部，一个人弹不了。/voice.mp3"
+    ],
+    "line:所以，我一直在等你来。": [
+      "sakiko/55 line · 所以，我一直在等你来。/voice.mp3"
+    ],
+    "line:沿着棋盘的边缘绕过去试试看。": [
+      "sakiko/56 line · 沿着棋盘的边缘绕过去试试看。/voice.mp3"
+    ],
+    "line:看我的手。等我抬起手腕，你再进来。": [
+      "sakiko/101 剧情 · 看我的手。等我抬起手腕，你再进来。/voice.mp3"
+    ],
+    "line:当然。那行歌词，本来就是你写的。": [
+      "sakiko/102 剧情 · 当然。那行歌词，本来就是你写的。/voice.mp3"
+    ],
+    "line:约定的时间到了。信还在。": [
+      "sakiko/103 剧情 · 约定的时间到了。信还在。/voice.mp3"
+    ],
+    "line:相机已经架好，可镜头前只有一只玩偶。": [
+      "sakiko/104 剧情 · 相机已经架好，可镜头前只有一只玩偶。/voice.mp3"
+    ],
+    "line:那晚的合奏没有录下来。可是每一个音，我都还记得。": [
+      "sakiko/201 剧情 · 那晚的合奏没有录下来。可是每一个音，我都还记得。/voice.mp3"
+    ],
+    "line:练习结束了。要不要留下一段录音？": [
+      "sakiko/202 剧情 · 练习结束了。要不要留下一段录音？/voice.mp3"
+    ],
+    "line:这半边琴键就交给你。我们慢慢来。": [
+      "sakiko/203 剧情 · 这半边琴键就交给你。我们慢慢来。/voice.mp3"
+    ],
+    "line:仔细听，走廊里还有脚步声。原来大家都没走远。": [
+      "sakiko/204 剧情 · 仔细听，走廊里还有脚步声。原来大家都没走远。/voice.mp3"
+    ],
+    "line:这次谢幕之后，可以请你再陪我坐一会儿吗？": [
+      "sakiko/205 剧情 · 这次谢幕之后，可以请你再陪我坐一会儿吗？/voice.mp3"
+    ]
+  },
+  "anon_doll": {
+    "select": [
+      "anon_doll/01 选中角色 · 呆萌的疑惑声/voice.mp3",
+      "anon_doll/11 选中角色 · 呆萌的疑惑声（另一条素材）/voice.mp3"
+    ],
+    "start": [
+      "anon_doll/02 开局 · 把我放在桌角就好啦。/voice.mp3",
+      "anon_doll/14 开局 · 把我放在桌角就好啦。（另一条素材）/voice.mp3"
+    ],
+    "match": [
+      "anon_doll/03 普通消除 · 一模一样！/voice.mp3",
+      "anon_doll/04 普通消除 · 一模一样！（另一条素材）/voice.mp3",
+      "anon_doll/15 普通消除 · 一模一样！（另一条素材）/voice.mp3"
+    ],
+    "combo": [
+      "anon_doll/05 连续消除 · 再抱一对。/voice.mp3",
+      "anon_doll/16 连续消除 · 再抱一对。（另一条素材）/voice.mp3",
+      "anon_doll/17 连续消除 · 再抱一对。（另一条素材）/voice.mp3"
+    ],
+    "miss": [
+      "anon_doll/06 配对失败 · 委屈或短促怪叫/voice.mp3",
+      "anon_doll/20 配对失败 · 委屈或短促怪叫（另一条素材）/voice.mp3"
+    ],
+    "active": [
+      "anon_doll/07 主动技能「玩偶守护」· 没关系！/voice.mp3",
+      "anon_doll/24 主动技能「玩偶守护」· 没关系！（另一条素材）/voice.mp3"
+    ],
+    "ultimate": [
+      "anon_doll/08 终极技能「最后的拥抱」· 还有我呢！/voice.mp3",
+      "anon_doll/25 终极技能「最后的拥抱」· 还有我呢！（另一条素材）/voice.mp3"
+    ],
+    "win": [
+      "anon_doll/09 通关 · 一个也没落下！/voice.mp3",
+      "anon_doll/36 通关 · 一个也没落下！（另一条素材）/voice.mp3",
+      "anon_doll/37 通关 · 一个也没落下！（另一条素材）/voice.mp3"
+    ],
+    "lose": [
+      "anon_doll/10 失败 · 先抱一下吧。/voice.mp3",
+      "anon_doll/38 失败 · 先抱一下吧。（另一条素材）/voice.mp3",
+      "anon_doll/39 失败 · 先抱一下吧。（另一条素材）/voice.mp3"
+    ],
+    "leader": [
+      "anon_doll/12 成为主角色 · 自信应答/voice.mp3"
+    ],
+    "join": [
+      "anon_doll/13 加入队伍 · 简短问候/voice.mp3"
+    ],
+    "combo_high": [
+      "anon_doll/18 高连击 · 口袋快装满啦！/voice.mp3",
+      "anon_doll/19 高连击 · 口袋快装满啦！（另一条素材）/voice.mp3"
+    ],
+    "hint": [
+      "anon_doll/21 使用提示 · 提醒看这里/voice.mp3"
+    ],
+    "shuffle": [
+      "anon_doll/22 使用重排 · 换个顺序试试/voice.mp3"
+    ],
+    "energy_full": [
+      "anon_doll/23 能量充满 · 准备好了/voice.mp3"
+    ],
+    "passive": [
+      "anon_doll/26 被动「棉花糖」· 短促回应/voice.mp3"
+    ],
+    "assist": [
+      "anon_doll/27 支援「暖手」· 帮队友一把/voice.mp3",
+      "anon_doll/28 支援「暖手」· 帮队友一把（另一条素材）/voice.mp3"
+    ],
+    "low_time": [
+      "anon_doll/29 时间不足 · 要来不及啦。/voice.mp3",
+      "anon_doll/30 时间不足 · 要来不及啦。（另一条素材）/voice.mp3"
+    ],
+    "low_steps": [
+      "anon_doll/31 步数不足 · 提醒谨慎操作/voice.mp3",
+      "anon_doll/32 步数不足 · 提醒谨慎操作（另一条素材）/voice.mp3"
+    ],
+    "idle": [
+      "anon_doll/33 长时间未操作 · 询问、催促或自言自语/voice.mp3",
+      "anon_doll/34 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3",
+      "anon_doll/35 长时间未操作 · 询问、催促或自言自语（另一条素材）/voice.mp3"
+    ],
+    "affection": [
+      "anon_doll/40 好感度提升 · 感谢或害羞/voice.mp3",
+      "anon_doll/41 好感度提升 · 感谢或害羞（另一条素材）/voice.mp3"
+    ],
+    "unlock": [
+      "anon_doll/42 首次解锁 · 自我介绍/voice.mp3"
+    ],
+    "touch": [
+      "anon_doll/43 点击立绘 · 招呼、疑问、惊讶等不同反应/voice.mp3",
+      "anon_doll/44 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "anon_doll/45 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "anon_doll/46 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3",
+      "anon_doll/47 点击立绘 · 招呼、疑问、惊讶等不同反应（另一条素材）/voice.mp3"
+    ],
+    "line:玩偶的口袋里，露出了一角粉红色的纸。": [
+      "anon_doll/51 好感剧情《口袋里的纸条》 · 玩偶的口袋里，露出了一角粉红色的纸。/voice.mp3"
+    ],
+    "line:上面画了一个笑脸，下面写着「今天也有好好休息吗？」": [
+      "anon_doll/52 好感剧情《口袋里的纸条》 · 上面画了一个笑脸，下面写着「今天也有好好休息吗？」/voice.mp3"
+    ],
+    "line:今天我负责笑，你负责弹吉他！": [
+      "anon_doll/101 剧情 · 今天我负责笑，你负责弹吉他！/voice.mp3"
+    ],
+    "line:那就把我也装进去。等有人打开，我就说，今天到啦！": [
+      "anon_doll/102 剧情 · 那就把我也装进去。等有人打开，我就说，今天到啦！/voice.mp3"
+    ],
+    "line:给……第一次上台的我。要把它送去哪儿？": [
+      "anon_doll/103 剧情 · 给……第一次上台的我。要把它送去哪儿？/voice.mp3"
+    ],
+    "line:拉链别全拉上，留个缝，我也想听。": [
+      "anon_doll/104 剧情 · 拉链别全拉上，留个缝，我也想听。/voice.mp3"
+    ],
+    "line:口袋里有两颗糖。你先挑，我不偷看。": [
+      "anon_doll/105 剧情 · 口袋里有两颗糖。你先挑，我不偷看。/voice.mp3"
+    ],
+    "line:今天口袋里多了一朵干花。": [
+      "anon_doll/106 剧情 · 今天口袋里多了一朵干花。/voice.mp3"
+    ],
+    "line:你低头看看，另一朵在你那边哦。": [
+      "anon_doll/107 剧情 · 你低头看看，另一朵在你那边哦。/voice.mp3"
+    ],
+    "line:轮到我拍啦。可是我的手够不到快门。": [
+      "anon_doll/201 剧情 · 轮到我拍啦。可是我的手够不到快门。/voice.mp3"
+    ],
+    "line:再高一点点。好啦，大家都在镜头里！": [
+      "anon_doll/202 剧情 · 再高一点点。好啦，大家都在镜头里！/voice.mp3"
+    ],
+    "line:这样我也能跑过去，一起拍照了。": [
+      "anon_doll/203 剧情 · 这样我也能跑过去，一起拍照了。/voice.mp3"
+    ],
+    "line:照片背面有一小块棉花。那是我的签名哦。": [
+      "anon_doll/204 剧情 · 照片背面有一小块棉花。那是我的签名哦。/voice.mp3"
+    ]
+  }
+}

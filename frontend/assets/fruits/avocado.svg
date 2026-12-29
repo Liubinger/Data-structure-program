@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>牛油果</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#fff7af"/><stop offset="0.41" stop-color="#e8ed7a"/><stop offset="0.8" stop-color="#a0cd4d"/><stop offset="1" stop-color="#68a93a"/></radialGradient>
+    <radialGradient id="rind" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#7aa539"/><stop offset="0.5" stop-color="#2f6338"/><stop offset="1" stop-color="#204738"/></radialGradient><radialGradient id="pit" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#f0b773"/><stop offset="0.41" stop-color="#c07a3f"/><stop offset="0.8" stop-color="#9d502f"/><stop offset="1" stop-color="#763926"/></radialGradient>
+  </defs>
+  <g transform="rotate(24 50 50)">
+    <path d="M50 6C73 6 69 27 81 50C103 101 -3 111 17 51C26 25 27 6 50 6Z" fill="url(#rind)"/>
+    <path d="M51 9C70 9 68 29 79 52C96 96 6 102 22 52C32 24 33 10 51 9Z" fill="url(#skin)"/>
+    <ellipse cx="51" cy="61" rx="19.5" ry="20" fill="url(#pit)"/>
+    <ellipse cx="58" cy="50" rx="4.56" ry="2.32" fill="#fff" transform="rotate(18 58 50)" opacity="0.48"/>
+    <ellipse cx="61.2" cy="54.8" rx="1.16" ry="1.16" fill="#fff" opacity="0.55"/>
+  </g>
+</svg>

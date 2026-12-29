@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>桃子</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#fff2bb"/><stop offset="0.41" stop-color="#ffa788"/><stop offset="0.8" stop-color="#fa7475"/><stop offset="1" stop-color="#e45365"/></radialGradient>
+    <radialGradient id="leaf" cx="54%" cy="0%" r="91%"><stop offset="0" stop-color="#e9f797"/><stop offset="0.5" stop-color="#a1cc43"/><stop offset="1" stop-color="#518f37"/></radialGradient>
+  </defs>
+  <g transform="translate(51 30) rotate(4) scale(1.22)">
+    <path d="M0 0Q-22 9-32-13Q-6-20 0 0" fill="url(#leaf)"/>
+    <path d="M0 0Q-22 9-32-13Q-18-4 0 0" fill="#487f39" opacity=".32"/>
+  </g>
+  <g transform="translate(51 29) rotate(-214) scale(0.93)">
+    <path d="M0 0Q-22 9-32-13Q-6-20 0 0" fill="url(#leaf)"/>
+    <path d="M0 0Q-22 9-32-13Q-18-4 0 0" fill="#487f39" opacity=".32"/>
+  </g>
+  <path d="M52 28C84 8 111 64 57 89L50 94L42 89C-11 64 16 6 52 28Z" fill="url(#skin)"/>
+  <path d="M42 25Q70 40 51 81Q62 46 42 25" fill="#e65a64" opacity=".5"/>
+  <ellipse cx="74" cy="35" rx="5.7" ry="2.9" fill="#fff" transform="rotate(39 74 35)" opacity="0.48"/>
+  <ellipse cx="78" cy="41" rx="1.45" ry="1.45" fill="#fff" opacity="0.55"/>
+</svg>

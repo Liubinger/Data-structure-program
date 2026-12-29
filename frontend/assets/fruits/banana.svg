@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>香蕉</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#fff9ba"/><stop offset="0.41" stop-color="#ffe766"/><stop offset="0.8" stop-color="#f7b629"/><stop offset="1" stop-color="#de822c"/></radialGradient>
+  </defs>
+  <path d="M13 68C51 67 69 46 69 14L77 12Q81 29 85 34C96 73 41 98 12 75Z" fill="url(#skin)"/>
+  <path d="M14 72Q65 80 81 32Q73 77 14 75" fill="#fff6a2"/>
+  <path d="M13 68L17 70L15 76L10 74Z M68 16L67 11L77 9L79 14Z" fill="#8d5531"/>
+  <path d="M61 52L66 46" fill="none" stroke="#fff6bb" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

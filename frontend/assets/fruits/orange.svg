@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>橙子</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#fff7ac"/><stop offset="0.41" stop-color="#ffc351"/><stop offset="0.8" stop-color="#ee8028"/><stop offset="1" stop-color="#d54e35"/></radialGradient>
+    <radialGradient id="leaf" cx="54%" cy="0%" r="91%"><stop offset="0" stop-color="#e9f797"/><stop offset="0.5" stop-color="#a1cc43"/><stop offset="1" stop-color="#518f37"/></radialGradient>
+  </defs>
+  <ellipse cx="50" cy="56" rx="37.7" ry="36.8" fill="url(#skin)"/>
+  <g transform="translate(51 20) rotate(2) scale(1.03)">
+    <path d="M0 0Q-22 9-32-13Q-6-20 0 0" fill="url(#leaf)"/>
+    <path d="M0 0Q-22 9-32-13Q-18-4 0 0" fill="#487f39" opacity=".32"/>
+  </g>
+  <path d="M42 23L50 18L58 22L51 21L49 25Z" fill="#849832"/>
+  <ellipse cx="22" cy="58" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="32" cy="73" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="24" cy="69" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="36" cy="79" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="55" cy="85" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="30" cy="62" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="43" cy="75" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="26" cy="48" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="49" cy="81" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="68" cy="76" rx="1.22" ry="1.22" fill="#bd5025" opacity="0.34"/>
+  <ellipse cx="69" cy="36" rx="6.84" ry="3.48" fill="#fff" transform="rotate(35 69 36)" opacity="0.48"/>
+  <ellipse cx="73.8" cy="43.2" rx="1.74" ry="1.74" fill="#fff" opacity="0.55"/>
+</svg>

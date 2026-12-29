@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>樱桃番茄</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#ffac69"/><stop offset="0.41" stop-color="#ff583a"/><stop offset="0.8" stop-color="#e93926"/><stop offset="1" stop-color="#bb291e"/></radialGradient>
+    <radialGradient id="leaf" cx="54%" cy="0%" r="91%"><stop offset="0" stop-color="#e9f797"/><stop offset="0.5" stop-color="#a1cc43"/><stop offset="1" stop-color="#518f37"/></radialGradient>
+  </defs>
+  <ellipse cx="50" cy="55" rx="39" ry="35" fill="url(#skin)"/>
+  <path d="M50 23L60 14L58 23Q76 22 81 28Q61 26 58 29L67 38L50 31L38 41L41 30L19 32L36 24L27 17Z" fill="url(#leaf)"/>
+  <path d="M50 26Q48 14 44 10" fill="none" stroke="#628e36" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="75" cy="39" rx="5.7" ry="2.9" fill="#fff" transform="rotate(45 75 39)" opacity="0.48"/>
+  <ellipse cx="79" cy="45" rx="1.45" ry="1.45" fill="#fff" opacity="0.55"/>
+</svg>

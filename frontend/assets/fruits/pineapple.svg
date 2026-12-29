@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>菠萝</title>
+  <defs>
+    <radialGradient id="skin" cx="67%" cy="29%" r="76%"><stop offset="0" stop-color="#fff397"/><stop offset="0.41" stop-color="#ffc546"/><stop offset="0.8" stop-color="#f0a437"/><stop offset="1" stop-color="#d6822f"/></radialGradient>
+    <radialGradient id="leaf" cx="54%" cy="0%" r="91%"><stop offset="0" stop-color="#e9f797"/><stop offset="0.5" stop-color="#a1cc43"/><stop offset="1" stop-color="#518f37"/></radialGradient>
+  </defs>
+  <path d="M44 37Q29 18 16 18Q28 11 41 21L38 6Q52 11 55 23Q61 9 75 7L64 23Q71 18 84 20Q68 28 62 41Z" fill="url(#leaf)"/>
+  <path d="M49 39Q42 25 32 24L47 26L52 18L56 28L68 24L55 39Z" fill="#618e2c"/>
+  <path d="M21 62Q21 30 50 30Q79 30 79 62Q82 94 50 94Q18 94 21 62Z" fill="url(#skin)"/>
+  <path d="M25 41l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M43 41l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M61 41l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M34 53l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M52 53l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M25 65l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M43 65l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M61 65l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M34 77l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <path d="M52 77l7 4 7-4-7 8Z" fill="#bb6823" opacity=".56"/>
+  <ellipse cx="65" cy="40" rx="4.389" ry="2.233" fill="#fff" transform="rotate(40 65 40)" opacity="0.48"/>
+  <ellipse cx="68.08" cy="44.62" rx="1.1165" ry="1.1165" fill="#fff" opacity="0.55"/>
+</svg>
