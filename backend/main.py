@@ -28,6 +28,14 @@ app = FastAPI(title="连连看 API", lifespan=lifespan)
 app.include_router(router)
 
 
+@app.middleware("http")
+async def prevent_api_caching(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path == "/api" or request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.exception_handler(GameError)
 async def game_error_handler(_: Request, exc: GameError) -> JSONResponse:
     return JSONResponse(
@@ -61,6 +69,7 @@ async def unexpected_error_handler(_: Request, exc: Exception) -> JSONResponse:
     return JSONResponse(
         status_code=500,
         content={"error": {"code": "INTERNAL_ERROR", "message": "服务器暂时无法处理请求"}},
+        headers={"Cache-Control": "no-store"},
     )
 
 
