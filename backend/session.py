@@ -7,6 +7,7 @@ import re
 import secrets
 import time
 import uuid
+from typing import Any
 
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -27,6 +28,18 @@ def normalize_nickname(nickname: str) -> str:
 
 def _token_digest(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def require_session(connection: Any, session_id: str, now: float) -> Any:
+    """Recheck the session inside the transaction that reads or changes its game."""
+    row = connection.execute(
+        "SELECT id, nickname FROM player_sessions "
+        "WHERE id = ? AND revoked_at IS NULL AND expires_at > ?",
+        (session_id, now),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=401, detail={"code": "UNAUTHORIZED", "message": "临时会话无效或已过期"})
+    return row
 
 
 def create_session(nickname: str) -> tuple[str, str]:
